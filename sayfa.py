@@ -59,6 +59,7 @@ html = f'''<!DOCTYPE html>
       <label>1. araba<select id="a1">{opt(CARS, "kirmizi")}</select></label>
       <label>2. araba<select id="a2">{opt(CARS, "turkuaz")}</select></label>
       <label>Sürüş<select id="surus"><option value="kolay">Kolay</option><option value="normal">Normal</option></select></label>
+      <label>Görünüm<select id="gorunum"></select></label>
       <button id="basla" type="button" disabled>Yarışı başlat</button>
     </div>
   </div>
@@ -91,7 +92,7 @@ html = f'''<!DOCTYPE html>
 <footer class="band"><p>Mekânlar tanınsın diye çizildi; ölçekleri, sıraları ve aralarındaki mesafe yarışa göre değişti.</p>
 <p>Bilgilerin kaynakları: <a href="https://www.milliyet.com.tr/galeri/cehennem-deresi-kanyonu-59444">Milliyet</a>, <a href="https://en.wikipedia.org/wiki/Double_Bridge">Double Bridge</a>, <a href="https://www.wikiwand.com/en/articles/Deriner_Dam">Deriner Dam</a>, <a href="https://www.haberturk.com/yedigoller-e-sonbahar-geldi-3823787">Habertürk Yedigöller</a>, <a href="https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Bolgeler/1Bolge/BogaziciKoprusuProjeBilgileri.pdf">KGM Boğaziçi Köprüsü</a>, <a href="https://istanbul.ktb.gov.tr/EN-307578/galata-kulesi.html">Galata Kulesi</a>, <a href="https://izmir.ktb.gov.tr/EN-239241/clock-tower.html">İzmir Saat Kulesi</a>, <a href="https://www.ntv.com.tr/n-life/gezi/galeri-kaputas-plajindan-kis-manzaralari,_fIXZr62HEKpZW6zVpCJog">NTV Kaputaş</a>, <a href="https://kureansiklopedi.com/tr/detay/atakule-b3f59">KÜRE Atakule</a>, <a href="https://www.yeniankara.com.tr/ankara/ankarada-bisikletle-ulasimin-en-kolay-oldugu-bolgeler-181751">Yeni Ankara Eymir</a>. Harita çizgisi Natural Earth.</p>
 <p>Radyodaki ezgiler bu oyun için yazıldı; yörelerin havasını andırır, var olan türküler değildir.</p></footer>
-<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="oyun.js"></script><script src="ses.js"></script><script src="main.js"></script>
+<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="oyun.js"></script><script src="ses.js"></script><script src="main.js"></script>
 </body>
 </html>
 '''

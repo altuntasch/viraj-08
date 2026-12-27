@@ -18,6 +18,7 @@ Klavye: tek kişide ok tuşları (veya A, D), aşağı ok fren, boşluk nitro. �
 |---|---|
 | `engine.js` | Yol ve sprite çizimi |
 | `scenes.js`, `tex.js` | 12 pist ve dokular |
+| `gorunum.js` | Görünümler: Piksel, Pastel, Gerçekçi, 1990, Çizgi roman |
 | `cars.js` | Araba çizimi, araç listesi |
 | `oyun.js` | Sürüş, çarpışma, nitro, rakipler, trafik, gösterge, kumanda |
 | `ses.js` | Motor sesi, efektler, 10 parçalık radyo |
@@ -48,4 +49,5 @@ node test/titre.js kas kopru         # titreme ve iç içe geçme ölçümü
 node test/g1.js a bogaz 12           # mobil görüntü ve nitro (Playwright, 8124 açıkken)
 node test/m2.js dik                  # dokunma ve kontroller: dik, yatay, iki, yan, kesik, klavye
 node test/uyku.js uyku               # ses uyuyunca geri geliyor mu: uyku, tutuk, donuk, sessiz, saat, gizle, sayfa
+node test/gorunum.js dik pastel       # görünümü ayarlardan seçip yarıştırır: dik, yatay, iki, sayfa; piksel, pastel, gercek, amiga, cizgi
 ```

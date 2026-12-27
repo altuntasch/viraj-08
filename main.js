@@ -24,6 +24,7 @@
   basla.disabled = false; basla.onclick = async () => { basla.disabled = true; moving = true; lab(); SES.baslat(); await ayar("yaris"); basla.disabled = false; basla.textContent = "Yeniden başlat"; tc.classList.add("yarista"); tc.focus({ preventScroll: true }); const al = $("#alan"), r = al.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) al.scrollIntoView({ block: "center", behavior: "smooth" }); durum.textContent = ""; };
   two.ses = (ad, g, a, b) => { if (two.P.includes(a) || two.P.includes(b)) SES.efekt(ad, g); };
   two.bitince = () => { SES.efekt("bitti"); tc.classList.remove("yarista"); durum.textContent = "Yarış bitti. " + two.P.map((p, i) => `${i + 1}. oyuncu ${p.yer}. sırada, ${p.done.toFixed(1).replace(".", ",")} saniye`).join(". ") + "."; };
+  const gs = $("#gorunum"); for (const g of GORUNUM.L) gs.add(new Option(g.ad, g.id)); gs.value = OYUN.gorunum(); gs.onchange = () => { OYUN.gorunum(gs.value); for (const s of [gez, two]) if (s.S) { s.size(); s.draw(); } };
   for (const s of ["#pist", "#kisi", "#a1", "#a2", "#surus"]) $(s).onchange = () => { basla.textContent = "Yarışı başlat"; durum.textContent = ""; tc.classList.remove("yarista"); ayar("bekle"); };
   $$("[data-yaris]").forEach(b => b.onclick = () => { $("#pist").value = b.dataset.yaris; ayar("bekle"); $("#yaris").scrollIntoView({ behavior: moving ? "smooth" : "auto" }); });
   $$("#alan .deste").forEach(OYUN.deste); const K = OYUN.kumanda($("#alan"), tc, two, () => two.mod === "yaris");

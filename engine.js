@@ -102,6 +102,9 @@ class Spr {
   }
 }
 
+// görünümün çizime etkisi (gorunum.js değiştirir): lv doku sadeliği, bant yoldaki açık-koyu şerit, yum yumuşak doku, duz lekesiz asfalt
+const CIZ = { lv: 0, bant: .94, yum: false, duz: false };
+
 // ---- perspektif doğru üçgen
 function tri(V, x0, y0, q0, s0, t0, x1, y1, q1, s1, t1, x2, y2, q2, s2, t2, tx, lv, m) {
   const ar = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0); if (ar > -.02 && ar < .02) return;
@@ -120,6 +123,10 @@ function tri(V, x0, y0, q0, s0, t0, x1, y1, q1, s1, t1, x2, y2, q2, s2, t2, tx, 
     if ((y2 <= yc) !== (y0 <= yc)) { x = x2 + (yc - y2) * (x0 - x2) / (y0 - y2); if (x < l) l = x; if (x > r) r = x; }
     let xa = Math.max(0, Math.ceil(l - .5)), xb = Math.min(W - 1, Math.ceil(r - .5) - 1); if (xa > xb) continue;
     const ox = xa + .5 - x0, oy = yc - y0; let q = q0 + qx * ox + qy * oy, s = s0 + sx * ox + sy * oy, t = t0 + ux * ox + uy * oy, p = y * W + xa;
+    if (CIZ.yum && !lv) { for (; xa <= xb; xa++, p++) { // yakın doku dört noktadan karışır, büyüyünce kare kare görünmez
+      const z = 1 / q, tt = t * z * sz + mk + .5, ss = s * z * sz + mk + .5, ti = tt | 0, si = ss | 0, v = tt - ti, u = ss - si, ra = (ti & mk) << sh, rb = (ti + 1 & mk) << sh, ca = si & mk, cb = si + 1 & mk, c = T[ra | ca], d = T[ra | cb], g = T[rb | ca], h = T[rb | cb]; q += qx; s += sx; t += ux; const n = u < .5 ? v < .5 ? c : g : v < .5 ? d : h; if (!n) continue;
+      let a, b, e; if (c && d && g && h) { const w1 = (1 - u) * (1 - v), w2 = u * (1 - v), w3 = (1 - u) * v, w4 = u * v; a = (c & 255) * w1 + (d & 255) * w2 + (g & 255) * w3 + (h & 255) * w4; b = (c >> 8 & 255) * w1 + (d >> 8 & 255) * w2 + (g >> 8 & 255) * w3 + (h >> 8 & 255) * w4; e = (c >> 16 & 255) * w1 + (d >> 16 & 255) * w2 + (g >> 16 & 255) * w3 + (h >> 16 & 255) * w4; } else { a = n & 255; b = n >> 8 & 255; e = n >> 16 & 255; }
+      a = a * mr + fr; b = b * mg + fg; e = e * mb + fb; D[p] = (a > 255 ? 255 : a) | (b > 255 ? 255 : b) << 8 | (e > 255 ? 255 : e) << 16 | 0xff000000; } continue; }
     for (; xa <= xb; xa++, p++) {
       const z = 1 / q, c = T[((t * z * sz | 0) & mk) << sh | (s * z * sz | 0) & mk]; if (!c) { q += qx; s += sx; t += ux; continue; }
       const a = (c & 255) * mr + fr, b = (c >> 8 & 255) * mg + fg, e = (c >> 16 & 255) * mb + fb;
@@ -139,11 +146,23 @@ function quantize(src, W, H, out) {
 }
 // parlak yerlerin çevresine ışık taşır
 function bloom(V, th, k) {
-  const W = V.w, H = V.h, D = V.d, w = Math.ceil(W / 4), h = Math.ceil(H / 4), n = w * h; if (!V.b || V.b.length !== n * 3) { V.b = new Float32Array(n * 3); V.b2 = new Float32Array(n * 3); } const B = V.b, C = V.b2;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let r = 0, g = 0, b = 0; for (const [i, j] of [[1, 1], [3, 1], [1, 3], [3, 3]]) { const c = D[Math.min(H - 1, y * 4 + j) * W + Math.min(W - 1, x * 4 + i)], R = c & 255, G = c >> 8 & 255, Q = c >> 16 & 255, l = Math.max(R, G, Q); if (l > th) { const q = (l - th) / (256 - th); r += R * q; g += G * q; b += Q * q; } } const p = (y * w + x) * 3; B[p] = r / 4; B[p + 1] = g / 4; B[p + 2] = b / 4; }
-  const blur = (S, T, dx, R) => { for (let y = 0; y < h; y++) for (let c = 0; c < 3; c++) for (let x = 0; x < w; x++) { let t = 0; for (let i = -R; i <= R; i++) { const X = dx ? clamp(x + i, 0, w - 1) : x, Y = dx ? y : clamp(y + i, 0, h - 1); t += S[(Y * w + X) * 3 + c]; } T[(y * w + x) * 3 + c] = t / (2 * R + 1); } };
+  const W = V.w, H = V.h, D = V.d, w = Math.ceil(W / 4), h = Math.ceil(H / 4), n = w * h; if (!V.b || V.b.length !== n * 3) { V.b = new Float32Array(n * 3); V.b2 = new Float32Array(n * 3); } const B = V.b, C = V.b2, kt = 1 / (256 - th);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let r = 0, g = 0, b = 0; for (let e = 0; e < 4; e++) { const c = D[Math.min(H - 1, y * 4 + (e > 1 ? 3 : 1)) * W + Math.min(W - 1, x * 4 + (e & 1 ? 3 : 1))], R = c & 255, G = c >> 8 & 255, Q = c >> 16 & 255; let l = R > G ? R : G; if (Q > l) l = Q; if (l > th) { const q = (l - th) * kt; r += R * q; g += G * q; b += Q * q; } }
+    const p = (y * w + x) * 3; B[p] = r / 4; B[p + 1] = g / 4; B[p + 2] = b / 4;
+  }
+  // kayan toplamla bulanıklaştırma: s komşu adımı, N uzunluk
+  const blur = (S, T, dx, R) => { const N = dx ? w : h, L = dx ? h : w, a = (dx ? 1 : w) * 3, e = (dx ? w : 1) * 3, z = 1 / (2 * R + 1); for (let l = 0; l < L; l++) for (let c = 0; c < 3; c++) { const o = l * e + c, son = o + (N - 1) * a; let t = 0; for (let i = -R; i <= R; i++) t += S[o + clamp(i, 0, N - 1) * a]; for (let x = 0; x < N; x++) { T[o + x * a] = t * z; const y = x + R + 1, v = x - R; t += (y < N ? S[o + y * a] : S[son]) - (v > 0 ? S[o + v * a] : S[o]); } } };
   blur(B, C, 1, 3); blur(C, B, 0, 3); blur(B, C, 1, 2); blur(C, B, 0, 2);
-  for (let y = 0; y < H; y++) { const fy = clamp(y / 4 - .5, 0, h - 1.001), j = fy | 0, v = fy - j; for (let x = 0; x < W; x++) { const fx = clamp(x / 4 - .5, 0, w - 1.001), i = fx | 0, u = fx - i, p = (j * w + i) * 3, q = p + w * 3; if (B[p] + B[p + 1] + B[p + 2] + B[q] + B[q + 3] < 1) continue; const f = o => ((B[p + o] * (1 - u) + B[p + 3 + o] * u) * (1 - v) + (B[q + o] * (1 - u) + B[q + 3 + o] * u) * v) * k, c = D[y * W + x], R = (c & 255) + f(0), G = (c >> 8 & 255) + f(1), Q = (c >> 16 & 255) + f(2); D[y * W + x] = (R > 255 ? 255 : R) | (G > 255 ? 255 : G) << 8 | (Q > 255 ? 255 : Q) << 16 | 0xff000000; } }
+  if (!V.bx || V.bx.length !== W) { V.bx = new Int32Array(W); V.bu = new Float32Array(W); for (let x = 0; x < W; x++) { const f = clamp(x / 4 - .5, 0, w - 1.001); V.bx[x] = (f | 0) * 3; V.bu[x] = f - (f | 0); } } const X = V.bx, U = V.bu;
+  for (let y = 0, o = 0; y < H; y++) {
+    const fy = clamp(y / 4 - .5, 0, h - 1.001), j = fy | 0, v = fy - j, s0 = j * w * 3;
+    for (let x = 0; x < W; x++, o++) {
+      const p = s0 + X[x], q = p + w * 3; if (B[p] + B[p + 1] + B[p + 2] + B[q] + B[q + 3] < 1) continue; const u = U[x], a = (1 - u) * (1 - v) * k, b = u * (1 - v) * k, c = (1 - u) * v * k, d = u * v * k, e = D[o];
+      const R = (e & 255) + B[p] * a + B[p + 3] * b + B[q] * c + B[q + 3] * d, G = (e >> 8 & 255) + B[p + 1] * a + B[p + 4] * b + B[q + 1] * c + B[q + 4] * d, Q = (e >> 16 & 255) + B[p + 2] * a + B[p + 5] * b + B[q + 2] * c + B[q + 5] * d;
+      D[o] = (R > 255 ? 255 : R) | (G > 255 ? 255 : G) << 8 | (Q > 255 ? 255 : Q) << 16 | 0xff000000;
+    }
+  }
 }
 
 // ---- arka plan panoraması: yükseklik alanını sütun sütun tarar
@@ -195,9 +214,15 @@ class Track {
 }
 const SPR = {}, CARSPR = {}; // assets.js doldurur
 
+// asfaltın lekesiz hali: çizgiler kalır, gerisi tek renk
+const duzYol = t => { if (t._d) return t._d; const A = t.m[0], P = [...A].filter(c => c).sort((a, b) => (a >> 8 & 255) - (b >> 8 & 255)), o = P[P.length >> 1], e = (o >> 8 & 255) * 1.5 + 12; return t._d = new Tex(t.rep, (x, y, s) => { const c = A[y * s + x]; return c && (c >> 8 & 255) > e ? c : o; }, t.size); };
 const _x = new Float32Array(400), _y = new Float32Array(400), _z = new Float32Array(400);
 class Scene {
-  constructor(S, pan) { this.S = S; this.T = new Track(S); this.pan = pan || panorama(S); this.t = 0; }
+  constructor(S, pan) {
+    this.S = S; this.T = new Track(S); this.pan = pan || panorama(S); this.t = 0;
+    // en üst satır yukarı doğru uzar: yıldız ve bulut dikey çizgi olmasın diye tepe tek renge akar
+    const d = this.pan.sky.d, P = [...d.subarray(0, PW)].sort((a, b) => (a >> 8 & 255) - (b >> 8 & 255)), o = P[PW * .4 | 0]; for (let y = 0; y < 70; y++) { const k = smooth(0, 70, y); for (let x = 0; x < PW; x++) d[y * PW + x] = mix(o, d[y * PW + x], k); }
+  }
   render(V, cam, movers) {
     const { S, T } = this, W = V.w, H = V.h, N = T.N, hz = cam.hz || .5, F = Math.min(Math.max(W * .62, Math.min(H * .9, W * 1.06)), H * (.985 - hz) * 2.12) * (cam.fov || 1), cx = W / 2, D = Math.min(S.dist || 110, 390);
     const base = Math.floor(cam.z / SL), fr = cam.z / SL - base, at = i => ((i % N) + N) % N, b0 = at(base);
@@ -228,9 +253,9 @@ class Scene {
       const i = at(b0 + k), j = at(i + 1); let za = _z[k], zb = _z[k + 1]; if (zb <= near) continue; let ta = 0; if (za < near) { ta = (near - za) / SL; za = near; }
       const qa = 1 / za, qb = 1 / zb, xa = lerp(_x[k], _x[k + 1], ta), xb = _x[k + 1], ya = lerp(_y[k], _y[k + 1], ta), yb = _y[k + 1];
       let f = clamp(1 - Math.exp(-Math.pow(za / S.haze, 1.6)), 0, 1); if (k > D - 12) f = Math.max(f, (k - D + 12) / 12 * .9); const g = 1 - f;
-      m[3] = FR * f; m[4] = FG * f; m[5] = FBl * f; const ban = (i / 3 | 0) & 1 ? 1 : .94, ua = i + ta, ub = i + 1;
-      const quad = (x1, y1, x2, y2, x3, y3, x4, y4, u1, u2, u3, tex, vs) => { // 1-2 yakın kenar, 3-4 uzak kenar
-        const r = tex.rep, lv = clamp(Math.log2(tex.size / r * za / F) + .1 | 0, 0, tex.m.length - 1), va = ua * SL / r + (vs || 0), vb = ub * SL / r + (vs || 0);
+      m[3] = FR * f; m[4] = FG * f; m[5] = FBl * f; const ban = (i / 3 | 0) & 1 ? 1 : CIZ.bant, ua = i + ta, ub = i + 1;
+      const quad = (x1, y1, x2, y2, x3, y3, x4, y4, u1, u2, u3, tex, vs, ek = CIZ.lv) => { // 1-2 yakın kenar, 3-4 uzak kenar
+        const r = tex.rep, lv = clamp(Math.log2(tex.size / r * za / F) + .1 + ek | 0, 0, tex.m.length - 1), va = ua * SL / r + (vs || 0), vb = ub * SL / r + (vs || 0);
         const A = cx + (xa + x1) * F * qa, B = hy - (ya + y1) * F * qa, C = cx + (xa + x2) * F * qa, E = hy - (ya + y2) * F * qa, G = cx + (xb + x3) * F * qb, I = hy - (yb + y3) * F * qb, J = cx + (xb + x4) * F * qb, K = hy - (yb + y4) * F * qb;
         if (A < 0 && C < 0 && G < 0 && J < 0 || A > W && C > W && G > W && J > W) return;
         u1 /= r; u2 /= r; u1 += 64; u2 += 64;
@@ -243,13 +268,13 @@ class Scene {
       }
       const dk = S.dark ? S.dark(i) : 1;
       // yol: doku yolun enine bir tekrar eder
-      { const t = typeof S.road === 'function' ? S.road(i) : S.road, L = S.roadLit || [1, 1, 1]; m[0] = L[0] * g * ban * dk; m[1] = L[1] * g * ban * dk; m[2] = L[2] * g * ban * dk; const r = t.rep; quad(-RW, 0, RW, 0, -RW, 0, RW, 0, 0, r * .9999, 0, t); }
+      { let t = typeof S.road === 'function' ? S.road(i) : S.road; if (CIZ.duz) t = duzYol(t); const L = S.roadLit || [1, 1, 1]; m[0] = L[0] * g * ban * dk; m[1] = L[1] * g * ban * dk; m[2] = L[2] * g * ban * dk; const r = t.rep; quad(-RW, 0, RW, 0, -RW, 0, RW, 0, 0, r * .9999, 0, t, 0, CIZ.duz ? 0 : CIZ.lv); }
       const sp = [S.tint[0] * g * dk, S.tint[1] * g * dk, S.tint[2] * g * dk, m[3], m[4], m[5]]; sp1 = sp;
       if (S.rail) for (const r of S.rail(i)) { const q = r.c || [1, 1, 1]; m[0] = sp[0] * q[0]; m[1] = sp[1] * q[1]; m[2] = sp[2] * q[2]; quad(r.x, r.y0, r.x, r.y1, r.x, r.y0, r.x, r.y1, r.t.rep, 0, 0, r.t); }
       if (S.lines) for (const q of S.lines(i)) V.seg(cx + (xa + q[0]) * F * qa, hy - (ya + lerp(q[1], q[2], ta)) * F * qa, cx + (xb + q[0]) * F * qb, hy - (yb + q[2]) * F * qb, Math.max(1, q[3] * F * qa), mix(hex(q[4]), fogc, f), Math.min(1, q[3] * F * qa));
       for (const b of T.blocks[i]) {
         const L = b.side > 0 ? S.wallR : S.wallL; m[0] = L[0] * g; m[1] = L[1] * g; m[2] = L[2] * g; quad(b.x * b.side, 0, b.x * b.side, b.h, b.x * b.side, 0, b.x * b.side, b.h, 0, b.h, 0, b.t);
-        if (i === b.i0) { m[0] = S.wallF[0] * g; m[1] = S.wallF[1] * g; m[2] = S.wallF[2] * g; const X1 = cx + (xa + b.x * b.side) * F * qa, X2 = cx + (xa + (b.x + b.d) * b.side) * F * qa, Y1 = hy - ya * F * qa, Y2 = hy - (ya + b.h) * F * qa, r = b.t.rep, lv = clamp(Math.log2(b.t.size / r * za / F) + .1 | 0, 0, 4), U = b.d / r, Vv = b.h / r; tri(V, X1, Y1, 1, 0, 9, X2, Y1, 1, U, 9, X2, Y2, 1, U, 9 + Vv, b.t, lv, m); tri(V, X1, Y1, 1, 0, 9, X2, Y2, 1, U, 9 + Vv, X1, Y2, 1, 0, 9 + Vv, b.t, lv, m); }
+        if (i === b.i0) { m[0] = S.wallF[0] * g; m[1] = S.wallF[1] * g; m[2] = S.wallF[2] * g; const X1 = cx + (xa + b.x * b.side) * F * qa, X2 = cx + (xa + (b.x + b.d) * b.side) * F * qa, Y1 = hy - ya * F * qa, Y2 = hy - (ya + b.h) * F * qa, r = b.t.rep, lv = clamp(Math.log2(b.t.size / r * za / F) + .1 + CIZ.lv | 0, 0, 4), U = b.d / r, Vv = b.h / r; tri(V, X1, Y1, 1, 0, 9, X2, Y1, 1, U, 9, X2, Y2, 1, U, 9 + Vv, b.t, lv, m); tri(V, X1, Y1, 1, 0, 9, X2, Y2, 1, U, 9 + Vv, X1, Y2, 1, 0, 9 + Vv, b.t, lv, m); }
       }
       if (S.asky && _z[k] > near) { const h = S.asky(i); if (h > 1) for (const e of [-9.2, 9.2]) { const X = cx + (_x[k] + e) * F / _z[k]; V.seg(X, hy - (_y[k] + .5) * F / _z[k], X, hy - (_y[k] + h) * F / _z[k], 1, mix(hex(0xd8c8dc), fogc, f), clamp(.16 * F / _z[k], .16, 1)); } }
       if (_z[k] > near) for (const o of T.items[i]) this.item(V, o, cx + (_x[k] + o.x) * F / _z[k], hy - (_y[k] + o.y) * F / _z[k], F / _z[k], sp, g);

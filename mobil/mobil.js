@@ -56,13 +56,17 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) { if (B.contains("oyunda") && !E.son) mola("Mola"); SES.dur(); } else SES.devam(); });
 
   // ---- radyo ve ayarlar
+  let ort = 10, bek = 0;
   const ist = $("#istasyonlar"), RL = [["oto", "Otomatik"], ...SES.PARCA.map(p => [p.id, p.ad, p.tur]), ["kapali", "Kapalı", ""]];
   ist.append(...RL.map(([id, ad]) => { const b = document.createElement("button"); b.type = "button"; b.dataset.i = id; b.textContent = ad; b.onclick = () => SES.istasyon(id); return b; }));
   SES.dinle(p => { for (const b of $$("button", ist)) b.setAttribute("aria-pressed", b.dataset.i === SES.D.istasyon); $("#calan").textContent = p ? p.ad + ", " + p.tur : "Radyo kapalı"; });
   for (const [i, k] of [["#sMuzik", "muzik"], ["#sMotor", "motor"]]) { $(i).value = SES.D[k]; $(i).oninput = e => { SES.ac(); SES.ses(k, +e.target.value); }; }
+  // görünüm: seçince arkadaki sahne hemen değişir
+  const gl = $("#gorunum"), gor = id => { const s = OYUN.gorunum(id), g = GORUNUM.L.find(g => g.id === s); for (const b of $$("button", gl)) { const e = b.dataset.g === s; b.setAttribute("aria-pressed", e); if (e) b.scrollIntoView({ block: "nearest", inline: "nearest" }); } $("#gne").textContent = g.ne; ort = 10; bek = 0; if (E.S) { E.size(); E.draw(); } };
+  gl.append(...GORUNUM.L.map(g => { const b = document.createElement("button"), i = new Image(320, 180), s = document.createElement("span"); b.type = "button"; b.dataset.g = g.id; i.src = `kare/g_${g.id}.webp`; i.alt = ""; s.textContent = g.ad; b.append(i, s); b.onclick = () => gor(g.id); return b; }));
   const tam = $("#tam"); if (document.fullscreenEnabled) { tam.hidden = false; tam.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { tam.hidden = true; }); }
 
   // ---- döngü: yavaş telefonda çözünürlük kendiliğinden düşer
-  let once = 0, ort = 10, bek = 0, tekk = 0; const kare = t => { requestAnimationFrame(kare); if (ort > 24 && (tekk ^= 1)) return; const dt = (t - once) / 1000; once = t; if (!$("#menu").hidden) vitrin(Math.min(.05, dt)); SES.izle(E, B.contains("oyunda") && !durdu); if (!durdu) { K.tazele(); nitroOgret(); } if (!E.S || durdu || document.hidden) return; const t0 = performance.now(); E.size(); E.step(dt); E.draw(); const u = performance.now() - t0; ort += (u - ort) * .05; if (++bek > 80 && ort > 14 && secim.kalite > .55) { secim.kalite -= .15; bek = 0; ort = 10; } };
-  SES.pist(A.pist); tazele(); yerles(); await gez(); $("#yukleniyor").remove(); panel("menu"); tazele(true); requestAnimationFrame(kare); globalThis.__m = { E, A, SES, ort: () => [ort, secim.kalite] };
+  let once = 0, tekk = 0; const kare = t => { requestAnimationFrame(kare); if (ort > 24 && (tekk ^= 1)) return; const dt = (t - once) / 1000; once = t; if (!$("#menu").hidden) vitrin(Math.min(.05, dt)); SES.izle(E, B.contains("oyunda") && !durdu); if (!durdu) { K.tazele(); nitroOgret(); } if (!E.S || durdu || document.hidden) return; const t0 = performance.now(); E.size(); E.step(dt); E.draw(); const u = performance.now() - t0; ort += (u - ort) * .05; if (++bek > 80 && ort > 14 && secim.kalite > .55) { secim.kalite -= .15; bek = 0; ort = 10; } };
+  SES.pist(A.pist); tazele(); yerles(); gor(); await gez(); $("#yukleniyor").remove(); panel("menu"); tazele(true); requestAnimationFrame(kare); globalThis.__m = { E, A, SES, ort: () => [ort, secim.kalite] };
 })();

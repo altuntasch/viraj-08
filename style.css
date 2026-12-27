@@ -55,7 +55,7 @@ progress{width:min(300px,70vw);height:12px;accent-color:#ffd23c}
 .ayar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin-top:6px}
 .ayar label{font-weight:600;display:grid;gap:4px}
 .ayar button{grid-column:1/-1;background:#ffd23c;border-color:#ffd23c;color:#1c1414;font-weight:800}
-@media(min-width:900px){.ayar{grid-template-columns:repeat(5,minmax(0,1fr)) auto}.ayar button{grid-column:auto}}
+@media(min-width:900px){.ayar{grid-template-columns:repeat(6,minmax(0,1fr)) auto}.ayar button{grid-column:auto}}
 [data-scr=yaris]{height:clamp(440px,82vh,900px);touch-action:pan-y;cursor:pointer}
 [data-scr=yaris]:focus-visible{outline-offset:-4px}
 .keys{display:flex;flex-wrap:wrap;gap:10px 36px;padding-block:20px 28px}

@@ -15,6 +15,8 @@ const OYUN = (() => {
     kas: ["Akıcı", 10, "sedan2 karpuz dolmus moto sedan3 tir"], kapadokya: ["Sakin", 7, "traktor karpuz sedan traktor sedan3 dolmus"], ankara: ["Kalabalık", 18, "otobus dolmus sedan2 taksi sedan dolmus moto otobus"], eymir: ["Sakin", 5, "sedan3 moto sedan karpuz"]
   };
   const secim = { kolay: true, kalite: 1 };
+  // seçilen görünüm hatırlanır; değişince çözünürlük yeniden ölçülür
+  const gorunum = id => { if (id) { GORUNUM.sec(id); secim.kalite = 1; try { localStorage.setItem("viraj-gorunum", id); } catch {} } return GORUNUM.simdi.id; }; try { GORUNUM.sec(localStorage.getItem("viraj-gorunum")); } catch {}
   // ---- yükleme
   const js = f => new Promise((ok, no) => { const s = document.createElement("script"); s.src = f; s.onload = ok; s.onerror = no; document.head.append(s); });
   const tuval = document.createElement("canvas"), tg = tuval.getContext("2d", { willReadFrequently: true });
@@ -64,8 +66,9 @@ const OYUN = (() => {
     // sıralama: önde olandan sona
     sirala() { return [...this.cpu.filter(o => o.rakip), ...this.P].sort((a, b) => a.done && b.done ? a.done - b.done : a.done ? -1 : b.done ? 1 : b.z - a.z); }
     size() {
-      const r = this.cv.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1), en = this.yer2 === "yan" ? r.width / 2 : r.width, want = (en < 480 ? 330 : en < 950 ? 480 : 620) * secim.kalite, k = Math.max(1, Math.round(en * d / want)), W = Math.min(this.yer2 === "yan" ? 1200 : 760, Math.ceil(r.width * d / k)) & ~1, Hh = Math.min(780, Math.ceil(r.height * d / k)) & ~1;
-      if (W !== this.W || Hh !== this.H) { this.W = W; this.H = Hh; this.cv.width = W; this.cv.height = Hh; this.V = this.yer2 === "tek" ? new Spr(W, Hh) : this.yer2 === "yan" ? new Spr(W / 2 - 1, Hh) : new Spr(W, Hh / 2 - 1); this.img = this.g.createImageData(W, Hh); this.out = new Uint32Array(this.img.data.buffer); }
+      const r = this.cv.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1), G = GORUNUM.simdi, en = this.yer2 === "yan" ? r.width / 2 : r.width, ref = en < 480 ? 330 : en < 950 ? 480 : 620, kat = w => Math.max(1, Math.round(en * d / w)), want = ref * secim.kalite * G.en, k = G.duz ? Math.max(1, en * d / want) : kat(want), W = Math.min(this.yer2 === "yan" ? 1200 : 760, Math.ceil(r.width * d / k)) & ~1, Hh = Math.min(780, Math.ceil(r.height * d / k)) & ~1;
+      if (W !== this.W || Hh !== this.H || G !== this.G) { this.G = G; this.cv.style.imageRendering = G.duz ? "auto" : ""; this.W = W; this.H = Hh; this.cv.width = W; this.cv.height = Hh; this.V = this.yer2 === "tek" ? new Spr(W, Hh) : this.yer2 === "yan" ? new Spr(W / 2 - 1, Hh) : new Spr(W, Hh / 2 - 1); { const V = this.V, o = kat(ref) / k, q0 = V.w / o > 460 && V.h / o > 250 ? 2 : 1, q = q0 * o; V.q = Math.max(1, q0 === 1 ? Math.floor(q + .7) : Math.round(q)); } // yazı boyu görünümden bağımsız
+        this.img = this.g.createImageData(W, Hh); this.out = new Uint32Array(this.img.data.buffer); }
     }
     step(ham) { // kare süresi yumuşatılır, fizik küçük adımlarla ilerler
       this.dtS += (clamp(ham, .004, .05) - this.dtS) * .12; const dt = this.dtS, n = Math.max(1, Math.ceil(dt * 120)); for (let i = 0; i < n; i++) this.adim(dt / n);
@@ -136,7 +139,7 @@ const OYUN = (() => {
       this.P.forEach((p, k) => {
         const mv = o => ({ car: o.car, x: o.x, z: o.z + 7.2, yaw: o.yaw, brake: o.brake, memo: o === p ? p.memo : (o["m" + k] || (o["m" + k] = {})), ust: this.mod === "gezi" ? null : o === p ? (v, X, Y, s) => { p.ciz = [X, Y, s]; } : (v, X, Y, s) => this.ustu(v, o, X, Y, s) }), movers = [...this.cpu, ...this.P.filter(q => q !== p)].map(mv); movers.push(mv(p));
         const sars = (p.off && p.v > 8 ? Math.sin(this.time * 23) * .02 : 0) + p.darbe * Math.sin(this.time * 40) * .05;
-        S.render(V, { x: p.x * .82, z: p.z, h: 2.3 + sars, bg: p.bg, fov: p.fov, hz: yer === "ust" || yer === "karsi" ? .44 : this.mod === "gezi" ? .5 : vh > vw * 1.3 ? .52 : .47 }, movers); this.fx(V, p); bloom(V, S.S.th, S.S.bl); quantize(V.d, vw, vh, V.d);
+        S.render(V, { x: p.x * .82, z: p.z, h: 2.3 + sars, bg: p.bg, fov: p.fov, hz: yer === "ust" || yer === "karsi" ? .44 : this.mod === "gezi" ? .5 : vh > vw * 1.3 ? .52 : .47 }, movers); this.fx(V, p); bloom(V, S.S.th, S.S.bl * this.G.isik); this.G.son(V, { hiz: clamp((p.v - 12) / 50, 0, 1.25) });
         if (this.mod !== "gezi") this.hud(V, p, k);
         if (yer === "yan") for (let y = 0; y < vh; y++) out.set(V.d.subarray(y * vw, y * vw + vw), y * W + k * (vw + 2)); else { const o = yer === "tek" ? 0 : k * (vh + 2) * W; out.set(V.d, o); if (yer === "karsi" && !k) out.subarray(0, vw * vh).reverse(); }
       });
@@ -148,7 +151,7 @@ const OYUN = (() => {
     ustu(V, o, X, Y, s) {
       if (o.rakip || o instanceof Player) {
         if (o.yak > 0) { const r = s * .34; for (const e of [-.3, .3]) V.glow(X + e * s, Y - .42 * s, r * (1.1 + Math.random() * .5), 40, 120, 230); }
-        if (s < 1.6 || this.mod !== "yaris") return; const q = V.w > 460 && V.h > 250 ? 2 : 1, y = Math.round(Y - 1.62 * s - 13 * q), x = Math.round(X - 4.5 * q); V.rect(x, y, 9 * q, 9 * q, BLACK); V.rect(x, y + 9 * q, 9 * q, 2 * q, hex(RENKH[o.car])); text(V, String(this._yer.get(o)), x + 2 * q, y + q, WHT, q, 0);
+        if (s < 1.6 || this.mod !== "yaris") return; const q = V.q, y = Math.round(Y - 1.62 * s - 13 * q), x = Math.round(X - 4.5 * q); V.rect(x, y, 9 * q, 9 * q, BLACK); V.rect(x, y + 9 * q, 9 * q, 2 * q, hex(RENKH[o.car])); text(V, String(this._yer.get(o)), x + 2 * q, y + q, WHT, q, 0);
       } else if (o.sinyal && Math.sin(this.time * 22) > 0) { const g = GOVDE[CARS[o.car]][0]; V.glow(X + o.sinyal * g * .86 * s, Y - .8 * s, Math.max(2.5, s * .4), 230, 130, 10); }
     }
     fx(V, p) {
@@ -164,7 +167,7 @@ const OYUN = (() => {
       if (p.surt > .2) { const yn = p.x > 0 ? 1 : -1; for (let i = 0; i < 9; i++) { const a = hash(i, t * 40 | 0), b = hash(t * 40 | 0, i); V.glow(cx + yn * (1.35 + a * .3) * s, cy - (.1 + b * .8) * s, 2 + a * 4, 220, 150, 50); } }
     }
     hud(O, p, k) {
-      const W = O.w, h = O.h, q = W > 460 && h > 250 ? 2 : 1, m = 8 * q, t = this.time - 3.6, son = p.done || Math.max(0, t), tm = v => (v / 60 | 0) + ":" + (v % 60).toFixed(1).padStart(4, "0"), sp = String(Math.round(p.v * 3.9)), tur = clamp(1 + Math.floor((p.z - this.a * SL) / this.S.T.len), 1, this.tur);
+      const W = O.w, h = O.h, q = O.q, m = 8 * q, t = this.time - 3.6, son = p.done || Math.max(0, t), tm = v => (v / 60 | 0) + ":" + (v % 60).toFixed(1).padStart(4, "0"), sp = String(Math.round(p.v * 3.9)), tur = clamp(1 + Math.floor((p.z - this.a * SL) / this.S.T.len), 1, this.tur);
       const orta = (s, Y, c, b) => { while (b > 1 && tw(s, b) > W - 8) b--; const x = Math.round((W - tw(s, b)) / 2), e = Math.max(1, b >> 1); for (const [i, j] of [[-e, -e], [0, -e], [e, -e], [-e, 0], [e, 0], [-e, e], [0, e], [e, e], [b, b]]) text(O, s, x + i, Y + j, BLACK, b, 0); text(O, s, x, Y, c, b, 0); };
       // sol üst: kaçıncıyım ve kim nerede
       const L = [...this._yer.keys()], y0 = this._yer.get(p), yeni = this.time - (p.oynadi ?? -9) < .5 && Math.sin(this.time * 30) > 0, lq = h < 300 * q ? Math.max(1, q - 1) : q, ay = 9 * lq; text(O, String(y0), m, m, yeni ? WHT : YEL, q * 3); text(O, "/" + L.length, m + 17 * q, m + 14 * q, WHT, q);
@@ -206,5 +209,5 @@ const OYUN = (() => {
   };
   // pist rekoru bu telefonda saklanır
   const rekor = (pist, sn) => { let R = {}; try { R = JSON.parse(localStorage.getItem("viraj-rekor") || "{}"); } catch {} const e = R[pist], yeni = sn && (!e || sn < e); if (yeni) { R[pist] = sn; try { localStorage.setItem("viraj-rekor", JSON.stringify(R)); } catch {} } return { eski: e, yeni }; };
-  return { ISIM, RENKH, TRAFIK, rekor, secim, deste, kumanda, js, img, yukle, Screen, Player, RENK, GOVDE };
+  return { ISIM, RENKH, TRAFIK, rekor, secim, gorunum, deste, kumanda, js, img, yukle, Screen, Player, RENK, GOVDE };
 })();
