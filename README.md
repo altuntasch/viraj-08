@@ -47,4 +47,5 @@ node test/denet.js bogaz ankara      # üç ustalıkta yapay sürücü (ZOR=1 il
 node test/titre.js kas kopru         # titreme ve iç içe geçme ölçümü
 node test/g1.js a bogaz 12           # mobil görüntü ve nitro (Playwright, 8124 açıkken)
 node test/m2.js dik                  # dokunma ve kontroller: dik, yatay, iki, yan, kesik, klavye
+node test/uyku.js uyku               # ses uyuyunca geri geliyor mu: uyku, tutuk, donuk, sessiz, saat, gizle, sayfa
 ```
