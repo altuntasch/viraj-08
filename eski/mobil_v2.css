@@ -1,0 +1,67 @@
+:root{color-scheme:dark;--mor:#2a1530;--krem:#fff1dc;--sari:#ffd23c;--kir:#d8202c;--gece:#0b0a10}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{position:fixed;inset:0 0 var(--kes,0px);margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:var(--gece);color:var(--krem);font:17px/1.45 Overpass,"Trebuchet MS",sans-serif}
+h1,h2,h3,p{margin:0}h2{font-size:34px;line-height:1.05;font-weight:800}h3{font-size:17px;margin-top:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font:600 17px/1.15 Overpass,sans-serif;min-height:48px;padding:4px 14px 0;border:2px solid var(--krem);border-radius:10px;background:transparent;color:inherit;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--sari);outline-offset:2px}
+canvas{display:block;image-rendering:pixelated}
+svg{width:46%;height:46%;fill:currentColor;display:block;margin:auto}
+
+/* oyun alanı: görüntü bütün ekran, tuşlar arabanın iki yanında */
+#sahne{position:absolute;inset:0;touch-action:none}
+#ekran{width:100%;height:100%;outline:none}
+.deste{position:absolute;inset:0;pointer-events:none;display:none}
+.oyunda .deste{display:block}.oyunda.tek .deste.ust{display:none}
+.t{position:absolute;bottom:var(--y);width:var(--b);height:var(--b);display:grid;place-items:center;border-radius:20px;background:#fff1dce0;color:var(--mor);touch-action:none;pointer-events:auto;box-shadow:0 6px 0 #6d4a5ccc}
+.t[data-t="-1"]{left:10px}.t[data-t="1"]{right:10px}
+.t.fren{right:10px;bottom:calc(var(--y) + var(--b) + 22px);height:52px;padding-top:4px;border-radius:16px;font-weight:800;background:#ffd23ce0}
+.t.bas{transform:translateY(4px);box-shadow:0 2px 0 #6d4a5c;background:var(--sari)}.t.fren.bas{background:#fff}
+.dik{--b:100px;--y:28%}.dik.tek .t.fren{bottom:calc(var(--y) - 74px)}.yatay{--b:clamp(84px,27vh,116px);--y:20%}
+.dik.iki{--b:84px;--y:16%}.dik.iki .deste.ust{bottom:50%;transform:rotate(180deg)}.dik.iki .deste.alt{top:50%}
+.yatay.iki{--b:76px}.yatay.iki .deste.ust{right:50%}.yatay.iki .deste.alt{left:50%}
+.iki .t.fren{height:44px;bottom:calc(var(--y) + var(--b) + 14px);font-size:15px}
+#ara{position:absolute;display:none;gap:8px;z-index:2;top:8px;left:50%;transform:translateX(-50%)}
+.oyunda #ara{display:flex}.dik.iki #ara{top:50%;transform:translate(-50%,-50%)}
+.yatay.iki #ara{flex-direction:column;top:58px}
+#ara button{width:46px;min-height:46px;padding:0;background:#0b0a10d0;border-color:transparent}
+#kanal{color:var(--sari)}#kanal svg{width:54%;height:54%}
+#ipucu,#say{position:absolute;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none}
+#ipucu{top:33%;width:max-content;max-width:calc(100% - 28px);padding:10px 16px 7px;border-radius:12px;background:#0b0a10e0;color:var(--sari);font-weight:600;text-align:center;line-height:1.3}
+.yatay #ipucu{top:auto;bottom:12px}
+#say{top:24%;font-size:130px;line-height:1;font-weight:800;color:var(--sari);text-shadow:0 7px 0 var(--gece)}
+@media(prefers-reduced-motion:no-preference){.ogren .t:not(.fren):not(.bas){animation:nabiz 1s ease-in-out infinite}@keyframes nabiz{50%{background:var(--sari)}}}
+
+/* paneller */
+.yatay #basla{position:sticky;bottom:10px;z-index:1}
+.panel{position:absolute;z-index:3;background:var(--mor);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+.dik .panel{left:0;right:0;bottom:0;max-height:100%;border-top:6px solid var(--sari)}
+.yatay .panel{top:0;bottom:0;right:0;width:min(440px,54vw);border-left:6px solid var(--sari)}
+.ic{display:grid;gap:14px;padding:18px 18px 26px;max-width:560px;margin:auto}
+.yatay .ic{min-height:100%;align-content:center}
+.panel p{color:#e9cdbd;font-size:16px}
+.ana{min-height:60px;background:var(--kir);border-color:var(--kir);color:#fff;font-size:22px;font-weight:800}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+[aria-pressed=true]{background:var(--sari);border-color:var(--sari);color:#1c1414}
+.pistler{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:4px 18px;scroll-padding-inline:18px;touch-action:pan-x;scrollbar-width:none;position:relative}
+.pistler button{flex:0 0 154px;scroll-snap-align:start;padding:0 0 5px;border:4px solid transparent;background:#45264c;overflow:hidden;text-align:left;font-size:16px;touch-action:pan-x}
+.pistler button[aria-pressed=true]{background:var(--sari);border-color:var(--sari)}
+.pistler img{display:block;width:100%;height:auto;margin-bottom:8px;pointer-events:none}.pistler span{padding:0 9px;white-space:nowrap}
+.arabalar{display:grid;gap:10px}.arabalar.cift{grid-template-columns:1fr 1fr}
+.araba{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:0 6px;text-align:center}
+.araba canvas{width:100%;max-width:230px;margin:auto}
+.araba button{padding:0;height:56px;border-color:#7d5a80}.araba p{grid-column:1/-1;line-height:1.25}.araba b{display:block;color:var(--krem);font-size:20px}
+.cift .araba{grid-template-columns:1fr 1fr}.cift .araba canvas{grid-column:1/-1;grid-row:1}.cift .araba span{display:none}
+.ust-sira{display:flex;justify-content:space-between;align-items:center;gap:16px}.ust-sira .ana{min-height:50px;font-size:19px;padding-inline:22px}
+#istasyonlar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#istasyonlar button{padding-inline:6px}
+.panel #calan{color:var(--sari);font-weight:600}
+.kay{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;font-weight:600;min-height:48px}
+input[type=range]{width:100%;height:44px;accent-color:var(--sari);touch-action:none}
+#yukleniyor{position:absolute;inset:0;z-index:5;background:var(--gece)}
+#yukleniyor img{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+#yukleniyor div{position:absolute;left:18px;right:18px;bottom:40px;display:grid;gap:8px;padding:16px;background:var(--gece);border-radius:12px;font-weight:600}
+progress{width:100%;height:14px;accent-color:var(--sari)}
+@media(max-height:430px){.ic{gap:9px;padding-block:12px}.pistler button{flex-basis:140px}.ana{min-height:50px}.yatay .araba canvas{max-width:150px}}

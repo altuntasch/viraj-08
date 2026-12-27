@@ -1,1 +1,50 @@
-# viraj-08
+# Viraj 08
+
+Türkiye'nin yollarında geçen, 90'ların bölünmüş ekran yarışlarını andıran retro araba oyunu. 12 pist, tek veya iki kişi, nitro, trafik ve yöresine göre çalan radyo. Kütüphane yok, düz JavaScript; görüntü piksel piksel tarayıcıda çiziliyor.
+
+## Oynamak
+
+```
+python3 -m http.server 8123                              # ana sayfa: http://localhost:8123
+sh mobil/topla.sh
+python3 -m http.server 8124 -d yayin/mobil               # mobil: http://localhost:8124
+```
+
+Klavye: tek kişide ok tuşları (veya A, D), aşağı ok fren, boşluk nitro. İki kişide birinci oyuncu A, D, S, W; ikinci oyuncu ok tuşları.
+
+## Dosyalar
+
+| Dosya | Ne yapar |
+|---|---|
+| `engine.js` | Yol ve sprite çizimi |
+| `scenes.js`, `tex.js` | 12 pist ve dokular |
+| `cars.js` | Araba çizimi, araç listesi |
+| `oyun.js` | Sürüş, çarpışma, nitro, rakipler, trafik, gösterge, kumanda |
+| `ses.js` | Motor sesi, efektler, 10 parçalık radyo |
+| `main.js`, `style.css`, `sayfa.py` | Ana sayfa. `index.html` elle değiştirilmez, `python3 sayfa.py` üretir |
+| `mobil/` | Mobil sürüm. `mobil/index.html` dosyasını `mobil/uret.py` üretir |
+| `spr.js`, `dokular.js`, `panolar.js`, `araba.js`, `araba2.js`, `trafik.js`, `garaj.js` | Paketlenmiş görseller, elle değiştirilmez |
+| `blender/` | Araba, trafik ve yapı modelleri; `blender/render/` çekilmiş kareler |
+| `DURAKLAR.md` | Sırada bekleyen duraklar |
+| `eski/` | Önceki sürümler |
+
+## Görselleri yeniden paketlemek
+
+Python'da `bpy`, `pillow` ve `numpy` gerekir.
+
+```
+node doku.js
+python pack.py blender/render/props blender/render/oyun blender/render/garaj
+python pack_trafik.py blender/render/trafik              # pack.py'den sonra
+```
+
+Bu adım `dev/*.raw` dosyalarını da üretir; ekransız testler onları kullanır.
+
+## Testler
+
+```
+node test/denet.js bogaz ankara      # üç ustalıkta yapay sürücü (ZOR=1 ile Normal ayar)
+node test/titre.js kas kopru         # titreme ve iç içe geçme ölçümü
+node test/g1.js a bogaz 12           # mobil görüntü ve nitro (Playwright, 8124 açıkken)
+node test/m2.js dik                  # dokunma ve kontroller: dik, yatay, iki, yan, kesik, klavye
+```

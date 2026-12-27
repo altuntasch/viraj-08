@@ -1,0 +1,6 @@
+# üretilen dosyalar
+dev/*.raw
+yayin/
+test/cikti/*
+!test/cikti/.gitkeep
+__pycache__/

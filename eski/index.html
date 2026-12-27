@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Viraj 08</title>
+<meta name="claude:search" content="Viraj 08 adlı retro araba yarışı oyununun sanat tasarımı. Hareketli piksel sahneler: Ardanuç kanyonu, Arhavi Çifte Köprü, Çoruh ve Deriner Barajı, Ankara gecesi, Kapadokya. İki kişilik bölünmüş ekran denenebilir, arabalar döndürülebilir. Lotus Turbo Challenge ve OutRun tarzı Amiga yarış oyunu konsepti.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1 class="sr">Viraj 08</h1>
+  <canvas data-scr="hero" role="img" aria-label="Oyunun açılış ekranı: kırmızı kama hatlı araba, gün batımında Cehennem Deresi Kanyonu'nda ilerliyor, üstte krom Viraj 08 logosu"></canvas>
+  <div class="band lead">
+    <p>Artvin'in virajlarında başlayan, Ankara'nın kapatılmış caddelerinde süren iki kişilik bir araba yarışı. Bu sayfadaki sahneler resim değil, oyunun çizim motorundan canlı geliyor.</p>
+    <button id="hareket" type="button">Hareketi durdur</button>
+  </div>
+</header>
+
+<main>
+<section class="cift">
+  <div class="band head"><h2>İki kişi, tek ekran</h2>
+    <p>Eski günlerdeki gibi üst yarı birinci, alt yarı ikinci oyuncunun. Dokunmadığında arabalar kendi gider.</p>
+    <label for="pist">Pist
+      <select id="pist"><option value="kanyon">Ardanuç</option><option value="arhavi">Arhavi</option><option value="coruh">Çoruh</option><option value="ankara">Ankara</option><option value="kapadokya">Kapadokya</option></select></label>
+  </div>
+  <canvas data-scr="cift" tabindex="0" aria-label="İki oyunculu bölünmüş ekran. Birinci oyuncu A, D ve S; ikinci oyuncu sol, sağ ve aşağı ok tuşlarıyla sürer."></canvas>
+  <div class="band keys"><p><b>1. oyuncu</b> <kbd>A</kbd> <kbd>D</kbd> direksiyon, <kbd>S</kbd> fren</p><p><b>2. oyuncu</b> <kbd>←</kbd> <kbd>→</kbd> direksiyon, <kbd>↓</kbd> fren</p><p>Önce ekrana tıkla. Gaz otomatik. Telefonda kendi yarında parmağını sağa sola kaydır.</p></div>
+</section>
+
+<section class="st kanyon">
+  <canvas data-scr="kanyon" role="img" aria-label="Kanyon duvarları açılıyor, solda düz tepeli kayanın üstünde Gevhernik Kalesi görünüyor"></canvas>
+  <div class="band"><h2>Cehennem Deresi Kanyonu<small>Ardanuç</small></h2>
+    <div class="cols"><div><h3>Gerçekte</h3><p>İlçeye yaklaşık 7 km. Haberlere göre 2,5 km uzunluğunda, 70 m genişliğinde, 200 m yüksekliğinde.</p></div>
+    <div><h3>Pistte</h3><p>Duvarlar yolu sıkıştırır, virajın arkası görünmez. Sonra kanyon bir anda açılır ve kayanın üstünde Gevhernik Kalesi çıkar.</p></div>
+    <div><h3>Işık</h3><p>Gün batımı. Güneş yalnız sağ duvarın üstüne vurur, yol mor gölgede kalır.</p></div></div></div>
+  <div class="pal" data-pal="kanyon" aria-hidden="true"></div>
+</section>
+
+<section class="st arhavi">
+  <canvas data-scr="arhavi" role="img" aria-label="Yağmurda çay bahçeleri arasından giden yol, sağda dere üstünde Çifte Köprü"></canvas>
+  <div class="band"><h2>Çifte Köprü<small>Arhavi, Ortacalar</small></h2>
+    <div class="cols"><div><h3>Gerçekte</h3><p>İki derenin buluştuğu yerde, birbirine dik duran tek kemerli iki taş köprü.</p></div>
+    <div><h3>Pistte</h3><p>Solda çay terasları, sağda dere. Kısa ve sık virajlar birbirine bağlanır, köprü düzlüğün sonunda ödül gibi belirir.</p></div>
+    <div><h3>Hava</h3><p>Yağmur, ıslak asfalt, dağın beline oturmuş sis. Öndeki arabanın serpintisi görüşü kapatır.</p></div></div></div>
+  <div class="pal" data-pal="arhavi" aria-hidden="true"></div>
+</section>
+
+<section class="st coruh">
+  <canvas data-scr="coruh" role="img" aria-label="Uçurum kenarında kırmızı beyaz bariyerli yol, ileride su bırakan Deriner Barajı"></canvas>
+  <div class="band"><h2>Çoruh ve Deriner Barajı<small>Artvin</small></h2>
+    <div class="cols"><div><h3>Gerçekte</h3><p>Çoruh üstünde 249 m yüksekliğinde, çift eğrilikli bir kemer baraj.</p></div>
+    <div><h3>Pistte</h3><p>En sert virajlar burada. Bir yan kaya, öbür yan boşluk. Baraja nehir tarafından gelir, tünele girer, göl tarafından çıkarsın.</p></div>
+    <div><h3>Işık</h3><p>Temiz öğle havası, karlı zirveler, turkuaz su. Tünelde turuncu lambalar.</p></div></div></div>
+  <div class="pal" data-pal="coruh" aria-hidden="true"></div>
+</section>
+
+<section class="st ankara">
+  <canvas data-scr="ankara" role="img" aria-label="Ankara'da akşam, bariyerlerle kapatılmış cadde, seyirciler ve ışıklı Atakule"></canvas>
+  <div class="band"><h2>Ankara yolları kapalı<small>Çankaya, Atakule, Anıtkabir</small></h2>
+    <div class="cols"><div><h3>Gerçekte</h3><p>Atakule 125 m, 1989'da açıldı. Anıtkabir'e giden Aslanlı Yol'da 24 aslan heykeli var.</p></div>
+    <div><h3>Pistte</h3><p>Şehir yarış için trafiğe kapanır: barikat, bariyer, kaldırımda seyirci. Önce Atakule'nin altından, sonra Anıtkabir'in önünden geçilir.</p></div>
+    <div><h3>Işık</h3><p>Güneş yeni batmış. Pencereler ve sokak lambaları sarı, Anıtkabir aydınlatılmış. Orada reklam panosu ve çarpışma efekti olmaz.</p></div></div></div>
+  <div class="pal" data-pal="ankara" aria-hidden="true"></div>
+</section>
+
+<section class="st kapadokya">
+  <canvas data-scr="kapadokya" role="img" aria-label="Şafakta peribacaları arasından geçen yol, gökyüzünde balonlar"></canvas>
+  <div class="band"><h2>Peribacaları<small>Kapadokya, Göreme</small></h2>
+    <div class="cols"><div><h3>Neden burada</h3><p>Türkiye turunun ilk Artvin dışı durağı için bir deneme. Uzaktan bakınca bile nerede olduğun anlaşılıyor.</p></div>
+    <div><h3>Pistte</h3><p>Geniş, hızlı, uzun kavisler. Artvin'de fren, burada son sürat.</p></div>
+    <div><h3>Işık</h3><p>Şafak. Pembe tüf, uzun gölge, havada balonlar, tekerlekten kalkan toz.</p></div></div></div>
+  <div class="pal" data-pal="kapadokya" aria-hidden="true"></div>
+</section>
+
+<section class="garaj band">
+  <h2>Garaj</h2>
+  <p>Gerçek marka yok, hepsi bize özgü. Parmağınla veya fareyle döndürebilirsin.</p>
+  <div class="cars">
+    <figure><canvas data-car="kirmizi" data-a=".55"></canvas><figcaption><b>Atmaca</b>Alçak, kama burunlu, arkası panjurlu. Adı Arhavi ve Hopa'nın atmacacılık geleneğinden. Düzlükte en hızlısı.</figcaption></figure>
+    <figure><canvas data-car="sari" data-a="1"></canvas><figcaption><b>Boğa</b>Köşeli, ağır, çift şeritli. Adı Kafkasör boğalarından. Çarpışmada yerinden oynamaz.</figcaption></figure>
+    <figure><canvas data-car="beyaz" data-a="2.4"></canvas><figcaption><b>Horon</b>Küçük ve ayağı hızlı. Son sürati düşük, sık virajda hepsini geçer.</figcaption></figure>
+  </div>
+  <h3>Yoldaki trafik</h3>
+  <div class="cars two">
+    <figure><canvas data-car="dolmus" data-a=".5" data-p="26"></canvas><figcaption><b>Dolmuş</b>Ne zaman duracağı belli olmaz.</figcaption></figure>
+    <figure><canvas data-car="kamyon" data-a=".45" data-p="21" data-w="170"></canvas><figcaption><b>Çay kamyonu</b>Kasası boyalı, yükü yeşil. Dar virajda geçmesi zor.</figcaption></figure>
+  </div>
+</section>
+
+<section class="kit band">
+  <h2>Yol kenarı</h2>
+  <p>Her pistin kendi eşyası var. Nerede olduğunu tabelayı okumadan bilmelisin.</p>
+  <div id="kit"></div>
+</section>
+
+<section class="kural band">
+  <h2>Retro, ama bugünün oyunu</h2>
+  <div class="cols iki">
+    <div><h3>1990'dan kalan</h3><ul><li>Pist başına 32 renk ve bunların yarı parlak kopyaları, Amiga'daki gibi</li><li>İri pikseller, noktalı renk geçişleri</li><li>Bölünmüş ekran ve yakıt göstergesi</li><li>Arabanın hep arkadan göründüğü sade kamera</li></ul></div>
+    <div><h3>Bugünden gelen</h3><ul><li>Düz zemin yerine gerçek kesitli arazi: duvar, uçurum, teras, tünel</li><li>Kayaya ve dağa yön veren tek güneş</li><li>Yağmur, sis, toz ve gece ışığı</li><li>Telefonda da dokunarak sürüş</li></ul></div>
+  </div>
+</section>
+</main>
+<footer class="band"><p>Mekânlar tanınsın diye çizildi, ölçekleri yarışa göre değişti. Sıralama ve süreler örnektir.</p>
+<p>Ölçülerin kaynakları: <a href="https://www.milliyet.com.tr/galeri/cehennem-deresi-kanyonu-59444">Milliyet</a>, <a href="https://en.wikipedia.org/wiki/Double_Bridge">Double Bridge</a>, <a href="https://www.wikiwand.com/en/articles/Deriner_Dam">Deriner Dam</a>, <a href="https://kureansiklopedi.com/tr/detay/atakule-b3f59">KÜRE Atakule</a>, <a href="https://ataturkansiklopedisi.gov.tr/bilgi/anitkabir/?pdf=3852">Atatürk Ansiklopedisi</a></p></footer>
+<script src="engine.js"></script><script src="cars.js"></script><script src="art.js"></script><script src="scenes.js"></script><script src="palettes.js"></script><script src="main.js"></script>
+</body>
+</html>

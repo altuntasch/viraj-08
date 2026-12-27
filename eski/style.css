@@ -1,0 +1,63 @@
+:root{color-scheme:dark;--g:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2a1530;color:#fff1dc;font:17px/1.55 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+canvas{display:block;image-rendering:pixelated}
+[data-scr]{width:100%;height:clamp(340px,66vh,720px);background:#0b0a10}
+.hero [data-scr]{height:min(80vh,860px);min-height:420px}
+.band{padding:clamp(28px,4vw,56px) var(--g)}
+.band>*{max-width:1240px;margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.05;font-weight:800;text-wrap:balance}
+h3{font-size:18px;font-weight:800;margin-bottom:4px}
+p{max-width:66ch}
+button,select{font:600 16px/1 Overpass,sans-serif;min-height:44px;padding:4px 18px 0;border:2px solid currentColor;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+select{background:#0b0a10;color:#fff1dc;padding:4px 12px 0;margin-left:8px}
+:focus-visible{outline:4px solid #ffd23c;outline-offset:2px}
+[data-scr=cift]:focus-visible{outline-offset:-4px}
+.lead{display:grid;padding-block:24px 30px}
+.lead>*{margin:0}
+@media(min-width:720px){.lead{grid-template-columns:1fr auto;gap:32px;align-items:center;padding-inline:max(var(--g),calc((100vw - 1240px)/2))}.lead p{font-size:20px;line-height:1.45}}
+.lead button{justify-self:start;margin-top:14px}
+@media(min-width:720px){.lead button{margin:0}}
+.cift{background:#d8202c;color:#fff}
+.cift .head{display:grid;gap:12px}
+.cift label{font-weight:600}
+[data-scr=cift]{height:clamp(420px,78vh,820px);touch-action:pan-y;cursor:pointer}
+.keys{display:grid;gap:10px;padding-block:20px 28px}
+@media(min-width:900px){.cift .head{grid-template-columns:1fr 1.2fr auto;align-items:end;gap:32px;padding-inline:max(var(--g),calc((100vw - 1240px)/2))}.cift .head>*{margin:0}.keys{grid-template-columns:auto auto 1fr;gap:36px;padding-inline:max(var(--g),calc((100vw - 1240px)/2))}.keys>*{margin:0}}
+kbd{display:inline-block;min-width:30px;padding:3px 8px 0;text-align:center;font:800 15px/24px Overpass,sans-serif;background:#fff1dc;color:#0b0a10;border-radius:5px;box-shadow:0 3px 0 #8a1226}
+/* turistik kahverengi yol levhası */
+.st h2{position:relative;width:fit-content;max-width:100%;margin:clamp(-92px,-7vw,-62px) 0 26px;padding:16px 22px 12px;background:#7a4420;color:#fff;border-radius:10px;box-shadow:inset 0 0 0 3px #7a4420,inset 0 0 0 6px #fff;font-size:clamp(26px,3.6vw,42px)}
+.st h2 small{display:block;font-size:17px;font-weight:600;line-height:1.4;margin-top:4px}
+.ankara h2{background:#1c4a9c;box-shadow:inset 0 0 0 3px #1c4a9c,inset 0 0 0 6px #fff}
+@media(min-width:1378px){.st h2{margin-left:calc((100vw - 1240px)/2 - var(--g))}}
+.cols{display:grid;gap:22px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.cols.iki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pal{display:flex;height:34px}.pal i{flex:1}
+.kanyon{background:#4a2340}.arhavi{background:#11382b}.coruh{background:#0c5560}.ankara{background:#2a1f55}
+.kapadokya{background:#f7c7a6;color:#3a1c2c}
+.garaj{background:#ffd23c;color:#1c1414}
+.garaj h2,.kit h2,.kural h2{margin-bottom:10px}
+.garaj h3{font-size:24px;margin-top:30px}
+.cars{display:grid;gap:26px;margin-top:20px}
+.cars canvas{width:100%;max-width:510px;cursor:grab;touch-action:pan-y}
+@media(min-width:720px){.cars{grid-template-columns:repeat(3,minmax(0,1fr))}.cars.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0}
+.cars figcaption{border-top:3px solid #1c1414;padding-top:12px}
+.cars b{display:block;font-size:26px;line-height:1.2;font-weight:800}
+.kit{background:#6f9fb4;color:#101a24}
+#kit{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-evenly;gap:34px 44px;margin-top:26px}
+#kit canvas{max-width:100%;margin-inline:auto}
+#kit figure{max-width:100%}
+#kit figcaption{text-align:center;font-weight:600;font-size:15px;margin-top:8px}
+.kural{background:#2a1530}
+.kural .cols{margin-top:22px}
+ul{margin:6px 0 0;padding-left:20px}li{margin-bottom:6px}
+footer{background:#0b0a10;font-size:15px;display:grid;gap:8px}
+footer a{color:#ffd23c}
+
+.band>p{max-width:1240px}
+.lead>p,.head>p{max-width:62ch}
+.cift .head>*,.keys>*{margin:0}
+.cift .head h2,.cift label{justify-self:start}
