@@ -3,7 +3,7 @@
 "use strict";
 const SES = (() => {
   // diziler: karardan yarım ses uzaklıkları (1.5 = koma sesi)
-  const Z = { huseyni: [0, 1.5, 3, 5, 7, 8.8, 10], dor: [0, 2, 3, 5, 7, 9, 10], minor: [0, 2, 3, 5, 7, 8, 10], nihavent: [0, 2, 3, 5, 7, 8, 11], hicaz: [0, 1, 4, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11] };
+  const Z = { huseyni: [0, 1.5, 3, 5, 7, 8.8, 10], dor: [0, 2, 3, 5, 7, 9, 10], minor: [0, 2, 3, 5, 7, 8, 10], nihavent: [0, 2, 3, 5, 7, 8, 11], hicaz: [0, 1, 4, 5, 7, 8, 10], kurdi: [0, 1, 3, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11] };
   // ezgi yazımı: "derece/süre", süre yazılmazsa 1 birim; "." es, "|" ölçü çizgisi; 8 = üst karar, 0 ve altı = kararın altı
   const PARCA = [
     { id: "ata", ad: "Ata Diyarı", tur: "Artvin barı", yer: ["kanyon"], birim: .176, olcu: 6, kok: 57, dizi: "dor", calgi: "akordeon", iki: "kemence", bas: "D..a..",
@@ -49,10 +49,30 @@ const SES = (() => {
       A: "5 5 5 4 5/2 5/2 | 6 5 4 5 4/2 3/2 | 4 4 4 3 4/2 4/2 | 5 4 3 4 3/2 2/2 | 3 3 3 2 3/2 3/2 | 4 3 2 3 2/2 1/2 | 2 3 4 3 2 1 2 0 | 1/2 1/2 1/4", Aa: "1 1 4 1 1 7 7 1",
       B: "8/2 8 7 8/2 8/2 | 9 8 7 8 7/2 6/2 | 7/2 7 6 7/2 7/2 | 8 7 6 7 6/2 5/2 | 6/2 6 5 6/2 5/2 | 5 6 5 4 5/2 5/2 | 4 5 4 3 2 3 2 1 | 1/2 1/2 1/4", Ba: "1 1 7 7 4 1 7 1",
       C: "1 1 3 1 4/2 3/2 | 1 1 3 1 5/2 4/2 | 5 5 6 5 4 4 5 4 | 3 3 4 3 2/2 1/2 | 1 1 3 1 4/2 3/2 | 1 1 3 1 5/2 8/2 | 7 6 5 4 5 4 3 2 | 1/2 1/2 1/4", Ca: "1 1 1 1 1 1 7 1",
-      form: "AABBCCAABBCC", vur: ["D.tkD.t.", "K...K...", "..s...s."], vur2: ["DtktD.tk", "K..KK...", "..S...S."] }
+      form: "AABBCCAABBCC", vur: ["D.tkD.t.", "K...K...", "..s...s."], vur2: ["DtktD.tk", "K..KK...", "..S...S."] },
+    // Ay, By: yaylıların ezgiye verdiği cevap
+    { id: "uzunyol", ad: "Uzun Yol Şoförü", tur: "Arabesk, ağır", yer: [], birim: .168, olcu: 16, kok: 57, dizi: "kurdi", calgi: "keman", iki: "yayli", bas: "D...a.D.D...a...", akor: true,
+      A: "5/4 ./2 5 6 5/2 4/2 3/4 | 4/4 ./2 4 5 4/2 3/2 2/4 | 3/4 ./2 3 4 3/2 2/2 1/4 | 2 3 2 1 2/4 ./8 | 8/4 ./2 8 9 8/2 7/2 6/4 | 7/4 ./2 7 8 7/2 6/2 5/4 | 6/2 5/2 4/2 5/2 4/2 3/2 2/4 | 1/8 ./8", Aa: "1 7 6 2 4 7 2 1",
+      Ay: "./16 | ./16 | ./16 | ./8 5 6 7 8 7 6 5 4 | ./16 | ./16 | ./16 | ./8 8 7 6 5 4 3 2 1",
+      B: "8/6 9 8 7/4 8/4 | 9/6 10 9 8/8 | 10/4 9/2 8/2 9/4 8/2 7/2 | 8/8 ./8 | 6/6 7 6 5/4 6/4 | 7/6 8 7 6/8 | 5/2 6/2 5/2 4/2 3/2 4/2 3/2 2/2 | 1/10 ./6", Ba: "1 7 6 1 4 7 2 1",
+      By: "./16 | ./12 12 11 10 9 | ./16 | ./8 8 9 10 9 8 7 6 5 | ./16 | ./12 10 9 8 7 | ./16 | ./10 5 4 3 2 1/2",
+      form: "AABBAABB", vur: ["D.t...t.D...t.kk", "h...h...h...h..."], vur2: ["D.t.tkt.D.D.t.kk", "h.hhs.h.h.hhs.h."] },
+    { id: "gurbet", ad: "Gurbet Otobüsü", tur: "Arabesk, fantezi", yer: [], birim: .134, olcu: 16, kok: 55, dizi: "hicaz", calgi: "elektro", iki: "yayli", bas: "D..aD.a.D..aD.a.", akor: true,
+      A: "1 2 3 4 5/2 5/2 4 5 4 3 4/2 ./2 | 3 4 3 2 3/2 3/2 2 3 2 1 2/2 ./2 | 1 2 3 4 5/2 6/2 7 6 5 4 5/2 ./2 | 4 3 2 3 2 1 0 1 1/4 ./4", Aa: "1 2 1 1", Ay: "./14 5 6 | ./14 3 4 | ./14 8 7 | ./12 5 6 7 8",
+      B: "8/4 7/2 8/2 9/4 8/4 | 7/4 6/2 7/2 8/4 5/4 | 6/4 5/2 6/2 7/4 6/4 | 5/8 ./8 | 4/4 5/2 6/2 5/4 4/4 | 3/4 4/2 5/2 4/4 3/4 | 2 3 4 5 4/2 3/2 2/2 3/2 2/2 1/2 | 1/8 ./8", Ba: "1 1 4 1 4 2 2 1",
+      By: "./16 | ./16 | ./16 | ./8 5 6 7 8 9 8 7 6 | ./16 | ./16 | ./16 | ./8 8 7 6 5 4 3 2 1",
+      form: "AABBAABB", vur: ["D.t.t.D.D.t.t.kk", "K...S...K...S..."], vur2: ["D.tkt.D.D.tkt.tk", "K..kS...K.K.S..k", "h.h.h.h.h.h.h.hh"] },
+    { id: "halay", ad: "Halay Başı", tur: "Davul zurna, halay", yer: [], birim: .124, olcu: 8, kok: 57, dizi: "huseyni", calgi: "zurna", iki: "zurna", bas: "D...D...",
+      A: "5/2 5 4 5/2 6/2 | 5 4 3 4 5/2 5/2 | 4/2 4 3 4/2 5/2 | 4 3 2 3 4/2 4/2 | 3/2 3 2 3/2 4/2 | 3 2 1 2 3/2 3/2 | 2 3 2 1 2/2 0/2 | 1/4 1/4", Aa: "1 1 4 4 1 1 7 1",
+      B: "8/2 8 7 8 9 8/2 | 7/2 7 6 7 8 7/2 | 6/2 6 5 6 7 6/2 | 5 6 5 4 5/4 | 8/2 8 7 8 9 8/2 | 7 8 7 6 5/2 6/2 | 5 4 3 4 3 2 1 2 | 1/4 1/4", Ba: "1 7 4 1 1 7 4 1",
+      form: "AABBAABB", vur: ["D..DD.t.", "K..K....", "..k..k.k"], vur2: ["D..DD.tk", "K..KK...", "s.s.s.ss"] },
+    { id: "gazino", ad: "Sahil Gazinosu", tur: "Seksenler, disko", yer: [], birim: .121, olcu: 16, kok: 57, dizi: "nihavent", calgi: "org", iki: "yayli", bas: "D.a.D.a.D.a.D.a.", akor: true,
+      A: "5/2 5 5 6/2 5/2 4/4 3/4 | 4/2 4 4 5/2 4/2 3/4 2/4 | 3/2 3 3 4/2 3/2 2/4 1/4 | 2/2 3/2 4/2 2/2 5/4 ./4 | 5/2 5 5 6/2 5/2 8/4 7/4 | 6/2 6 6 7/2 6/2 5/4 4/4 | 3/2 4/2 3/2 2/2 4/2 3/2 2/2 0/2 | 1/8 ./8", Aa: "1 4 1 5 1 4 5 1", Ay: "./16 | ./16 | ./16 | ./12 5 6 7 8 | ./16 | ./16 | ./16 | ./8 8/2 7/2 8/4",
+      B: "8/6 9/2 8/4 7/4 | 8/6 5/2 5/8 | 6/6 7/2 6/4 5/4 | 4/12 ./4 | 4/6 5/2 6/4 8/4 | 7/6 6/2 5/4 3/4 | 4/2 3/2 2/2 3/2 2/4 0/4 | 1/12 ./4", Ba: "1 1 4 5 4 1 5 1",
+      form: "AABBAABB", vur: ["K...K...K...K...", "....S.......S...", "..H...H...H...H."], vur2: ["K...K...K...K.k.", "....S..s....S.ss", "hhHhhhHhhhHhhhHh"] }
   ];
   const coz = s => s.split("|").map(b => b.trim().split(/\s+/).map(t => { const [d, u] = t.split("/"); return [d === "." ? null : +d, +(u || 1)]; }));
-  for (const p of PARCA) for (const k of "ABC") if (p[k]) p["n" + k] = coz(p[k]);
+  for (const p of PARCA) for (const k of "ABC") { if (p[k]) p["n" + k] = coz(p[k]); if (p[k + "y"]) p["y" + k] = coz(p[k + "y"]); }
   const frek = m => 440 * 2 ** ((m - 69) / 12), nota = (p, d) => { const z = Z[p.dizi], i = d - 1; return p.kok + z[((i % 7) + 7) % 7] + 12 * Math.floor(i / 7); };
 
   // ---- çalgılar (c: ses bağlamı, o: çıkış, t: an, f: frekans, u: süre)
@@ -72,6 +92,8 @@ const SES = (() => {
     zurna(c, o, t, f, u) { const b = suz(c, "peaking", 1500, 1.4, suz(c, "lowpass", 4200, .5, o)); b.gain.value = 9; const g = zarf(c, b, t, .03, .062, u * .96, .04), L = [osc(c, "sawtooth", f, g, t, u + .1), osc(c, "square", f, g, t, u + .1, 6)]; for (const x of L) { x.frequency.setValueAtTime(f * .94, t); x.frequency.linearRampToValueAtTime(f, t + .06); } if (u > .3) titret(c, L, t, u, 5.2, 28); },
     baglama(c, o, t, f, u, b) { const n = u >= b * 2 - .01 ? Math.round(u / b) : 1; for (let i = 0; i < n; i++) { const s = t + i * u / n, l = suz(c, "lowpass", 5200, 1, o); l.frequency.setValueAtTime(6200, s); l.frequency.exponentialRampToValueAtTime(900, s + .28); const g = vuruz(c, l, s, i ? .12 : .2, .34); osc(c, "sawtooth", f, g, s, .36, -4); osc(c, "sawtooth", f, g, s, .36, 5); osc(c, "triangle", f / 2, g, s, .36); const v = c.createBufferSource(); v.buffer = beyaz(c); v.connect(suz(c, "highpass", 3500, 1, vuruz(c, o, s, .05, .02))); v.start(s, Math.random() * .5, .03); } },
     buzuki(c, o, t, f, u, b) { const n = u > b * 1.5 ? Math.round(u / b * 1.5) : 1; for (let i = 0; i < n; i++) { const s = t + i * u / n, l = suz(c, "lowpass", 4200, 1, o), g = vuruz(c, l, s, i ? .1 : .17, .3); osc(c, "triangle", f, g, s, .32); osc(c, "sawtooth", f, g, s, .32, 6); osc(c, "square", f * 2, g, s, .32, -5); } },
+    keman(c, o, t, f, u) { const b = suz(c, "peaking", 2300, 1.1, suz(c, "lowpass", 5200, .5, o)); b.gain.value = 6; const g = zarf(c, b, t, .045, .095, u * .97, .06), L = [osc(c, "sawtooth", f, g, t, u + .15, -3), osc(c, "sawtooth", f, g, t, u + .15, 4)]; for (const x of L) { x.frequency.setValueAtTime(f * .915, t); x.frequency.exponentialRampToValueAtTime(f, t + Math.min(.11, u * .5)); } if (u > .25) titret(c, L, t, u, 5.8, 38); },
+    elektro(c, o, t, f, u, b) { const n = u >= b * 2 - .01 ? Math.round(u / b) : 1, w = c.createWaveShaper(); w.curve = kirp(c); const son = c.createGain(); son.gain.value = .1; w.connect(suz(c, "lowpass", 3600, .8, son)); son.connect(o); for (let i = 0; i < n; i++) { const s = t + i * u / n, g = vuruz(c, w, s, i ? .22 : .42, .36); osc(c, "sawtooth", f, g, s, .38, -5); osc(c, "sawtooth", f, g, s, .38, 6); osc(c, "triangle", f / 2, g, s, .38); } },
     klarnet(c, o, t, f, u) { const l = suz(c, "lowpass", 2700, .8, o), g = zarf(c, l, t, .016, .13, u * .94, .025), L = [osc(c, "square", f, g, t, u + .1), osc(c, "triangle", f, g, t, u + .1, 4)]; for (const x of L) { x.frequency.setValueAtTime(f * (Math.random() < .3 ? .89 : .965), t); x.frequency.exponentialRampToValueAtTime(f, t + .045); } if (u > .25) titret(c, L, t, u, 6.2, 34); },
     fuzz(c, o, t, f, u) { const w = c.createWaveShaper(); w.curve = kirp(c); const son = c.createGain(); son.gain.value = .11; w.connect(suz(c, "lowpass", 3000, .7, son)); son.connect(o); const g = zarf(c, w, t, .005, .5, u * .92, .03), L = [osc(c, "sawtooth", f, g, t, u + .1), osc(c, "sawtooth", f * 1.5, g, t, u + .1, 3)]; if (u > .4) titret(c, L, t, u, 5.5, 20); },
     org(c, o, t, f, u) { const g = zarf(c, o, t, .01, .045, u * .95, .03), L = [1, 2, 3, 4].map(k => osc(c, "sine", f * k, g, t, u + .1)); titret(c, L, t, u, 6.5, 9); },
@@ -89,6 +111,7 @@ const SES = (() => {
   const olcu = (c, o, eko, p, t, n) => {
     const P = p._p || (p._p = plan(p)), [k, i, nt, b] = P[n % P.length], tekrar = b % 2, dolu = b >= 2, B = p.birim, ak = p["" + k + "a"].split(" "), kd = +ak[i % ak.length]; let u = 0;
     for (const [d, s] of nt) { if (d != null) { const f = frek(nota(p, d)); CAL[p.calgi](c, eko, t + u * B, f, s * B, B); if (dolu && tekrar && p.iki) { const e = p.iki === "cingirak" || p.iki === "synth" || p.iki === "baglama" ? 0 : p.calgi === p.iki ? 12 : 0; const g = c.createGain(); g.gain.value = .5; g.connect(eko); CAL[p.iki](c, g, t + u * B, f * 2 ** (e / 12), s * B, B); } } u += s; }
+    if (p["y" + k] && b) { let u = 0; const g = c.createGain(); g.gain.value = 1.15; g.connect(eko); for (const [d, s] of p["y" + k][i]) { if (d != null) CAL.yayli(c, g, t + u * B, frek(nota(p, d)), s * B, B); u += s; } }
     const kb = (kd - 1) % 7, kokB = z => frek(nota(p, z) - (p.kok > 56 ? 24 : 12)); [...p.bas].forEach((h, j) => { if (h !== ".") { let s = 1; while (j + s < p.bas.length && p.bas[j + s] === "." && s < 4) s++; bas(c, o, t + j * B, h === "a" ? kokB(kb + 1) * 1.4983 : kokB(kb + 1), s * B); } });
     if (p.akor && dolu) for (const e of [0, 2, 4]) { const g = c.createGain(); g.gain.value = .45; g.connect(eko); CAL.yayli(c, g, t, frek(nota(p, kb + 1 + e)), p.olcu * B * .96, B); }
     if (p.arp) [...p.arp].forEach((h, j) => { if (p.id === "gol" || b >= 1) { const g = c.createGain(); g.gain.value = p.id === "gol" ? .55 : .3; g.connect(eko); CAL[p.id === "gol" ? "cingirak" : "synth"](c, g, t + j * B, frek(nota(p, kb + +h)) * (p.id === "gol" ? .5 : 1), B * .8, B); } });
@@ -121,6 +144,9 @@ const SES = (() => {
   const sus = () => { M.forEach((_, k) => motor(k, 0, 0, 0, 0, false)); };
   const efekt = (ad, g = 1) => { if (!c || c.state !== "running") return; const t = c.currentTime; if (ad === "carp") { ses1(c, efektG, t, "lowpass", 900, 1, .3 + g * .5, .22); in_(c, efektG, t, 120, 48, .3 + g * .4, .2); } else if (ad === "surt") { ses1(c, efektG, t, "bandpass", 2400, 3, .22 * g, .16); } else if (ad === "nitro") { const n = c.createBufferSource(); n.buffer = beyaz(c); const b = suz(c, "bandpass", 500, 1.1, zarf(c, efektG, t, .05, .5, 1.3, .35)); b.frequency.setValueAtTime(420, t); b.frequency.exponentialRampToValueAtTime(3200, t + .55); b.frequency.exponentialRampToValueAtTime(900, t + 1.7); n.loop = true; n.connect(b); n.start(t); n.stop(t + 1.8); in_(c, efektG, t, 70, 150, .3, .6); }
     else if (ad === "bos") ses1(c, efektG, t, "bandpass", 1500, 4, .16, .05); else if (ad === "kil") [0, 7].forEach((d, i) => osc(c, "square", 587 * 2 ** ((d + g * 2) / 12), vuruz(c, efektG, t + i * .06, .09, .13), t + i * .06, .15)); else if (ad === "gec") [0, 4, 7].forEach((d, i) => osc(c, "triangle", 659 * 2 ** (d / 12), vuruz(c, efektG, t + i * .05, .16, .16), t + i * .05, .18));
+    else if (ad === "korna") [0, .17].forEach(d => [392, 494].forEach(f => osc(c, "square", f, zarf(c, efektG, t + d, .01, .07, .11, .02), t + d, .16))); else if (ad === "tik") osc(c, "square", 1180, vuruz(c, efektG, t, .07, .05), t, .06); else if (ad === "az") [0, .22, .44].forEach(d => osc(c, "square", 740, vuruz(c, efektG, t + d, .1, .12), t + d, .14));
+    else if (ad === "ye") { if (g === 0) [0, .13, .26, .39].forEach((d, i) => { osc(c, "sine", 2900 + (i & 1) * 420, vuruz(c, efektG, t + d, .13, .3), t + d, .32); osc(c, "sine", 6400, vuruz(c, efektG, t + d, .04, .1), t + d, .12); }); else [0, .19, .38].forEach(d => { ses1(c, efektG, t + d, "bandpass", 1500, 1.5, .3, .07); ses1(c, efektG, t + d + .05, "highpass", 3800, 1, .12, .05); }); } // kaşık şıngırtısı ya da çıtırtı
+    else if (ad === "flas") { ses1(c, efektG, t, "highpass", 2600, 1, .5, .05); ses1(c, efektG, t + .08, "bandpass", 4200, 2, .34, .08); osc(c, "sine", 5200, vuruz(c, efektG, t + .1, .05, .5), t + .1, .52); }
     else if (ad === "say") osc(c, "square", 440, vuruz(c, efektG, t, .2, .22), t, .24); else if (ad === "basla") osc(c, "square", 880, vuruz(c, efektG, t, .24, .55), t, .6); else if (ad === "bitti") [0, 4, 7, 12].forEach((d, i) => osc(c, "square", 523 * 2 ** (d / 12), vuruz(c, efektG, t + i * .12, .18, .35), t + i * .12, .4)); };
   // oyun ekranından her karede çağrılır
   let sonSay = 9; const izle = (s, acik) => { if (!c) return; if (!acik || !s || s.mod !== "yaris") return sus(); const iki = s.P.length > 1; s.P.forEach((p, k) => motor(k, p.v, p.brake ? 0 : s.time < 3.6 ? .3 : 1, p.off || p.surt > .5, iki ? (k ? .5 : -.5) : 0, true)); if (!iki && M[1]) motor(1, 0, 0, 0, 0, false); const q = s.time < .6 ? 9 : s.time < 3.6 ? Math.ceil(3.6 - s.time) : 0; if (q !== sonSay) { if (q > 0 && q < 4) efekt("say"); if (!q && sonSay && sonSay < 9 && s.time < 4) efekt("basla"); sonSay = q; } };

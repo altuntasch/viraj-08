@@ -195,7 +195,7 @@ class Track {
     for (let i = 0; i < N; i++) { this.curve[i] = S.curve(i); this.y[i] = S.hill(i); }
     const mk = side => {
       const P = []; for (let i = 0; i < N; i++) P.push(S.prof(i, side)); const K = P[0].length, X = new Float32Array(N * K), Y = new Float32Array(N * K), U = new Float32Array(N * K), M = new Float32Array(N * K * 3), T = [];
-      for (let i = 0; i < N; i++) { let len = 0; for (let k = 0; k < K; k++) { X[i * K + k] = P[i][k][0] * side; Y[i * K + k] = P[i][k][1]; if (k) len += Math.hypot(P[0][k][0] - P[0][k - 1][0], P[0][k][1] - P[0][k - 1][1]); U[i * K + k] = len; T.push(P[i][k][2] || null); } }
+      for (let i = 0; i < N; i++) { let len = 0; for (let k = 0; k < K; k++) { X[i * K + k] = P[i][k][0] * side; Y[i * K + k] = P[i][k][1]; if (k) len += Math.hypot(k === 1 && side > 0 && S.cep ? CEP : P[0][k][0] - P[0][k - 1][0], P[0][k][1] - P[0][k - 1][1]); U[i * K + k] = len; T.push(P[i][k][2] || null); } }
       const [lx, ly, lz] = S.sun, ln = Math.hypot(lx, ly, lz);
       for (let i = 0; i < N; i++) for (let k = 0; k < K - 1; k++) {
         const a = i * K + k, c = ((i + 1) % N) * K + k, e1x = X[a + 1] - X[a], e1y = Y[a + 1] - Y[a], e2x = X[c] - X[a], e2y = Y[c] - Y[a] + this.y[(i + 1) % N] - this.y[i];

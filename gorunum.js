@@ -23,11 +23,11 @@ const GORUNUM = (() => {
   // pastel boya: her kare renkli kâğıda tebeşir vuruşlarıyla yeniden çizilir. Kâğıdın pürüzü vuruşun arasından görünür.
   const pastelT = tablo((r, g, b) => { const l = isik(r, g, b), k = lerp(l, l * l * (3 - 2 * l), .6), L = .2 + .74 * Math.pow(k, .72), d = 1.5 - .5 * Math.abs(l - .5), s = (1 - k) ** 2; return [L + (r - l) * d + .02 * s, L + (g - l) * d - .035 * s, L + (b - l) * d + .1 * s]; });
   const KAG = [226, 208, 178], YON = 16; let tebesir, vurus; // vurus[boy][yön]: [dx, dy, bastırma]
-  const vurusKur = () => [[8, 1.9], [4.6, 1.15]].map(([u, e]) => [...Array(YON)].map((_, k) => { const a = k * Math.PI / YON, c = Math.cos(a), s = Math.sin(a), o = []; for (let y = -u - 1 | 0; y <= u + 1; y++) for (let x = -u - 1 | 0; x <= u + 1; x++) { const t = x * c + y * s, n = Math.abs(-x * s + y * c + .012 * t * t), m = Math.min((u - Math.abs(t)) / 3, 1) * clamp(e + .6 - n, 0, 1); if (m > .1) o.push(x, y, Math.round(m * 64)); } return Int8Array.from(o); }));
+  const vurusKur = () => [[8.6, 2], [4.6, 1.15]].map(([u, e]) => [...Array(YON)].map((_, k) => { const a = k * Math.PI / YON, c = Math.cos(a), s = Math.sin(a), o = []; for (let y = -u - 1 | 0; y <= u + 1; y++) for (let x = -u - 1 | 0; x <= u + 1; x++) { const t = x * c + y * s, n = Math.abs(-x * s + y * c + .012 * t * t), m = Math.min((u - Math.abs(t)) / 3, 1) * clamp(e + .6 - n, 0, 1); if (m > .1) o.push(x, y, Math.round(m * 64)); } return Int8Array.from(o); }));
   const izgara = (W, H, a) => { const n = [], w = Math.ceil(W / a) + 1, h = Math.ceil(H / a) + 1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) n.push([hash(x + 3, y + 7), (x + hash(x, y) - .5) * a | 0, (y + hash(y, x + 9) - .5) * a | 0, hash(x + 50, y + 80)]); n.sort((p, q) => p[0] - q[0]); const X = new Int16Array(n.length), Y = new Int16Array(n.length), J = new Float32Array(n.length); n.forEach((q, i) => { X[i] = clamp(q[1], 0, W - 1); Y[i] = clamp(q[2], 0, H - 1); J[i] = q[3]; }); return { X, Y, J, A: new Uint8Array(n.length).fill(255), n: n.length }; };
   const pastel = V => {
     if (!tebesir) { tebesir = Int8Array.from(kagit(), n => clamp(Math.round(n * 150), -64, 64)); vurus = vurusKur(); } const W = V.w, H = V.h, D = V.d, T = pastelT(), K = tebesir;
-    if (!V.pas || V.pas.W !== W || V.pas.H !== H) { V.pas = { W, H, L: [izgara(W, H, 6), izgara(W, H, 3.6)], k: 0, kn: new Uint8Array(W * H) }; const m = Math.max(4, W * .014); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = Math.min(x, y, W - 1 - x, H - 1 - y), n = noise(x * .09, y * .09) * m * 1.5 + K[(y & 127) << 7 | x & 127] * .05; V.pas.kn[y * W + x] = e < n * .75 ? 1 : 0; } }
+    if (!V.pas || V.pas.W !== W || V.pas.H !== H) { V.pas = { W, H, L: [izgara(W, H, 6.7), izgara(W, H, 3.8)], k: 0, kn: new Uint8Array(W * H) }; const m = Math.max(4, W * .014); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = Math.min(x, y, W - 1 - x, H - 1 - y), n = noise(x * .09, y * .09) * m * 1.5 + K[(y & 127) << 7 | x & 127] * .05; V.pas.kn[y * W + x] = e < n * .75 ? 1 : 0; } }
     const S = V.pas; leke(V); const O = kopya(V), taze = S.k++ % 5 === 0;
     // zemin: kâğıda sürülüp parmakla dağıtılmış renk
     for (let y = 0, p = 0; y < H; y++) { const ky = (y & 127) << 7; for (let x = 0; x < W; x++, p++) { const c = O[p], q = T[(c >> 3 & 31) | (c >> 11 & 31) << 5 | (c >> 19 & 31) << 10], n = K[ky | x & 127], a = n > 16 ? .22 : n > -8 ? .55 : .74, g = n * .16; D[p] = KAG[0] + ((q & 255) - KAG[0]) * a - g | (KAG[1] + ((q >> 8 & 255) - KAG[1]) * a - g) << 8 | (KAG[2] + ((q >> 16 & 255) - KAG[2]) * a - g) << 16 | 0xff000000; } }
@@ -56,19 +56,19 @@ const GORUNUM = (() => {
     const t = new Float32Array(W); for (let x = 0; x < W; x++) t[x] = T[x] * r; for (let y = 0; y < r; y++) for (let x = 0; x < W; x++) t[x] += T[y * W + x]; for (let y = 0; y < H; y++) { const a = (y + r < H ? y + r : H - 1) * W, b = (y > r ? y - r : 0) * W, o = y * W; for (let x = 0; x < W; x++) { t[x] += T[a + x]; D[o + x] = t[x] * n; t[x] -= T[b + x]; } }
   };
   const cizgi = V => {
-    const D = V.d, W = V.w, H = V.h, N = W * H, T = boya(), w2 = W + 1 >> 1, h2 = H + 1 >> 1; let R = V.rom; if (!R || R.N !== N || R.W !== W) R = V.rom = { N, W, l: new Uint8Array(N), k: new Float32Array(w2 * h2), b: new Float32Array(w2 * h2), t: new Float32Array(w2 * h2), poz: 0 };
+    const D = V.d, W = V.w, H = V.h, N = W * H, T = boya(), w2 = W + 1 >> 1, h2 = H + 1 >> 1; let R = V.rom; if (!R || R.N !== N || R.W !== W) R = V.rom = { N, W, K: [new Uint8Array(256), new Uint8Array(256), new Uint8Array(256)], l: new Uint8Array(N), k: new Float32Array(w2 * h2), b: new Float32Array(w2 * h2), t: new Float32Array(w2 * h2), poz: 0 };
     leke(V); const O = kopya(V), A = R.l; for (let p = 0; p < N; p++) { const c = O[p]; A[p] = (c & 255) * 77 + (c >> 8 & 255) * 143 + (c >> 16 & 255) * 36 >> 8; }
     let top = 0; for (let y = 0, i = 0; y < h2; y++) { const o = y * 2 * W, u = y * 2 + 1 < H ? W : 0; for (let x = 0; x < w2; x++, i++) { const p = o + x * 2; top += R.k[i] = (A[p] + A[p + 1] + A[p + u] + A[p + u + 1]) / 4; } } // çevre parlaklığı yarı boyda
-    const ort = top / (w2 * h2); R.poz = R.poz ? R.poz + (ort - R.poz) * .06 : ort; kutu(R.k, R.b, R.t, w2, h2, 2); const kz = clamp(116 / R.poz, .75, 2), B = R.b, cer = Math.max(3, Math.round(W / 110));
-    for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p++) {
+    const ort = top / (w2 * h2); R.poz = R.poz ? R.poz + (ort - R.poz) * .06 : ort; kutu(R.k, R.b, R.t, w2, h2, 2); const kz = clamp(116 / R.poz, .75, 2), B = R.b, cer = Math.max(3, Math.round(W / 110)), e1 = 150 / kz, e2 = 96 / kz, [K1, K2, K3] = R.K; for (let i = 0; i < 256; i++) { const u = i * Math.min(kz, 1.7) / 8; K1[i] = Math.min(31, u * 1.16); K2[i] = Math.min(31, u); K3[i] = Math.min(31, u * .8); }
+    for (let y = 0, p = 0; y < H; y++) { const yo = (y >> 1) * w2; for (let x = 0; x < W; x++, p++) {
       if (x < cer || y < cer || x >= W - cer || y >= H - cer) { D[p] = x < cer - 1 || y < cer - 1 || x > W - cer || y > H - cer ? 0xffd8ecf4 : MUR; continue; } // kare çerçevesi
-      const a = A[p], g = B[(y >> 1) * w2 + (x >> 1)], v = (a + (a - g) * 2.6) * kz, dl = a - g; // yerel kontrast: kenarın koyu yanı mürekkep olur
+      const a = A[p], g = B[yo + (x >> 1)], v = (a + (a - g) * 2.6) * kz, dl = a - g; // yerel kontrast: kenarın koyu yanı mürekkep olur
       if (v < 52 || dl < -13 && v < 150 || dl < -22) { D[p] = MUR; continue; }
       if (v < 82 && ((x + y) % 5 < (v < 66 ? 3 : 2))) { D[p] = MUR; continue; } // tarama
-      const c = O[p], ku = a * kz > 150 ? 1.16 : a * kz > 96 ? 1 : .8, k = Math.min(kz, 1.7) * ku; let r = (c & 255) * k, e = (c >> 8 & 255) * k, b = (c >> 16 & 255) * k; r = r > 255 ? 255 : r; e = e > 255 ? 255 : e; b = b > 255 ? 255 : b; const q = T[r >> 3 | e >> 3 << 5 | b >> 3 << 10];
+      const c = O[p], I = a > e1 ? K1 : a > e2 ? K2 : K3, q = T[I[c & 255] | I[c >> 8 & 255] << 5 | I[c >> 16 & 255] << 10];
       if (v < 112) { const X = (x + y) % 6 - 2.5, Y = (x - y + 6000) % 6 - 2.5, u = (112 - v) * .16; if (X * X + Y * Y < u) { D[p] = shade(q, .62); continue; } } // nokta
       D[p] = dl > 17 && v > 150 ? 0xffe8f8ff : q; // kenar ışığı
-    }
+    } }
   };
   // gerçekçi: film eğrisi, sıcak ışık soğuk gölge, köşe kararması, ince film greni
   let egri, gren; const gercek = (V, o) => {
@@ -90,10 +90,10 @@ const GORUNUM = (() => {
   // en: çözünürlük katı; duz: büyütürken yumuşat
   const L = [
     { id: "piksel", ad: "Piksel", ne: "Oyunun asıl hali", en: 1, ciz: { lv: 0, bant: .94, yum: false, duz: false }, isik: 1, son: piksel },
-    { id: "pastel", ad: "Pastel", ne: "Kâğıda tebeşir vuruşları", en: 1, ciz: { lv: 2, bant: .97, yum: false, duz: false }, isik: .7, son: pastel },
+    { id: "pastel", ad: "Pastel", ne: "Kâğıda tebeşir vuruşları", en: 1, ciz: { lv: 2, bant: .97, yum: false, duz: false }, isik: .7, but: 19, son: pastel },
     { id: "gercek", ad: "Gerçekçi", ne: "Daha keskin, film renginde", en: 1.3, duz: true, ciz: { lv: 0, bant: .985, yum: true, duz: false }, isik: 1.1, son: gercek },
     { id: "amiga", ad: "1990", ne: "Lotus günleri, az renk, şeritli yol", en: .72, ciz: { lv: 4, bant: .74, yum: false, duz: true }, isik: .5, son: amiga },
-    { id: "cizgi", ad: "Çizgi roman", ne: "Bol siyah, mürekkep ve tarama", en: 1.25, ciz: { lv: 2, bant: 1, yum: false, duz: true }, isik: .4, pat: true, son: cizgi }
+    { id: "cizgi", ad: "Çizgi roman", ne: "Bol siyah, mürekkep ve tarama", en: 1.18, but: 19, ciz: { lv: 2, bant: 1, yum: false, duz: true }, isik: .4, pat: true, son: cizgi }
   ];
   let simdi = L[0]; const sec = id => { simdi = L.find(g => g.id === id) || L[0]; Object.assign(CIZ, simdi.ciz); return simdi; };
   return { L, sec, get simdi() { return simdi; } };

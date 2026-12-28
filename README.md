@@ -1,6 +1,6 @@
 # Viraj 08
 
-Türkiye'nin yollarında geçen, 90'ların bölünmüş ekran yarışlarını andıran retro araba oyunu. 12 pist, tek veya iki kişi, nitro, trafik ve yöresine göre çalan radyo. Kütüphane yok, düz JavaScript; görüntü piksel piksel tarayıcıda çiziliyor.
+Türkiye'nin yollarında geçen, 90'ların bölünmüş ekran yarışlarını andıran retro araba oyunu. 12 pist, üç turluk yarışlar, tek veya iki kişi, nitro, trafik, benzin ve çay molası, radar, yağmur, araba içi kamera, 12 yarışlık Türkiye Turu ve yöresine göre çalan radyo. Kütüphane yok, düz JavaScript; görüntü piksel piksel tarayıcıda çiziliyor.
 
 ## Oynamak
 
@@ -10,7 +10,7 @@ sh mobil/topla.sh
 python3 -m http.server 8124 -d yayin/mobil               # mobil: http://localhost:8124
 ```
 
-Klavye: tek kişide ok tuşları (veya A, D), aşağı ok fren, boşluk nitro. İki kişide birinci oyuncu A, D, S, W; ikinci oyuncu ok tuşları.
+Klavye: tek kişide ok tuşları (veya A, D), aşağı ok fren, boşluk nitro. İki kişide birinci oyuncu A, D, S, W; ikinci oyuncu ok tuşları. C kamerayı değiştirir.
 
 ## Dosyalar
 
@@ -21,7 +21,10 @@ Klavye: tek kişide ok tuşları (veya A, D), aşağı ok fren, boşluk nitro. �
 | `gorunum.js` | Görünümler: Piksel, Pastel, Gerçekçi, 1990, Çizgi roman |
 | `cars.js` | Araba çizimi, araç listesi |
 | `oyun.js` | Sürüş, çarpışma, nitro, rakipler, trafik, gösterge, kumanda |
-| `ses.js` | Motor sesi, efektler, 10 parçalık radyo |
+| `ses.js` | Motor sesi, efektler, 14 parçalık radyo |
+| `mola.js` | Benzin, çay ocağı ve yemekler, radar, yağmur |
+| `kokpit.js` | Araba içi kamera: konsol, direksiyon, ayna, tesbih |
+| `sezon.js` | Türkiye Turu puan serisi |
 | `main.js`, `style.css`, `sayfa.py` | Ana sayfa. `index.html` elle değiştirilmez, `python3 sayfa.py` üretir |
 | `mobil/` | Mobil sürüm. `mobil/index.html` dosyasını `mobil/uret.py` üretir |
 | `spr.js`, `dokular.js`, `panolar.js`, `araba.js`, `araba2.js`, `trafik.js`, `garaj.js` | Paketlenmiş görseller, elle değiştirilmez |
@@ -46,6 +49,8 @@ Bu adım `dev/*.raw` dosyalarını da üretir; ekransız testler onları kullan�
 ```
 node test/denet.js bogaz ankara      # üç ustalıkta yapay sürücü (ZOR=1 ile Normal ayar)
 node test/titre.js kas kopru         # titreme ve iç içe geçme ölçümü
+node test/hiz.js kas                 # yarış boyunca hız dökümü
+node test/yol.js mola                # tarayıcıda yeni haller: mola, sezon, kamera, iki, sayfa
 node test/g1.js a bogaz 12           # mobil görüntü ve nitro (Playwright, 8124 açıkken)
 node test/m2.js dik                  # dokunma ve kontroller: dik, yatay, iki, yan, kesik, klavye
 node test/uyku.js uyku               # ses uyuyunca geri geliyor mu: uyku, tutuk, donuk, sessiz, saat, gizle, sayfa

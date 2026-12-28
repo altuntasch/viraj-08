@@ -24,7 +24,7 @@ html = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Viraj 08</title>
-<meta name="claude:search" content="Viraj 08: Türkiye'yi gezdiren retro araba yarışı. 12 pist: Ardanuç kanyonu, Arhavi Çifte Köprü, Çoruh Deriner Barajı, Yedigöller, İstanbul Boğaz sahili, Boğaz Köprüsü, Galata, İzmir, Kaş Kaputaş, Kapadokya, Ankara, Eymir. Bir veya iki kişilik bölünmüş ekran yarış oynanabilir; motor sesi ve yöreye göre müzik çalan 10 parçalık radyo var. Lotus Turbo Challenge tarzı, Blender ile render alınmış araba sprite'ları.">
+<meta name="claude:search" content="Viraj 08: Türkiye'yi gezdiren retro araba yarışı. 12 pist: Ardanuç kanyonu, Arhavi Çifte Köprü, Çoruh Deriner Barajı, Yedigöller, İstanbul Boğaz sahili, Boğaz Köprüsü, Galata, İzmir, Kaş Kaputaş, Kapadokya, Ankara, Eymir. Bir veya iki kişilik bölünmüş ekran yarış oynanabilir; motor sesi ve yöresel ve arabesk parçalı 14 şarkılık radyo, benzin ve çay molası, radar, yağmur, araba içi kamera ve 12 yarışlık Türkiye Turu var. Lotus Turbo Challenge tarzı, Blender ile render alınmış araba sprite'ları.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ html = f'''<!DOCTYPE html>
 
 <section class="yaris" id="yaris">
   <div class="band head"><h2>Yarış</h2>
-    <p>İki tur, beş rakip, yolda da trafik. Üstünde numara olan yarışçı, olmayan trafik. İki kişiyken üst yarı birinci, alt yarı ikinci oyuncunun.</p>
+    <p>Üç tur, beş rakip, yolda da trafik. Üstünde numara olan yarışçı, olmayan trafik. Depo üç tura yetmez: yeşil levhayı görünce sağdaki cebe gir, araba kendi durur. Çay ocağında sağ ve solla yemeğini seç, nitroyla onayla.</p>
     <div class="ayar">
       <label>Pist<select id="pist">{opt([(d[0], d[5]) for d in D], "kopru")}</select></label>
       <label>Oyuncu<select id="kisi"><option value="1">Tek kişi</option><option value="2" selected>İki kişi</option></select></label>
@@ -60,13 +60,15 @@ html = f'''<!DOCTYPE html>
       <label>2. araba<select id="a2">{opt(CARS, "turkuaz")}</select></label>
       <label>Sürüş<select id="surus"><option value="kolay">Kolay</option><option value="normal">Normal</option></select></label>
       <label>Görünüm<select id="gorunum"></select></label>
+      <label>Kamera<select id="kamera"><option value="arka">Arkadan</option><option value="ic">Araba içi</option></select></label>
       <button id="basla" type="button" disabled>Yarışı başlat</button>
     </div>
+    <details class="turne" id="turne"><summary>Türkiye Turu<span id="tne"></span></summary><div><p>Ardanuç'tan Eymir'e 12 yarış, tek kişi. Puanlar 10, 7, 5, 3, 2, 1. Araban ve rakiplerin tur boyunca aynı kalır, kaldığın yer bu tarayıcıda saklanır.</p><ol id="puanlar" class="tablo" hidden></ol><p class="dugme"><button type="button" id="tcik" disabled>Tura başla</button><button type="button" id="tbas" hidden>Turu baştan başlat</button></p></div></details>
   </div>
   <div id="alan"><canvas data-scr="yaris" tabindex="0" aria-label="Yarış ekranı. Birinci oyuncu A, D ve S; ikinci oyuncu sol, sağ ve aşağı ok tuşlarıyla sürer."></canvas><div class="deste" data-o="0"></div></div>
   <div class="band radyo"><button id="rgeri" type="button">Önceki</button><p><b id="calan">Radyo</b><span id="calan2"></span></p><button id="rileri" type="button">Sonraki</button>
     <details><summary>Radyo ayarı</summary><div><label>Parça<select id="istasyon"></select></label><label>Müzik<input type="range" id="sMuzik" min="0" max="1" step=".05"></label><label>Motor<input type="range" id="sMotor" min="0" max="1" step=".05"></label></div></details></div>
-  <div class="band keys"><p id="tus1" hidden><kbd>←</kbd> <kbd>→</kbd> veya <kbd>A</kbd> <kbd>D</kbd> direksiyon, <kbd>↓</kbd> fren, <kbd>boşluk</kbd> nitro</p><p id="tusa"><b>1. oyuncu</b> <kbd>A</kbd> <kbd>D</kbd> direksiyon, <kbd>S</kbd> fren, <kbd>W</kbd> nitro</p><p id="tus2"><b>2. oyuncu</b> <kbd>←</kbd> <kbd>→</kbd> direksiyon, <kbd>↓</kbd> fren, <kbd>↑</kbd> nitro</p><p>Gaz otomatik. Nitro zamanla dolar; rakibin arkasında kalmak ve araçları kıl payı geçmek daha çabuk doldurur. Telefondaysan <a href="https://claude.ai/artifact/YFxRaKZr8viFBuPsRyDsdy" target="_blank" rel="noopener">Viraj 08 Mobil</a> daha rahat, oyun bütün ekranı kaplıyor.</p><button id="tam" type="button" hidden>Tam ekran</button><p id="durum" role="status"></p></div>
+  <div class="band keys"><p id="tus1" hidden><kbd>←</kbd> <kbd>→</kbd> veya <kbd>A</kbd> <kbd>D</kbd> direksiyon, <kbd>↓</kbd> fren, <kbd>boşluk</kbd> nitro</p><p id="tusa"><b>1. oyuncu</b> <kbd>A</kbd> <kbd>D</kbd> direksiyon, <kbd>S</kbd> fren, <kbd>W</kbd> nitro</p><p id="tus2"><b>2. oyuncu</b> <kbd>←</kbd> <kbd>→</kbd> direksiyon, <kbd>↓</kbd> fren, <kbd>↑</kbd> nitro</p><p>Gaz otomatik. Nitro zamanla dolar; rakibin arkasında kalmak ve araçları kıl payı geçmek daha çabuk doldurur, ama nitro benzini de yakar. <kbd>C</kbd> kamerayı değiştirir. Telefondaysan <a href="https://claude.ai/artifact/YFxRaKZr8viFBuPsRyDsdy" target="_blank" rel="noopener">Viraj 08 Mobil</a> daha rahat, oyun bütün ekranı kaplıyor.</p><button id="tam" type="button" hidden>Tam ekran</button><p id="durum" role="status"></p></div>
 </section>
 
 <section class="garaj band">
@@ -92,7 +94,7 @@ html = f'''<!DOCTYPE html>
 <footer class="band"><p>Mekânlar tanınsın diye çizildi; ölçekleri, sıraları ve aralarındaki mesafe yarışa göre değişti.</p>
 <p>Bilgilerin kaynakları: <a href="https://www.milliyet.com.tr/galeri/cehennem-deresi-kanyonu-59444">Milliyet</a>, <a href="https://en.wikipedia.org/wiki/Double_Bridge">Double Bridge</a>, <a href="https://www.wikiwand.com/en/articles/Deriner_Dam">Deriner Dam</a>, <a href="https://www.haberturk.com/yedigoller-e-sonbahar-geldi-3823787">Habertürk Yedigöller</a>, <a href="https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Bolgeler/1Bolge/BogaziciKoprusuProjeBilgileri.pdf">KGM Boğaziçi Köprüsü</a>, <a href="https://istanbul.ktb.gov.tr/EN-307578/galata-kulesi.html">Galata Kulesi</a>, <a href="https://izmir.ktb.gov.tr/EN-239241/clock-tower.html">İzmir Saat Kulesi</a>, <a href="https://www.ntv.com.tr/n-life/gezi/galeri-kaputas-plajindan-kis-manzaralari,_fIXZr62HEKpZW6zVpCJog">NTV Kaputaş</a>, <a href="https://kureansiklopedi.com/tr/detay/atakule-b3f59">KÜRE Atakule</a>, <a href="https://www.yeniankara.com.tr/ankara/ankarada-bisikletle-ulasimin-en-kolay-oldugu-bolgeler-181751">Yeni Ankara Eymir</a>. Harita çizgisi Natural Earth.</p>
 <p>Radyodaki ezgiler bu oyun için yazıldı; yörelerin havasını andırır, var olan türküler değildir.</p></footer>
-<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="oyun.js"></script><script src="ses.js"></script><script src="main.js"></script>
+<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="mola.js"></script><script src="kokpit.js"></script><script src="oyun.js"></script><script src="sezon.js"></script><script src="ses.js"></script><script src="main.js"></script>
 </body>
 </html>
 '''

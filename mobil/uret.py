@@ -9,7 +9,7 @@ html = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Viraj 08 Mobil</title>
-<meta name="claude:search" content="Viraj 08'in telefonda tam ekran oynanan sürümü. Türkiye'de 12 pistte retro araba yarışı: Artvin, Boğaz, Galata, Ankara, İzmir, Kaş, Kapadokya. Dokunmatik tuşlar veya parmakla çekerek sürüş, dolan nitro, isimli rakipler, piste göre trafik, tek kişi veya aynı telefonda karşılıklı iki kişi, motor sesi ve yöreye göre müzik çalan araba radyosu. Piksel, pastel, gerçekçi, 1990 ve çizgi roman görünümü.">
+<meta name="claude:search" content="Viraj 08'in telefonda tam ekran oynanan sürümü. Türkiye'de 12 pistte retro araba yarışı: Artvin, Boğaz, Galata, Ankara, İzmir, Kaş, Kapadokya. Dokunmatik tuşlar veya parmakla çekerek sürüş, dolan nitro, birbirini kovalayan isimli rakipler, benzin ve çay molası, radar, 12 yarışlık Türkiye Turu, araba içi kamera, tek kişi veya aynı telefonda karşılıklı iki kişi, motor sesi, yöresel ve arabesk parçalı radyo. Piksel, pastel, gerçekçi, 1990 ve çizgi roman görünümü.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -32,6 +32,7 @@ html = f'''<!DOCTYPE html>
     <div class="ikili" id="kisi" role="group" aria-label="Oyuncu sayısı"><button type="button" data-v="1" aria-pressed="true">Tek kişi</button><button type="button" data-v="2" aria-pressed="false">İki kişi</button></div>
     <div class="arabalar">{"".join(f'<div class="araba" data-k="{k}"{" hidden" if k else ""}><button type="button" data-d="-1" aria-label="Önceki araba">{ok("sol")}</button><canvas width="389" height="200"></canvas><button type="button" data-d="1" aria-label="Sonraki araba">{ok("sag")}</button><p><b></b><span></span></p></div>' for k in (0, 1))}</div>
     <button id="basla" class="ana" type="button">Yarışı başlat</button>
+    <button id="tura" type="button"><b>Türkiye Turu</b><span></span></button>
     <div class="ikili"><button type="button" data-ac="radyo">Radyo</button><button type="button" data-ac="ayar">Ayarlar</button></div>
   </div>
 </section>
@@ -46,21 +47,30 @@ html = f'''<!DOCTYPE html>
 <section class="panel" id="ayar" aria-labelledby="ab" hidden><div class="ic">
   <div class="ust-sira"><h2 id="ab">Ayarlar</h2><button type="button" class="ana" data-kapat>Tamam</button></div>
   <h3>Görünüm</h3><div class="pistler" id="gorunum" role="group" aria-label="Görünüm seç"></div><p id="gne" role="status"></p>
+  <h3>Kamera</h3><div class="ikili" id="kamera"><button type="button" data-v="arka">Arkadan</button><button type="button" data-v="ic">Araba içi</button></div>
   <h3>Sürüş</h3><div class="ikili" data-ayar="surus"><button type="button" data-v="kolay">Kolay</button><button type="button" data-v="normal">Normal</button></div>
-  <p>Kolayda araba virajda az savrulur, rakipler biraz yavaşlar.</p>
+  <p>Kolayda araba virajda az savrulur, rakipler son düzlükte biraz yavaşlar, radara ilk yakalanış uyarıyla geçer.</p>
   <label class="kay">Motor ve efekt<input type="range" id="sMotor" min="0" max="1" step=".05"></label>
   <button type="button" id="tam" hidden>Tam ekran</button>
 </div></section>
 
+<section class="panel" id="turne" aria-labelledby="tb" hidden><div class="ic">
+  <h2 id="tb">Türkiye Turu</h2><p id="tne" role="status"></p>
+  <ol id="puanlar" class="tablo" hidden></ol>
+  <button type="button" class="ana" id="tcik">Yarışa çık</button>
+  <button type="button" id="tbas">Turu baştan başlat</button>
+  <button type="button" id="tmenu">Menüye dön</button>
+</div></section>
+
 <section class="panel kucuk" id="durak" aria-labelledby="db" hidden><div class="ic">
-  <h2 id="db">Mola</h2><p id="sonuc" role="status"></p><ol id="tablo" hidden></ol>
+  <h2 id="db">Mola</h2><p id="sonuc" role="status"></p><ol id="tablo" class="tablo" hidden></ol>
   <button type="button" class="ana" id="devam">Devam et</button>
   <button type="button" id="tekrar">Baştan başla</button>
   <button type="button" id="siradaki">Sonraki pist</button>
   <div class="ikili"><button type="button" data-ac="radyo">Radyo</button><button type="button" data-ac="ayar">Ayarlar</button></div>
   <button type="button" id="menuye">Menüye dön</button>
 </div></section>
-<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="oyun.js"></script><script src="ses.js"></script><script src="mobil.js"></script>
+<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="mola.js"></script><script src="kokpit.js"></script><script src="oyun.js"></script><script src="sezon.js"></script><script src="ses.js"></script><script src="mobil.js"></script>
 </body>
 </html>
 '''

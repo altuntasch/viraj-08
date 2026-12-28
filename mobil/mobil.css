@@ -73,6 +73,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sari);touch-action:n
 #yukleniyor div{position:absolute;left:18px;right:18px;bottom:40px;display:grid;gap:8px;padding:16px;background:var(--gece);border-radius:12px;font-weight:600}
 progress{width:100%;height:14px;accent-color:var(--sari)}
 @media(max-height:430px){.ic{gap:9px;padding-block:12px}.pistler button{flex-basis:140px}.ana{min-height:50px}.yatay .araba canvas{max-width:150px}}
-#tablo{margin:0;padding:0;list-style:none;display:grid;gap:2px}
-#tablo li{display:grid;grid-template-columns:22px 14px 1fr auto;gap:10px;align-items:center;padding:5px 10px 2px;border-radius:7px;font-variant-numeric:tabular-nums}
-#tablo i{width:14px;height:14px;border-radius:3px;margin-top:-3px}#tablo .ben{background:var(--sari);color:#1c1414;font-weight:800}
+.tablo{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.tablo li{display:grid;grid-template-columns:22px 14px 1fr auto;gap:10px;align-items:center;padding:5px 10px 2px;border-radius:7px;font-variant-numeric:tabular-nums}
+.tablo i{width:14px;height:14px;border-radius:3px;margin-top:-3px}.tablo .ben{background:var(--sari);color:#1c1414;font-weight:800}
+#tura b{font-size:18px}#tura span{display:block;font-weight:400;font-size:15px;opacity:.9}#tura{padding-block:6px 3px}

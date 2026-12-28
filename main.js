@@ -19,16 +19,22 @@
   $("#geri").onclick = () => yan(-1); $("#ileri").onclick = () => yan(1);
 
   // ---- yarış
-  const tc = $("[data-scr=yaris]"), two = new Screen(tc, { cars: ["kirmizi", "turkuaz"], mod: "bekle", tur: 2, a: 1 }), basla = $("#basla"), durum = $("#durum");
-  const ayar = async mod => { two.mod = mod; two.cars = $("#kisi").value === "2" ? [$("#a1").value, $("#a2").value] : [$("#a1").value]; const iki = two.cars.length > 1; secim.kolay = $("#surus").value === "kolay"; $("#a2").closest("label").hidden = !iki; $("#tus2").hidden = $("#tusa").hidden = !iki; $("#tus1").hidden = iki; $("#alan .deste").hidden = iki; two.kur(); SES.pist($("#pist").value); if (!await two.use($("#pist").value)) return; two.size(); two.draw(); };
+  const tc = $("[data-scr=yaris]"), two = new Screen(tc, { cars: ["kirmizi", "turkuaz"], mod: "bekle", tur: 3, a: 1 }), basla = $("#basla"), durum = $("#durum");
+  let turda = false; const PAD = Object.fromEntries([...$("#pist").options].map(o => [o.value, o.textContent]));
+  const ayar = async mod => { two.mod = mod; two.rak = turda ? SEZON.D.rak : null; if (turda) { $("#kisi").value = "1"; $("#a1").value = SEZON.D.ben; $("#pist").value = SEZON.pist; } two.cars = $("#kisi").value === "2" ? [$("#a1").value, $("#a2").value] : [$("#a1").value]; const iki = two.cars.length > 1; secim.kolay = $("#surus").value === "kolay"; $("#a2").closest("label").hidden = !iki; $("#tus2").hidden = $("#tusa").hidden = !iki; $("#tus1").hidden = iki; $("#alan .deste").hidden = iki; two.kur(); SES.pist($("#pist").value); if (!await two.use($("#pist").value)) return; two.size(); two.draw(); };
   basla.disabled = false; basla.onclick = async () => { basla.disabled = true; moving = true; lab(); SES.baslat(); await ayar("yaris"); basla.disabled = false; basla.textContent = "Yeniden başlat"; tc.classList.add("yarista"); tc.focus({ preventScroll: true }); const al = $("#alan"), r = al.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) al.scrollIntoView({ block: "center", behavior: "smooth" }); durum.textContent = ""; };
   two.ses = (ad, g, a, b) => { if (two.P.includes(a) || two.P.includes(b)) SES.efekt(ad, g); };
-  two.bitince = () => { SES.efekt("bitti"); tc.classList.remove("yarista"); durum.textContent = "Yarış bitti. " + two.P.map((p, i) => `${i + 1}. oyuncu ${p.yer}. sırada, ${p.done.toFixed(1).replace(".", ",")} saniye`).join(". ") + "."; };
+  const turne = () => { const d = SEZON.D, b = SEZON.bitti; $("#tne").textContent = SEZON.baslik(PAD); $("#puanlar").hidden = !d; if (d) SEZON.ciz($("#puanlar")); $("#tcik").disabled = false; $("#tcik").textContent = !d ? "1. arabayla tura başla" : b ? "Yeni tura başla" : `${PAD[SEZON.pist]} yarışına çık`; $("#tbas").hidden = !d || b || !d.i; };
+  $("#tcik").onclick = () => { if (!SEZON.D || SEZON.bitti) SEZON.basla($("#a1").value); turda = true; turne(); basla.onclick(); };
+  let emin = 0; $("#tbas").onclick = e => { const t = e.target; if (!emin) { emin = 1; t.textContent = "Puanlar silinecek, emin misin?"; setTimeout(() => { emin = 0; t.textContent = "Turu baştan başlat"; }, 3000); return; } emin = 0; SEZON.basla($("#a1").value); turda = false; turne(); };
+  turne();
+  two.bitince = () => { SES.efekt("bitti"); if (turda) { SEZON.yaz(two.sirala().map(o => o.car)); turda = false; two.rak = null; $("#turne").open = true; turne(); } tc.classList.remove("yarista"); durum.textContent = "Yarış bitti. " + two.P.map((p, i) => `${i + 1}. oyuncu ${p.yer}. sırada, ${p.done.toFixed(1).replace(".", ",")} saniye`).join(". ") + "."; };
   const gs = $("#gorunum"); for (const g of GORUNUM.L) gs.add(new Option(g.ad, g.id)); gs.value = OYUN.gorunum(); gs.onchange = () => { OYUN.gorunum(gs.value); for (const s of [gez, two]) if (s.S) { s.size(); s.draw(); } };
-  for (const s of ["#pist", "#kisi", "#a1", "#a2", "#surus"]) $(s).onchange = () => { basla.textContent = "Yarışı başlat"; durum.textContent = ""; tc.classList.remove("yarista"); ayar("bekle"); };
+  const kam = v => { OYUN.kamera(v); $("#kamera").value = OYUN.kamera(); if (two.S) { two.size(); two.draw(); } }; $("#kamera").onchange = e => kam(e.target.value); $("#kamera").value = OYUN.kamera();
+  for (const s of ["#pist", "#kisi", "#a1", "#a2", "#surus"]) $(s).onchange = () => { turda = false; basla.textContent = "Yarışı başlat"; durum.textContent = ""; tc.classList.remove("yarista"); ayar("bekle"); };
   $$("[data-yaris]").forEach(b => b.onclick = () => { $("#pist").value = b.dataset.yaris; ayar("bekle"); $("#yaris").scrollIntoView({ behavior: moving ? "smooth" : "auto" }); });
   $$("#alan .deste").forEach(OYUN.deste); const K = OYUN.kumanda($("#alan"), tc, two, () => two.mod === "yaris");
-  tc.addEventListener("keydown", e => { if (e.key === "Escape") return tc.blur(); if (two.mod === "bekle" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return basla.click(); } if (K.tus(e.code, true)) e.preventDefault(); });
+  tc.addEventListener("keydown", e => { if (e.key === "Escape") return tc.blur(); if (e.code === "KeyC") return kam(OYUN.kamera() === "ic" ? "arka" : "ic"); if (two.mod === "bekle" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return basla.click(); } if (K.tus(e.code, true)) e.preventDefault(); });
   tc.addEventListener("keyup", e => K.tus(e.code, false)); tc.addEventListener("blur", K.birak); if (matchMedia("(pointer: coarse)").matches) $("#kisi").value = "1";
   tc.addEventListener("click", () => { if (two.mod === "bekle") basla.click(); });
   const tam = $("#tam"); if (document.fullscreenEnabled) { tam.hidden = false; tam.onclick = () => tc.requestFullscreen().then(() => tc.focus()).catch(() => { tam.hidden = true; }); }
@@ -46,7 +52,7 @@
   const frame = now => {
     requestAnimationFrame(frame); if (ort > 24 && (odd ^= 1)) return; const dt = Math.min(.1, (now - prev) / 1000); prev = now; let u = 0, gorunur = false;
     if (moving) for (const s of ekran) if (s.S && !s.gec && s.seen) { const r = s.cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; if (s === two) gorunur = true; const t0 = performance.now(); s.size(); if (s.mod !== "bekle") { s.step(dt); s.draw(); } u += performance.now() - t0; }
-    SES.izle(two, gorunur); K.tazele(); if (moving) spin(Math.min(.05, dt)); if (u) { ort += (u - ort) * .05; if (++bek > 90 && ort > 15 && secim.kalite > .6) { secim.kalite -= .2; bek = 0; ort = 12; } }
+    SES.izle(two, gorunur); K.tazele(); if (moving) spin(Math.min(.05, dt)); if (u) { ort += (u - ort) * .05; if (++bek > 90 && ort > (GORUNUM.simdi.but || 15) && secim.kalite > (GORUNUM.simdi.but ? .75 : .6)) { secim.kalite -= .2; bek = 0; ort = 12; } }
   };
   addEventListener("resize", () => { for (const s of ekran) if (s.S) { s.size(); s.draw(); } });
   SES.pist("kopru"); await git("kanyon", 0); $("#yukleniyor").remove(); requestAnimationFrame(frame); globalThis.__viraj = { gez, two, ort: () => [ort, secim.kalite] };

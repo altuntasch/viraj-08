@@ -53,7 +53,7 @@ const OYUN = (() => {
       const arac = o => ({ yaw: 0, vx: 0, darbe: 0, memo: {}, ...o });
       const [, kac, cins] = TRAFIK[this.name] || TRAFIK.kanyon; this.cins = cins.split(" "); this.tn = 0;
       if (this.mod === "gezi") { const G = [this.cins[0], t.find(c => HUY[CARS[c]] && c !== this.cars[0]), this.cins[1], this.cins[2], t.findLast(c => HUY[CARS[c]] && c !== this.cars[0]), this.cins[3], this.cins[4 % this.cins.length]]; this.cpu = G.map((c, i) => arac({ car: c, z: (this.a + 9 + i * 14) * SL, x: i & 1 ? 2.5 : -2.5, hiz: HIZ[c] || 45 + i })); for (const o of this.cpu) o.v = o.hiz; return; }
-      const rk = RENK.filter(c => !this.cars.includes(c)).slice(0, 5); for (const p of this.P) p.v = 0;
+      const rk = this.rak || RENK.filter(c => !this.cars.includes(c)).slice(0, 5); for (const p of this.P) p.v = 0;
       this.cpu = rk.map((c, i) => arac({ car: c, z: (this.a + 3 + i * 2.2) * SL, x: i & 1 ? -2.4 : 2.4, v: 0, hiz: (secim.kolay ? 54 : 55.5) + i * 1.2, yan: i & 1 ? -1.2 : 1.2, rakip: true, guc: 6 + i * 2.5, yak: 0, huy: HUYLAR[c] || .5, hirs: 0, vur: 0, itis: 3 + i, blok: 0, kal: 0, tarafX: 0, pit: 0 }));
       { const f = S.S.ist / S.T.N, G = [0, 1, 2].filter(k => k + f > .55 && k + f < 2.2); this.cpu.forEach((o, i) => { o.pit = G[(i + (Math.random() * 2 | 0)) % G.length]; }); } // kimi erken, kimi geç yanaşır
       const n = Math.round(kac * (secim.kolay ? kac > 14 ? .8 : 1 : kac > 14 ? .9 : 1.15)), son = this.gorus(); for (let i = 0; i < n; i++) { const o = arac({ v: 0 }); this.cpu.push(o); this.dogur(o, this.a * SL + 260, this.a * SL + son + 300); }
@@ -243,6 +243,6 @@ const OYUN = (() => {
     return { tus: (kod, asagi) => { if (!TUS[kod]) return false; if (!asagi) tus.delete(kod); else if (!tus.has(kod)) { tus.set(kod, ++sira); if (TUS[kod][1] === 2) E.nitro(E.P[kim(TUS[kod][0])]); } uygula(); return true; }, tazele: () => { for (const d of dugme) if (d.dataset.t === "2") { const p = E.P[kim(+d.dataset.o)]; if (!p) continue; const v = Math.round(p.nit * 33.4), c = (p.yak > 0 ? 2 : p.nit >= 1 ? 1 : 0); if (d._v !== v) { d._v = v; d.style.setProperty("--d", v + "%"); } if (d._c !== c) { d._c = c; d.classList.toggle("hazir", c === 1); d.classList.toggle("yaniyor", c === 2); } } }, birak: () => { parmak.clear(); tus.clear(); uygula(); } };
   };
   // pist rekoru bu telefonda saklanır
-  const rekor = (pist, sn) => { let R = {}; try { R = JSON.parse(localStorage.getItem("viraj-rekor") || "{}"); } catch {} const e = R[pist], yeni = sn && (!e || sn < e); if (yeni) { R[pist] = sn; try { localStorage.setItem("viraj-rekor", JSON.stringify(R)); } catch {} } return { eski: e, yeni }; };
+  const rekor = (pist, sn) => { let R = {}; try { R = JSON.parse(localStorage.getItem("viraj-rekor3") || "{}"); } catch {} const e = R[pist], yeni = sn && (!e || sn < e); if (yeni) { R[pist] = sn; try { localStorage.setItem("viraj-rekor3", JSON.stringify(R)); } catch {} } return { eski: e, yeni }; };
   return { ISIM, RENKH, TRAFIK, rekor, secim, gorunum, kamera, deste, kumanda, js, img, yukle, Screen, Player, RENK, GOVDE };
 })();

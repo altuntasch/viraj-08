@@ -46,11 +46,11 @@ const MOLA = (() => {
   const orta = (O, s, y, c, q, cx = O.w / 2) => text(O, s, Math.round(cx - tw(s, q) / 2), y, c, q);
   const menu = (E, O, p) => {
     const m = p.mola, q = O.q, W = O.w, h = O.h, n = YEMEK.length; if (!m || m.f !== "sec" && m.f !== "ye") return;
-    const g = Math.min(56 * q, (W - 12 * q) / n), en = g * n + 8 * q, x0 = Math.round((W - en) / 2), dar = h < 210 * q, y0 = Math.round(h * (dar ? .16 : .2)), ye = m.f === "ye", rk = g * .8, bh = Math.round(rk * .9 + 44 * q);
+    const g = Math.min(56 * q, (W - 12 * q) / n), en = g * n + 8 * q, x0 = Math.round((W - en) / 2), dar = h < 210 * q, y0 = Math.round(h * (dar ? .16 : .2)), ye = m.f === "ye", rk = g * .94, bh = Math.round(rk * .9 + 44 * q);
     for (let y = y0; y < y0 + bh; y++) for (let x = Math.max(0, x0); x < Math.min(W, x0 + en); x++) { const i = y * W + x, c = O.d[i]; O.d[i] = (c & 255) * .16 + 20 | ((c >> 8 & 255) * .16 + 14) << 8 | ((c >> 16 & 255) * .16 + 18) << 16 | 0xff000000; }
     for (let x = x0, k = 0; x < x0 + en; x += 6 * q, k++) O.rect(x, y0 - 4 * q, Math.min(6 * q, x0 + en - x), 4 * q, k & 1 ? WHT : RED); // tente
     orta(O, "ÇAY OCAĞI", y0 + 4 * q, YEL, q); const s = YEMEK[m.sec]; p.kutu = [];
-    YEMEK.forEach((y, i) => { const x = x0 + 4 * q + i * g, sec = i === m.sec, S = SPR["ye_" + y.id], k = sec ? 1 + (ye ? .1 * Math.sin(m.t * 18) : .06 * Math.sin(E.time * 6)) : .82, w = rk * k, hh = w * .9, cy = y0 + 15 * q + rk * .45; p.kutu.push([x / W, (y0 - 4 * q) / h, g / W, (bh + 4 * q) / h]); if (ye && !sec) return; let T = S; while (T.w > w * 1.5) T = T.half(); if (sec) O.rect(x + q, y0 + 14 * q, g - 2 * q, 1 * q, YEL); O.blit(T, x + g / 2 - w / 2, cy - hh / 2, w, hh, sec ? null : [.62, .62, .66, 0, 0, 0]); });
+    YEMEK.forEach((y, i) => { const x = x0 + 4 * q + i * g, sec = i === m.sec, S = SPR["ye_" + y.id], k = sec ? 1 + (ye ? .1 * Math.sin(m.t * 18) : .06 * Math.sin(E.time * 6)) : .82, w = rk * k, hh = w * .9, cy = y0 + 15 * q + rk * .45; p.kutu.push([x / W, (y0 - 4 * q) / h, g / W, (bh + 4 * q) / h]); if (ye && !sec) return; let T = S; while (T.w > w * 1.5) T = T.half(); if (sec) O.rect(x + g * .2, cy + rk * .47, g * .6, 2 * q, YEL); O.blit(T, x + g / 2 - w / 2, cy - hh / 2, w, hh, sec ? null : [.62, .62, .66, 0, 0, 0]); });
     const y1 = y0 + 17 * q + Math.round(rk * .9), ad = s.id === "kofte" && KOFTE[E.name] || s.ad; orta(O, ye ? "AFİYET OLSUN" : ad, y1, WHT, q); orta(O, s.et, y1 + 10 * q, KREM, tw(s.et, q) > W - 8 ? Math.max(1, q - 1) : q);
     const bw = en - 16 * q; O.rect(x0 + 8 * q, y1 + 20 * q, bw, 3 * q, BLACK); O.rect(x0 + 8 * q, y1 + 20 * q, Math.round(bw * clamp(ye ? m.t / m.sure : 1 - m.t / 2.8, 0, 1)), 3 * q, ye ? YES : YEL);
   };
