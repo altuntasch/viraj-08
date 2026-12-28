@@ -17,6 +17,8 @@ for n, d in props.P.items():
     f = f"{pd}/{n}.png"
     if not os.path.exists(f): continue
     im = Image.open(f).convert("RGBA"); M["p"][n] = [add(im), *im.size, d[0], d[1]]; JP[n] = [d[0], d[1], uri(im, 80)]
+for n in ("ic_konsol", "ic_direksiyon"): # araba içi (blender/icerisi.py)
+    im = Image.open(f"{pd}/{n}.png").convert("RGBA"); M["p"][n] = [add(im), *im.size, *im.size]; JP[n] = [*im.size, uri(im, 80)]
 CARS = "kirmizi turkuaz sari lacivert beyaz turuncu gumus yesil taksi dolmus kamyon".split()
 for n in CARS:
     fr = [f"{od}/{n}_{i:02d}.png" for i in range(13)]

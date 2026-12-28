@@ -207,3 +207,18 @@ const SCENES = {
 // cadde boyunca bina sıraları
 function sehir(T, yok, bos, x0) { const N = T.N; let id = 0; for (const s of [-1, 1]) for (let i = 2; i < N - 4;) { const n = 3 + (hash(i, s + 7) * 4 | 0); let bad = 0; for (let k = 0; k < n; k++) if (yok(i + k, s) || bos(i + k, s)) bad = 1; if (bad || hash(i, s + 90) < .06) { i += 1; continue; } const b = { i0: i, side: s, x: x0 + hash(i, s + 3) * 2, d: 16, h: (3 + (hash(i, s + 5) * 5 | 0)) * 3, k: id++ % 4 }; for (let k = 0; k < n; k++) T.blocks[(i + k) % N].push(b); i += n + (hash(i, 11 + s) < .3 ? 1 : 0); } for (const L of T.blocks) for (const b of L) if (!b.t) b.t = FC(T.S.blok)[b.k]; }
 const TUR = ["kanyon", "arhavi", "coruh", "yedigoller", "bogaz", "kopru", "galata", "izmir", "kas", "kapadokya", "ankara", "eymir"];
+// ---- mola yeri ve radar: her pistte bir istasyon cebi (sağ kenar genişler) ve bir radar direği
+const YERLER = { kanyon: [212, 60], arhavi: [94, 300], coruh: [84, 270], yedigoller: [88, 280], bogaz: [228, 60], kopru: [378, 150], galata: [296, 120], izmir: [146, 340], kas: [256, 90], kapadokya: [329, 150], ankara: [292, 60], eymir: [198, 330] }, CEP = 8.6;
+for (const n in SCENES) {
+  const S = SCENES[n], [a, r] = YERLER[n], prof = S.prof, rail = S.rail, dress = S.dress, N = S.N, en = i => smooth(a, a + 4, md(i, N)) * (1 - smooth(a + 24, a + 28, md(i, N)));
+  S.ist = a; S.radar = r; S.cep = i => CEP * en(i);
+  S.prof = function (i, s) { const P = prof.call(this, i, s); if (s < 0) return P; const g = RW + .02 + CEP * en(i); return [P[0], [g, .01, T.beton], ...P.slice(1).map((q, k) => [Math.max(q[0], g + (g > RW + .1 ? .4 + k * .3 : 0)), q[1], q[2]])]; };
+  if (rail) S.rail = function (i) { const R = rail.call(this, i), g = CEP * en(i); return g > .1 ? R.filter(q => q.x < 0) : R; };
+  S.dress = function (T) {
+    if (dress) dress.call(this, T);
+    for (let i = a - 1; i < a + 32; i++) { const k = md(i, N); T.items[k] = T.items[k].filter(o => o.x < 0 || o.x - o.w / 2 > 26 || o.y > 4); T.blocks[k] = T.blocks[k].filter(b => b.side < 0); }
+    const bos = (i, x) => { for (let k = -2; k <= 3; k++) { const j = md(i + k, N); T.items[j] = T.items[j].filter(o => o.w > 12 || Math.abs(o.x - x) > 3); } };
+    T.put(a + 21, "istasyon", 14.9, 1); T.put(a + 25, "cayci", 7.2); for (const [d, ad] of [[-66, "lev_benzin"], [-14, "lev_benzin2"]]) { bos(a + d, 8); T.put(a + d, ad, 8, 1.15); }
+    bos(r - 34, 8); T.put(r - 34, "lev_radar", 8, 1.15); bos(r, 7.4); T.put(r, "radar", 7.4, 1.1);
+  };
+}

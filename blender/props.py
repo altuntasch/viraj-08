@@ -396,6 +396,65 @@ def selale():
     w = [mat("köpük", 0xffffff, .6, emit=.35), mat("su", 0xd0eef0, .5, emit=.1), mat("su2", 0x9cc8cc, .5)]; r = R(2); V = []; F = []; I = []
     for i in range(9000): t = r.random(); x = r.gauss(0, 1.0 + 1.6 * t) + .5 * math.sin(t * 9); z = 42 * (1 - t); L = r.uniform(.5, 1.9); q = r.uniform(.04, .12); y = -3.6 - t * 2.4 + r.gauss(0, .3); n = len(V); V += [(x - q, y, z), (x + q, y, z), (x + q, y, max(0, z - L)), (x - q, y, max(0, z - L))]; F.append((n, n + 1, n + 2, n + 3)); I.append(r.choice((0, 0, 1, 1, 2)))
     mesh("su", V, F, w, I, False); quads(3000, lambda q, i: (q.gauss(0, 3), -6 + q.gauss(0, 1), abs(q.gauss(0, 1.3))), .3, w[:2]); quads(5000, lambda q, i: ((s := q.choice([-1, 1])), (s * q.uniform(5, 9.8), q.uniform(-2.6, -1), q.uniform(0, 40)))[1], .28, leaves(GR))
+
+# ---- mola yeri, radar
+@prop(17, 7.6, 34, pitch=.06)
+def istasyon():
+    W = mat("beyaz", 0xfffaf0, .45); R_ = mat("ist kırmızı", 0xd8202c, .4); S = mat("direk", 0xd0d2da, .35, metal=.5); K = mat("koyu", 0x20202a, .5); C = mat("ada", 0xb4b0a4, .9); Y = mat("sarı", 0xffc830, .4)
+    box(-8, 3.0, -2.2, 3.2, 4.5, 5.5, W, .08); box(-8.05, 3.05, -2.26, 3.2, 4.62, 5.12, R_, .03); text("VİRAJ PETROL", .56, (-2.5, -2.3, 4.88), (math.pi / 2, 0, 0), W, .01).data.offset = .012
+    for x in (-6.6, 1.6): lathe([(.17, 0), (.17, 4.5)], S, 20, (x, .2, 0)); box(x - .5, x + .5, -.5, .9, 0, .16, C, .04)
+    for x in (-6.2, -4.2, -1.0, 1.0): box(x - .22, x + .22, -2.0, -1.4, 4.44, 4.5, mat("lamba ışık", 0xfff0c0, .4, emit=5), .01)
+    for x in (-4.9, -1.2): # pompalar
+        box(x - .95, x + .95, -.6, .6, 0, .16, C, .05); box(x - .42, x + .42, -.28, .28, .16, 1.75, R_, .05); box(x - .36, x + .36, -.32, -.26, 1.0, 1.55, W, .01); box(x - .26, x + .26, -.34, -.30, 1.28, 1.48, K, .005); box(x - .26, x + .26, -.34, -.30, 1.06, 1.2, K, .005); box(x - .46, x + .46, -.3, .3, 1.75, 2.02, W, .05); text("BENZİN", .17, (x, -.31, 1.88), (math.pi / 2, 0, 0), R_, .002)
+        P_ = [(x + .42, -.2, 1.3), (x + .62, -.3, .9), (x + .6, -.35, .5), (x + .5, -.3, .8), (x + .47, -.2, 1.15)]; [limb(a, b, .03, .03, K) for a, b in zip(P_, P_[1:])]
+    # çay ocağı
+    D_ = mat("ahşap", 0x9a6236, .7, noise=(0x6e4220, 3)); box(3.7, 7.9, .6, 3.4, 0, 2.7, mat("sıva", 0xf0e2c0, .9), .04); box(3.5, 8.1, -.5, 3.5, 2.7, 2.86, D_, .03); GL(1); box(4.0, 6.6, .5, .62, 1.0, 2.25, GL(1), .01); box(3.9, 6.7, .1, .62, .88, 1.0, D_, .02); box(6.95, 7.65, .52, .62, 0, 2.1, mat("kapı", 0x2c6e62, .5), .02)
+    for i in range(9): x = 3.6 + i * .5; mesh("tente", [(x, .6, 2.62), (x + .5, .6, 2.62), (x + .5, -.75, 2.2), (x, -.75, 2.2)], [(0, 1, 2, 3)], (R_ if i % 2 else W), None, False); mesh("tente", [(x, -.75, 2.2), (x + .5, -.75, 2.2), (x + .5, -.75, 2.0), (x + .25, -.75, 1.93), (x, -.75, 2.0)], [(0, 1, 2, 3, 4)], (R_ if i % 2 else W), None, False)
+    box(3.9, 7.7, -.36, -.28, 2.95, 3.75, R_, .03); text("ÇAY OCAĞI", .5, (5.8, -.38, 3.34), (math.pi / 2, 0, 0), W, .01).data.offset = .01
+    M = mat("bakır", 0xd08a4a, .25, metal=1); lathe([(0, 0), (.17, .02), (.2, .16), (.12, .3), (.13, .32), (.15, .44), (.08, .56), (0, .6)], M, 24, (4.6, .3, 1.0)); [lathe([(.05, 0), (.035, .07), (.055, .14)], mat("çay", 0xc03a10, .15, coat=1, emit=.3), 14, (5.1 + i * .22, .25, 1.0)) for i in range(5)]
+    for x, c in ((4.4, 0x2f7ad0), (5.5, 0xe8862c), (6.7, 0x2f9a5a)): m = mat(f"tabure{c:x}", c, .5); box(x - .2, x + .2, -1.7, -1.3, .38, .45, m, .03); [box(x + a * .17 - .025, x + a * .17 + .025, -1.5 + b * .17 - .025, -1.5 + b * .17 + .025, 0, .4, m, 0) for a in (-1, 1) for b in (-1, 1)]
+    box(5.75, 6.35, -1.9, -1.3, .6, .66, D_, .02); lathe([(.05, 0), (.05, .6)], K, 10, (6.05, -1.6, 0))
+SG2 = dict(lev_benzin=(["BENZİN, ÇAY", "400 m"], 0x1f7a44), lev_benzin2=(["BENZİN, ÇAY", "SAĞA YANAŞ"], 0x1f7a44), lev_radar=(["DİKKAT RADAR", "EN ÇOK 180"], 0x1c4a9c))
+for n, a in SG2.items(): L = a[0]; w = max(2.4, max(map(len, L)) * .36 + .5) + .2; var(n, sign, *a, meta=(w, 1.6 + len(L) * .72 + .4, 40, day, 0, 0, 0, False))
+@prop(1.6, 4.4, 50, pitch=.03)
+def radar():
+    S = mat("direk", 0x9a9ca8, .4, metal=.6); Y = mat("sarı", 0xffc830, .4); K = mat("koyu", 0x20202a, .4); lathe([(.09, 0), (.07, 3.2)], S, 16, (0, 0, 0)); box(-.62, .62, -.4, .4, 3.1, 4.2, Y, .06); box(-.63, .63, -.41, .41, 3.56, 3.64, K, 0)
+    for x, r in ((-.28, .2), (.3, .15)): lathe([(0, 0), (r, 0), (r, -.08), (r * .7, -.08), (r * .65, -.02), (0, -.02)], K, 26, (x, -.4, 3.86), "y"); lathe([(0, -.03), (r * .62, -.03)], mat("mercek", 0x3a68b0, .05, coat=1), 22, (x, -.4, 3.86), "y")
+    box(-.5, .5, -.44, -.4, 3.18, 3.5, mat("lamba ışık", 0xfff0c0, .4, emit=2), .01)
+
+# ---- mola yemekleri (menü resmi)
+def sofra():
+    for o in bpy.context.scene.objects: o.location.z += .5 # tabak kadraja tam girsin
+    world(0xfff0dc, 0xfff0dc, 0x8a7460, .9); sun((-.6, -.7, 1.2), 3.2, 0xffe8c4, .1)
+def tabak(r=.8, c=0xfaf4e8): lathe([(0, .02), (r * .6, .02), (r * .95, .10), (r, .13), (r * .98, .15), (r * .6, .06), (0, .06)], mat("tabak", c, .15, coat=1), 60)
+YE = dict(w=2.0, h=1.8, ppm=56, env=sofra, pitch=.62, y=0)
+@prop(**YE)
+def ye_cay():
+    tabak(.72); lathe([(.70, .125), (.73, .14)], mat("yaldız", 0xd8202c, .3), 60); C = mat("çay", 0xb8300c, .08, coat=1, emit=.35); G = mat("cam", 0xe8d8d0, .05, coat=1)
+    lathe([(0, .09), (.30, .10), (.33, .2), (.31, .36), (.235, .56), (.25, .72), (.31, .92), (0, .92)], C, 48); lathe([(.31, .92), (.35, 1.10), (.335, 1.10), (.30, .93)], G, 48); lathe([(.345, 1.08), (.352, 1.11)], mat("yaldız2", 0xe0b040, .2, metal=1), 48)
+    K = mat("krom", 0xe0e2ea, .2, metal=1); limb((.30, -.42, .18), (.68, -.02, .24), .03, .02, K); [box(x - .09, x + .09, -.62, -.44, .1, .26, mat("şeker", 0xffffff, .5), .02, (0, 0, .3)) for x in (-.36, -.1)]
+@prop(**YE)
+def ye_simit():
+    S = mat("simit", 0xb8641c, .55, noise=(0x7a3a0c, 4), bump=.3); V = []; 
+    for a in np.linspace(0, 6.2832, 90)[:-1]:
+        for f in (0, math.pi): t = a * 9 + f; V.append((a, .66 + .10 * math.cos(t), .22 + .10 * math.sin(t)))
+    for a, r, z in V: bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=.155, location=(r * math.cos(a), r * math.sin(a), z)); o = bpy.context.object; o.data.materials.append(S); bpy.ops.object.shade_smooth()
+    r = R(3); quads(1500, lambda q, i: ((a := q.uniform(0, 6.28)), (b := q.uniform(-.4, 3.5)), ((.66 + .27 * math.cos(b)) * math.cos(a), (.66 + .27 * math.cos(b)) * math.sin(a), .22 + .26 * math.sin(b)))[2], .026, leaves([0xf6e2ac, 0xe8c880]))
+@prop(**YE)
+def ye_menemen():
+    M = mat("bakır", 0xc87a40, .22, metal=1); lathe([(0, 0), (.62, 0), (.78, .26), (.81, .27), (.80, .24), (.66, .06), (0, .06)], M, 60); [lathe([(.07 + .025 * math.cos(a), .025 * math.sin(a)) for a in np.linspace(0, 6.29, 9)], M, 24, (s * .9, 0, .26)) for s in (-1, 1)]
+    lathe([(0, .2), (.55, .2), (.74, .19)], mat("domates", 0xd8401c, .35, noise=(0xf0902c, 3.2, .1), bump=.8, coat=.5), 60)
+    quads(420, lambda q, i: ((a := q.uniform(0, 6.28)), (d := .68 * q.random() ** .5), (d * math.cos(a), d * math.sin(a), .23 + q.uniform(0, .03)))[2], .085, leaves([0xffd84a, 0xffe890, 0xfff4cc])); quads(110, lambda q, i: ((a := q.uniform(0, 6.28)), (d := .64 * q.random() ** .5), (d * math.cos(a), d * math.sin(a), .26 + q.uniform(0, .03)))[2], .075, leaves([0x3c8a2a, 0x6cb03a]))
+@prop(**YE)
+def ye_kofte():
+    tabak(.86); K = mat("köfte", 0x6a3418, .6, noise=(0x3a1a0c, 5), bump=.7)
+    for x, y, a in ((-.42, .22, .3), (-.08, .28, .2), (.26, .24, .1), (-.26, -.08, .3), (.10, -.06, .2)): bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=16, radius=.2, location=(x, y, .2)); o = bpy.context.object; o.scale = (.8, 1.25, .62); o.rotation_euler = (0, 0, a); o.data.materials.append(K); bpy.ops.object.shade_smooth()
+    [lathe([(0, 0), (.15, .01), (.15, .05), (0, .06)], mat("domates d", 0xd8281c, .25, coat=1), 24, (x, y, .13)) for x, y in ((.56, -.12), (.46, -.36))]; limb((-.62, -.30, .16), (-.18, -.46, .16), .055, .02, mat("biber", 0x3a8a2a, .3, coat=1)); quads(260, lambda q, i: (.1 + q.gauss(0, .12), -.42 + q.gauss(0, .06), .14 + abs(q.gauss(0, .04))), .05, leaves([0xf4e8f4, 0xc890b8, 0x5a9a3a]))
+@prop(**YE)
+def ye_ayran():
+    M = mat("bakır", 0xd08a4a, .2, metal=1); lathe([(0, 0), (.36, .01), (.40, .1), (.43, .8), (.47, 1.0), (.45, 1.0), (.41, .86), (0, .84)], M, 48); [lathe([(r, z), (r + .012, z + .02), (r, z + .04)], M, 48) for r, z in ((.405, .2), (.425, .7))]
+    lathe([(0, .93), (.43, .93)], mat("ayran", 0xffffff, .6), 48); r = R(5); [bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=r.uniform(.05, .11), location=(r.gauss(0, .17), r.gauss(0, .17), .95)) or bpy.context.object.data.materials.append(mat("köpük", 0xffffff, .7)) for _ in range(46)]
+    quads(30, lambda q, i: (q.gauss(0, .1), q.gauss(0, .1), 1.05), .06, leaves([0x3c8a2a, 0x6cb03a])); lathe([(.045 + .02 * math.cos(a) + .12, .02 * math.sin(a)) for a in np.linspace(0, 6.29, 9)], M, 24, (.52, 0, .5), "y")
 if __name__ == "__main__":
     out, *names = sys.argv[1:]; os.makedirs(out, exist_ok=True)
     if names and names[0].startswith("%"): a, b = map(int, names[0][1:].split("/")); names = [n for i, n in enumerate(P) if i % b == a]

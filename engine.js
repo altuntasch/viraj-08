@@ -221,11 +221,11 @@ class Scene {
   constructor(S, pan) {
     this.S = S; this.T = new Track(S); this.pan = pan || panorama(S); this.t = 0;
     // en üst satır yukarı doğru uzar: yıldız ve bulut dikey çizgi olmasın diye tepe tek renge akar
-    const d = this.pan.sky.d, P = [...d.subarray(0, PW)].sort((a, b) => (a >> 8 & 255) - (b >> 8 & 255)), o = P[PW * .4 | 0]; for (let y = 0; y < 70; y++) { const k = smooth(0, 70, y); for (let x = 0; x < PW; x++) d[y * PW + x] = mix(o, d[y * PW + x], k); }
+    if (this.pan.sky) { const d = this.pan.sky.d, P = [...d.subarray(0, PW)].sort((a, b) => (a >> 8 & 255) - (b >> 8 & 255)), o = P[PW * .4 | 0]; for (let y = 0; y < 70; y++) { const k = smooth(0, 70, y); for (let x = 0; x < PW; x++) d[y * PW + x] = mix(o, d[y * PW + x], k); } }
   }
   render(V, cam, movers) {
     const { S, T } = this, W = V.w, H = V.h, N = T.N, hz = cam.hz || .5, F = Math.min(Math.max(W * .62, Math.min(H * .9, W * 1.06)), H * (.985 - hz) * 2.12) * (cam.fov || 1), cx = W / 2, D = Math.min(S.dist || 110, 390);
-    const base = Math.floor(cam.z / SL), fr = cam.z / SL - base, at = i => ((i % N) + N) % N, b0 = at(base);
+    const yag = S.rain ? 0 : this.yag || 0, haze = S.haze * (1 - .35 * yag), base = Math.floor(cam.z / SL), fr = cam.z / SL - base, at = i => ((i % N) + N) % N, b0 = at(base);
     const gy = lerp(T.y[b0], T.y[at(b0 + 1)], fr), slope = lerp(T.y[at(b0 + 5)] - T.y[at(b0 + 1)], T.y[at(b0 + 6)] - T.y[at(b0 + 2)], fr) / (4 * SL);
     const hy = H * hz + clamp(slope * F * .55, -H * .12, H * .12), cy = gy + (cam.h || 2.3);
     // gökyüzü + dağlar
@@ -252,7 +252,7 @@ class Scene {
       arabalar(k + 1);
       const i = at(b0 + k), j = at(i + 1); let za = _z[k], zb = _z[k + 1]; if (zb <= near) continue; let ta = 0; if (za < near) { ta = (near - za) / SL; za = near; }
       const qa = 1 / za, qb = 1 / zb, xa = lerp(_x[k], _x[k + 1], ta), xb = _x[k + 1], ya = lerp(_y[k], _y[k + 1], ta), yb = _y[k + 1];
-      let f = clamp(1 - Math.exp(-Math.pow(za / S.haze, 1.6)), 0, 1); if (k > D - 12) f = Math.max(f, (k - D + 12) / 12 * .9); const g = 1 - f;
+      let f = clamp(1 - Math.exp(-Math.pow(za / haze, 1.6)), 0, 1); if (k > D - 12) f = Math.max(f, (k - D + 12) / 12 * .9); const g = 1 - f;
       m[3] = FR * f; m[4] = FG * f; m[5] = FBl * f; const ban = (i / 3 | 0) & 1 ? 1 : CIZ.bant, ua = i + ta, ub = i + 1;
       const quad = (x1, y1, x2, y2, x3, y3, x4, y4, u1, u2, u3, tex, vs, ek = CIZ.lv) => { // 1-2 yakın kenar, 3-4 uzak kenar
         const r = tex.rep, lv = clamp(Math.log2(tex.size / r * za / F) + .1 + ek | 0, 0, tex.m.length - 1), va = ua * SL / r + (vs || 0), vb = ub * SL / r + (vs || 0);
@@ -268,7 +268,7 @@ class Scene {
       }
       const dk = S.dark ? S.dark(i) : 1;
       // yol: doku yolun enine bir tekrar eder
-      { let t = typeof S.road === 'function' ? S.road(i) : S.road; if (CIZ.duz) t = duzYol(t); const L = S.roadLit || [1, 1, 1]; m[0] = L[0] * g * ban * dk; m[1] = L[1] * g * ban * dk; m[2] = L[2] * g * ban * dk; const r = t.rep; quad(-RW, 0, RW, 0, -RW, 0, RW, 0, 0, r * .9999, 0, t, 0, CIZ.duz ? 0 : CIZ.lv); }
+      { let t = typeof S.road === 'function' ? S.road(i) : S.road; if (CIZ.duz) t = duzYol(t); const L = S.roadLit || [1, 1, 1]; const ys = (1 - .3 * yag) * g * ban * dk; m[0] = L[0] * ys; m[1] = L[1] * ys; m[2] = L[2] * ys; const r = t.rep; quad(-RW, 0, RW, 0, -RW, 0, RW, 0, 0, r * .9999, 0, t, 0, CIZ.duz ? 0 : CIZ.lv); }
       const sp = [S.tint[0] * g * dk, S.tint[1] * g * dk, S.tint[2] * g * dk, m[3], m[4], m[5]]; sp1 = sp;
       if (S.rail) for (const r of S.rail(i)) { const q = r.c || [1, 1, 1]; m[0] = sp[0] * q[0]; m[1] = sp[1] * q[1]; m[2] = sp[2] * q[2]; quad(r.x, r.y0, r.x, r.y1, r.x, r.y0, r.x, r.y1, r.t.rep, 0, 0, r.t); }
       if (S.lines) for (const q of S.lines(i)) V.seg(cx + (xa + q[0]) * F * qa, hy - (ya + lerp(q[1], q[2], ta)) * F * qa, cx + (xb + q[0]) * F * qb, hy - (yb + q[2]) * F * qb, Math.max(1, q[3] * F * qa), mix(hex(q[4]), fogc, f), Math.min(1, q[3] * F * qa));
