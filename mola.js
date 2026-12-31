@@ -24,8 +24,8 @@ const MOLA = (() => {
   const adim = (E, o, dt) => {
     const m = o.mola; m.t += dt; o.steer = (o.steer || 0) * (1 - Math.min(1, dt * 8)); let hx = 0;
     if (m.f === "gir") { const d = m.zs - o.z, a = o.v * o.v / (2 * Math.max(.4, d)); if (a > 38) m.fr = 1; o.v = Math.max(d > .8 ? 3 : 0, o.v - (m.fr ? a : 3) * dt); hx = clamp((m.xs - o.x) * 4, -1, 1) * Math.min(1, o.v / 10) * 9; o.brake = true; if (d < .8) { o.v = 0; m.f = m.ben ? "sec" : "ye"; m.t = 0; if (m.ben) E.olay("korna", 1, o); } }
-    else if (m.f === "sec") { o.bz = Math.min(1, o.bz + DOLUM * dt); const y = Math.abs(o.in) > .5 ? Math.sign(o.in) : 0; if (y !== m.y) { m.y = y; if (y) { m.sec = md(m.sec + y, YEMEK.length); m.t = 0; E.olay("tik", 1, o); } } if (m.onay && m.t > .15 || m.t > 2.8) { m.f = "ye"; m.t = 0; m.sure = YEMEK[m.sec].sn; E.olay("ye", m.sec, o); } }
-    else if (m.f === "ye") { if (m.ben) o.bz = Math.min(1, o.bz + DOLUM * dt); if (m.t > m.sure) { if (m.ben) { const y = YEMEK[m.sec]; if (y.id === "cay") o.nit = 3; if (y.id === "simit") o.nit = Math.min(3, o.nit + 1); o.yedi = y.sure ? { id: y.id, son: E.time + y.sure } : null; E.mesaj(o, o.esya ? "HAYDİ YOLA!" : "İKRAM: " + ATMA.ver(E, o).ad, 1.8); o.surt = 0; } m.f = "cik"; m.t = 0; o.brake = false; } }
+    else if (m.f === "sec") { o.bz = Math.min(1, o.bz + DOLUM * dt); const y = Math.abs(o.in) > .5 ? Math.sign(o.in) : 0; if (y !== m.y) { m.y = y; if (y) { m.sec = md(m.sec + y, YEMEK.length); m.t = 0; E.olay("tik", 1, o); } } if (m.onay && m.t > .15 || m.t > (E.chill ? 9 : 2.8)) { m.f = "ye"; m.t = 0; m.sure = E.chill ? 4.5 : YEMEK[m.sec].sn; E.olay("ye", m.sec, o); } }
+    else if (m.f === "ye") { if (m.ben) o.bz = Math.min(1, o.bz + DOLUM * dt); if (m.t > m.sure) { if (m.ben) { const y = YEMEK[m.sec]; if (y.id === "cay") o.nit = 3; if (y.id === "simit") o.nit = Math.min(3, o.nit + 1); o.yedi = y.sure && !E.chill ? { id: y.id, son: E.time + y.sure } : null; E.mesaj(o, E.chill ? "YOLUN AÇIK OLSUN" : o.esya ? "HAYDİ YOLA!" : "İKRAM: " + ATMA.ver(E, o).ad, 1.8); o.surt = 0; } m.f = "cik"; m.t = 0; o.brake = false; } }
     else { o.v = Math.min(52, o.v + 21 * dt); hx = clamp(3.2 - o.x, -1, 1) * Math.min(1, o.v / 14) * 6; const bos = [...E.P, ...E.cpu].every(q => { if (q === o || q.mola) return true; const d = q.z - o.z; return Math.abs(d) > 7 || Math.abs(q.x - o.x) > 2.3; }); if (o.x < 3.9 && (bos || m.t > 4)) { o.mola = null; o.pitti = true; if (o.sx != null) o.hedef = o.x; } }
     o.x += hx * dt; o.yaw = (o.yaw || 0) + (clamp(hx * .035, -.3, .3) - (o.yaw || 0)) * Math.min(1, dt * 8); o.z += o.v * dt; o.vx = 0;
   };
@@ -37,7 +37,7 @@ const MOLA = (() => {
   const radar = (E, o, z0) => { const T = E.S.T.len, r = E.S.S.radar * SL; if (Math.floor((z0 - r) / T) === Math.floor((o.z - r) / T) || o.v <= RADAR) return; const ben = E.P.includes(o), uyari = ben && OYUN.secim.kolay && !o.uyari; if (uyari) o.uyari = true; else o.ceza = (o.ceza || 0) + CEZA; if (ben) { o.flas = 1; E.mesaj(o, `RADAR! ${Math.round(o.v * 3.9)} KM/SA` + (uyari ? ", BU SEFERLİK UYARI" : `, +${CEZA} SN CEZA`), 2); E.olay("flas", 1, o); } };
   // yağmur planı: bazı yarışlarda birden bastırır, sonra diner
   const havaKur = E => { E.yag = E.S.S.rain ? 1 : 0; const b = E.mod !== "yaris" ? 1e9 : E.S.S.rain ? 1e9 : Math.random() < .45 ? 22 + Math.random() * 50 : 1e9; E.hava = [b, b + 30 + Math.random() * 25]; };
-  const hava = (E, dt) => { if (E.S.S.rain) return; const t = E.time, h = t > E.hava[0] && t < E.hava[1] ? 1 : 0; if (h && !E.yag) for (const p of E.P) E.mesaj(p, "YAĞMUR! YOL KAYGAN", 2); E.yag = clamp(E.yag + (h ? dt / 4 : -dt / 6), 0, 1); };
+  const hava = (E, dt) => { if (E.S.S.rain) return; const t = E.time, h = t > E.hava[0] && t < E.hava[1] ? 1 : 0; if (h && !E.yag) for (const p of E.P) E.mesaj(p, E.chill ? "YAĞMUR BAŞLADI" : "YAĞMUR! YOL KAYGAN", 2); E.yag = clamp(E.yag + (h ? dt / 4 : -dt / 6), 0, 1); };
 
   // ---- ekrana çizim
   const YEL = hex(0xffd23c), WHT = hex(0xfff6e6), BLACK = hex(0x0b0a10), RED = hex(0xf04038), KREM = hex(0xf4e4c4), YES = hex(0x58c878);
@@ -51,8 +51,8 @@ const MOLA = (() => {
     for (let x = x0, k = 0; x < x0 + en; x += 6 * q, k++) O.rect(x, y0 - 4 * q, Math.min(6 * q, x0 + en - x), 4 * q, k & 1 ? WHT : RED); // tente
     orta(O, "ÇAY OCAĞI", y0 + 4 * q, YEL, q); const s = YEMEK[m.sec]; p.kutu = [];
     YEMEK.forEach((y, i) => { const x = x0 + 4 * q + i * g, sec = i === m.sec, S = SPR["ye_" + y.id], k = sec ? 1 + (ye ? .1 * Math.sin(m.t * 18) : .06 * Math.sin(E.time * 6)) : .82, w = rk * k, hh = w * .9, cy = y0 + 15 * q + rk * .45; p.kutu.push([x / W, (y0 - 4 * q) / h, g / W, (bh + 4 * q) / h]); if (ye && !sec) return; let T = S; while (T.w > w * 1.5) T = T.half(); if (sec) O.rect(x + g * .2, cy + rk * .47, g * .6, 2 * q, YEL); O.blit(T, x + g / 2 - w / 2, cy - hh / 2, w, hh, sec ? null : [.62, .62, .66, 0, 0, 0]); });
-    const y1 = y0 + 17 * q + Math.round(rk * .9), ad = s.id === "kofte" && KOFTE[E.name] || s.ad; orta(O, ye ? "AFİYET OLSUN" : ad, y1, WHT, q); orta(O, s.et, y1 + 10 * q, KREM, tw(s.et, q) > W - 8 ? Math.max(1, q - 1) : q);
-    const bw = en - 16 * q; O.rect(x0 + 8 * q, y1 + 20 * q, bw, 3 * q, BLACK); O.rect(x0 + 8 * q, y1 + 20 * q, Math.round(bw * clamp(ye ? m.t / m.sure : 1 - m.t / 2.8, 0, 1)), 3 * q, ye ? YES : YEL);
+    const y1 = y0 + 17 * q + Math.round(rk * .9), ad = s.id === "kofte" && KOFTE[E.name] || s.ad; orta(O, ye ? "AFİYET OLSUN" : ad, y1, WHT, q); const et = E.chill ? CHILL.KEYIF[s.id] : s.et; orta(O, et, y1 + 10 * q, KREM, tw(et, q) > W - 8 ? Math.max(1, q - 1) : q);
+    const bw = en - 16 * q; O.rect(x0 + 8 * q, y1 + 20 * q, bw, 3 * q, BLACK); O.rect(x0 + 8 * q, y1 + 20 * q, Math.round(bw * clamp(ye ? m.t / m.sure : 1 - m.t / (E.chill ? 9 : 2.8), 0, 1)), 3 * q, ye ? YES : YEL);
   };
   // gösterge: benzin, yemeğin etkisi, istasyon çağrısı
   const hud = (E, O, p, X, Y, w) => {
@@ -64,5 +64,5 @@ const MOLA = (() => {
   };
   // tesisteki dokunuş: menüdeki resme basınca seçer, seçiliye basınca onaylar
   const dokun = (E, p, fx, fy) => { const m = p?.mola; if (!m || m.f !== "sec" || !p.kutu) return false; const i = p.kutu.findIndex(k => fx >= k[0] && fx < k[0] + k[2] && fy >= k[1] && fy < k[1] + k[3]); if (i < 0) return false; if (i !== m.sec) E.olay("tik", 1, p); m.sec = i; m.onay = true; m.t = Math.max(m.t, .16); return true; };
-  return { YEMEK, ARKA, gerek, RADAR, etkin, uzak, gir, adim, yak, radar, havaKur, hava, hud, dokun, orta };
+  return { YEMEK, ARKA, gerek, RADAR, etkin, uzak, gir, adim, yak, radar, havaKur, hava, hud, menu, dokun, orta };
 })();
