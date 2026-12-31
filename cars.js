@@ -1,8 +1,8 @@
 // Arabalar: blender/cars.py ile render alınmış 13 açılı sprite'lar
 "use strict";
-const CAR_LIGHT = { atmaca: [.62, .66], boga: [.62, .77], horon: [.65, .77], lodos: [.58, .78], taksi: [.7, .82], dolmus: [.88, 1.0], kamyon: [.94, .75], sedan: [.70, .76], otobus: [1.02, 1.3], tir: [.84, .77], traktor: [.92, 1.38], karpuz: [.78, .88], moto: [.04, .68] };
-const BUYUK = new Set(["dolmus", "kamyon", "otobus", "tir", "traktor"]); // 14 m uzaktan çekilenler // stop lambası: x, yükseklik (m)
-const CARS = { kirmizi: "atmaca", turkuaz: "atmaca", sari: "boga", lacivert: "boga", beyaz: "horon", turuncu: "horon", gumus: "lodos", yesil: "lodos", taksi: "taksi", dolmus: "dolmus", kamyon: "kamyon", sedan: "sedan", sedan2: "sedan", sedan3: "sedan", otobus: "otobus", tir: "tir", traktor: "traktor", karpuz: "karpuz", moto: "moto" };
+const CAR_LIGHT = { atmaca: [.62, .66], boga: [.62, .77], horon: [.65, .77], lodos: [.58, .78], taksi: [.7, .82], dolmus: [.88, 1.0], kamyon: [.94, .75], sedan: [.70, .76], otobus: [1.02, 1.3], tir: [.84, .77], traktor: [.92, 1.38], karpuz: [.78, .88], moto: [.04, .68], tupcu: [.78, .88], servis: [.88, 1.0], patpat: [.57, .65], saman: [.90, .60], mikser: [.86, .57] };
+const BUYUK = new Set(["dolmus", "kamyon", "otobus", "tir", "traktor", "servis", "saman", "mikser"]); // 14 m uzaktan çekilenler // stop lambası: x, yükseklik (m)
+const CARS = { kirmizi: "atmaca", turkuaz: "atmaca", sari: "boga", lacivert: "boga", beyaz: "horon", turuncu: "horon", gumus: "lodos", yesil: "lodos", taksi: "taksi", dolmus: "dolmus", kamyon: "kamyon", sedan: "sedan", sedan2: "sedan", sedan3: "sedan", otobus: "otobus", tir: "tir", traktor: "traktor", karpuz: "karpuz", moto: "moto", modifiye: "sedan", dugun: "sedan", gurbetci: "sedan", tupcu: "tupcu", koyunlu: "tupcu", servis: "servis", patpat: "patpat", saman: "saman", mikser: "mikser" };
 const _cs = new Map();
 function drawCar(V, id, yaw, X, Y, s, m, night, brake, memo) {
   const C = CARSPR[id]; if (!C || X < -300 || X > V.w + 300) return;

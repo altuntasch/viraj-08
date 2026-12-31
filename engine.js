@@ -241,11 +241,11 @@ class Scene {
     // çokgen yolun köşeleri arabanın hizasında dalga yapmasın: kaydırma yumuşak eğriye oturtulur
     { const u = fr + 5.05 / SL, j = u | 0, R = lerp(_x[j], _x[j + 1], u - j) + cam.x, e = lerp(T.curve[b0], T.curve[at(b0 + 1)], fr) * SL * SL * KV * .354, d = e - R; for (let k = 0; k <= D; k++) _x[k] += d; }
     const fogc = hex(S.fog), FR = fogc & 255, FG = fogc >> 8 & 255, FBl = fogc >> 16 & 255, m = [1, 1, 1, 0, 0, 0];
-    const by = new Map(); if (movers) for (const o of movers) { let dz = o.z - cam.z; dz = ((dz % T.len) + T.len) % T.len; const big = BUYUK.has(o.car), e = dz - (big ? 3 : 2.15), k = Math.max(0, Math.floor((e + fr * SL) / SL)), q = Math.max(0, k - 1); if (k < D && e > 1.6) { if (!by.has(q)) by.set(q, []); by.get(q).push([o, e, k, big]); } }
+    const by = new Map(); if (movers) for (const o of movers) { let dz = o.z - cam.z; dz = ((dz % T.len) + T.len) % T.len; const big = BUYUK.has(o.car), e = dz - (o.ciz ? 0 : big ? 3 : 2.15), k = Math.max(0, Math.floor((e + fr * SL) / SL)), q = Math.max(0, k - 1); if (k < D && e > 1.6) { if (!by.has(q)) by.set(q, []); by.get(q).push([o, e, k, big]); } }
     const sections = [T.L, T.R];
     let sp1 = [1, 1, 1, 0, 0, 0];
     const arabalar = k => {
-      const mv = by.get(k); if (mv) { mv.sort((a, b) => b[1] - a[1]); for (const [o, e, j, big] of mv) { // tampon hizası yere oturur; sprite 7,2 m (büyükler 14 m) uzaktan çekilmişti
+      const mv = by.get(k); if (mv) { mv.sort((a, b) => b[1] - a[1]); for (const [o, e, j, big] of mv) { if (o.ciz) { const t = clamp((e + fr * SL) / SL - j, 0, 1), s = F / e; o.ciz(V, cx + (lerp(_x[j], _x[j + 1], t) + o.x) * s, hy - lerp(_y[j], _y[j + 1], t) * s, s, sp1); continue; } // tampon hizası yere oturur; sprite 7,2 m (büyükler 14 m) uzaktan çekilmişti
         const d = big ? 14 : 7.2, r = big ? 3 : 2.15, t = clamp((e + fr * SL) / SL - j, 0, 1), se = F / e, s = se * (d - r) / d, X = cx + (lerp(_x[j], _x[j + 1], t) + o.x) * se, Y = hy - lerp(_y[j], _y[j + 1], t) * se - 2.3 * (d / (d - r) - 1) * s, y = o.yaw || 0; drawCar(V, o.car, clamp(y + (X - cx) / W * -.35, -.6, .6), X, Y, s, sp1, S.night, o.brake, o.memo); if (o.ust) o.ust(V, X, Y, s); } }
     };
     for (let k = D - 1; k >= 0; k--) {

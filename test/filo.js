@@ -1,0 +1,6 @@
+// yerli araçları yolda yakından dizer: node test/filo.js <pist> <araç> <araç> <araç>
+const {chromium,devices}=require('playwright');const [pist,...A]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13'],defaultBrowserType:undefined}),p=await c.newPage(),E=[];p.on('pageerror',e=>E.push(e.message));await p.goto('http://localhost:8124/index.html');await p.waitForFunction(()=>window.__m,null,{timeout:40000});
+await p.locator(`#pistler [data-p=${pist}]`).tap();await p.waitForTimeout(500);await p.locator('#basla').tap();await p.waitForFunction(n=>__m.E.name===n&&__m.E.time>.2,pist);
+await p.evaluate(async A=>{const t=__m.E,q=t.P[0];t.time=30;q.v=30;q.z=60*6;q.x=0;const T=t.cpu.filter(o=>!o.rakip);t.cpu.forEach(o=>{o.z=q.z+(o.rakip?900:1200)});A.forEach((a,i)=>Object.assign(T[i],{car:a,z:q.z+[9,16,24][i],x:[2.9,-2.9,1.6][i],sx:[2.9,-2.9,1.6][i],v:30,hiz:30,memo:{},m0:null}))},A);await p.waitForTimeout(350);
+await p.screenshot({path:__dirname+`/cikti/filo_${pist}.png`});console.log(pist,await p.evaluate(A=>A.map(a=>!!CARSPR[a]),A),'hata',E);await b.close()})().catch(e=>{console.log('KIRIK',e.message.slice(0,300));process.exit(1)});

@@ -1,6 +1,6 @@
 // yol/araba titremesi + çarpışma ölçümü (ekransız)
 const fs=require('fs'),R=require('path').resolve(__dirname,'..')+'/',{run,sprites,dokular}=require(R+'shot.js');sprites();dokular();globalThis.document={createElement:()=>({getContext:()=>({})})};
-require('vm').runInThisContext(['yazi.js','mola.js','oyun.js'].map(f=>fs.readFileSync(R+f,'utf8').replace('"use strict";','')).join('\n'));
+require('vm').runInThisContext(['yazi.js','mola.js','atma.js','oyun.js'].map(f=>fs.readFileSync(R+f,'utf8').replace('"use strict";','')).join('\n'));
 globalThis.PL=process.argv.slice(2);const r=run(`(()=>{const cv={getContext:()=>({})},out={};const {Screen,GOVDE}=OYUN;
 for(const n of PL){const S=new Scene(SCENES[n]),v=new Spr(200,120);
  // kamera sabit hızla gider: yolun 5 m öndeki orta noktası ne kadar zıplıyor (ikinci fark, piksel, 600px genişlikte)

@@ -455,6 +455,58 @@ def ye_ayran():
     M = mat("bakır", 0xd08a4a, .2, metal=1); lathe([(0, 0), (.36, .01), (.40, .1), (.43, .8), (.47, 1.0), (.45, 1.0), (.41, .86), (0, .84)], M, 48); [lathe([(r, z), (r + .012, z + .02), (r, z + .04)], M, 48) for r, z in ((.405, .2), (.425, .7))]
     lathe([(0, .93), (.43, .93)], mat("ayran", 0xffffff, .6), 48); r = R(5); [bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=r.uniform(.05, .11), location=(r.gauss(0, .17), r.gauss(0, .17), .95)) or bpy.context.object.data.materials.append(mat("köpük", 0xffffff, .7)) for _ in range(46)]
     quads(30, lambda q, i: (q.gauss(0, .1), q.gauss(0, .1), 1.05), .06, leaves([0x3c8a2a, 0x6cb03a])); lathe([(.045 + .02 * math.cos(a) + .12, .02 * math.sin(a)) for a in np.linspace(0, 6.29, 9)], M, 24, (.52, 0, .5), "y")
+# ---- atılacak eşyalar: menü resmi (at_*) ve yolda duran halleri
+def kaldir(z, k=1):
+    def f():
+        for o in bpy.context.scene.objects:
+            if not o.parent: o.location = o.location * k; o.scale = o.scale * k; o.location.z += z
+        world(0xfff0dc, 0xfff0dc, 0x8a7460, .9); sun((-.6, -.7, 1.2), 3.2, 0xffe8c4, .1)
+    return f
+def kure(x, y, z, r, m, s=(1, 1, 1)): bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=r, location=(x, y, z)); o = bpy.context.object; o.scale = s; o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
+def karpuz_tam(x, y, z, r, rot=(0, 0, 0)):
+    o = kure(0, 0, 0, r, mat("karpuz k", 0x2f7a2c, .25, coat=.6), (1.18, 1, 1)); K = mat("karpuz ç", 0x103a16, .3, coat=.6); L = [o]
+    for i in range(9):
+        a = i * math.tau / 9; V = []; n = 26
+        for j in range(n): t = -1.45 + 2.9 * j / (n - 1); w = .13 + .05 * math.sin(j * 2.3 + i); q = r * 1.012; [V.append((math.sin(t) * q * 1.18, math.cos(t) * q * math.cos(a + d), math.cos(t) * q * math.sin(a + d))) for d in (-w, w)]
+        L.append(mesh("çizgi", V, [(2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2) for j in range(n - 1)], K))
+    e = empty(); e.location = (x, y, z); e.rotation_euler = rot
+    for q in L: q.parent = e
+@prop(**{**YE, 'env': kaldir(.22)})
+def at_karpuz():
+    karpuz_tam(-.22, .3, .52, .52, (.3, .2, .4)); R_ = mat("karpuz iç", 0xe8283a, .35, coat=.3); B = mat("kabuk", 0xeaf4d0, .5); Y = mat("kabuk dış", 0x2f7a2c, .3); C = mat("çekirdek", 0x1a0e0a, .4)
+    for q, m, y0, y1 in ((.62, Y, -.12, .12), (.575, B, -.125, .125), (.53, R_, -.13, .13)): # üçgen dilim
+        V = [(0, y0, 0), (0, y1, 0)] + [(q * math.sin(a), y, q * math.cos(a)) for a in np.linspace(-.62, .62, 14) for y in (y0, y1)]; F = [(0, 2 + 2 * i, 4 + 2 * i) for i in range(13)] + [(1, 5 + 2 * i, 3 + 2 * i) for i in range(13)] + [(2 + 2 * i, 3 + 2 * i, 5 + 2 * i, 4 + 2 * i) for i in range(13)] + [(0, 1, 3, 2), (0, 28, 29, 1)]; o = mesh("dilim", V, F, m, smooth=False); o.location = (.44, -.45, .12); o.rotation_euler = (-.35, .18, -.15)
+    [kure(.44 + x, -.585 - z * .33, .12 + z, .022, C, (1, .5, 1.5)) for x, z in ((.03, .22), (-.06, .33), (.14, .36), (.04, .44), (.22, .45), (-.10, .47))]
+@prop(**{**YE, 'env': kaldir(.5)})
+def at_tesbih():
+    A = mat("kehribar", 0xe88a14, .1, coat=1, emit=.25); K = mat("gümüş", 0xe0e2ea, .2, metal=1); T = mat("püskül", 0xc01c30, .7); n = 25
+    for i in range(n): a = .35 + (math.tau - .7) * i / (n - 1) - 1.5708; kure(math.cos(a) * .66 * (1 + .06 * math.sin(3 * a)), .12 + math.sin(a) * .62, .13, .083, A if i % 8 else K)
+    lathe([(0, 0), (.07, .02), (.05, .2), (.08, .24), (.04, .34), (0, .36)], K, 20, (0, -.86, .13), "y"); [limb((0, -.86, .13), (x, -1.12 - abs(x) * -.3, .10), .016, .016, T) for x in np.linspace(-.12, .12, 9)]
+@prop(**{**YE, 'env': kaldir(.34)})
+def at_zurna():
+    W = mat("kayısı ağacı", 0x9a5420, .3, coat=.7, noise=(0x6a3410, 5)); K = mat("pirinç", 0xe8b848, .2, metal=1); C = mat("delik", 0x1a0c06, .8); e = empty()
+    for o in (lathe([(.05, 0), (.075, .02), (.08, .9), (.10, 1.15), (.17, 1.4), (.33, 1.62), (.35, 1.64), (.30, 1.62), (.12, 1.3), (0, 1.25)], W, 48), lathe([(.02, -.24), (.022, 0)], K, 16), lathe([(.0, -.12), (.11, -.115), (.11, -.10), (0, -.09)], K, 28), lathe([(.03, -.34), (.02, -.22), (0, -.22)], mat("kamış", 0xf0dca0, .6), 12), lathe([(.342, 1.60), (.362, 1.635), (.35, 1.65)], K, 48), lathe([(.083, .84), (.092, .87), (.086, .9)], K, 30)): o.parent = e
+    for i in range(7): o = kure(0, -.078, .16 + i * .10, .024, C, (1, .4, 1)); o.parent = e
+    e.location = (-.74, .34, .28); e.rotation_euler = (0, 1.18, -.42); e.rotation_mode = "XYZ"
+@prop(**{**YE, 'env': kaldir(.18)})
+def at_kolonya():
+    S = mat("kolonya", 0xe8d43c, .06, coat=1, emit=.3); G = mat("kapak", 0xd8a838, .2, metal=1); E = mat("etiket", 0xfffaf0, .5); Y = mat("limon", 0xffd820, .35, coat=.4); Q = mat("yeşil", 0x2f7a34, .5)
+    lathe([(0, 0), (.34, .0), (.37, .04), (.37, .78), (.30, .94), (.13, 1.04), (.12, 1.12), (0, 1.12)], S, 48, (-.14, .1, .05)); lathe([(.375, .2), (.376, .22), (.376, .64), (.375, .66)], E, 48, (-.14, .1, .05)); lathe([(.15, 1.08), (.17, 1.10), (.17, 1.32), (.14, 1.36), (0, 1.36)], G, 32, (-.14, .1, .05)); text("KOLONYA", .125, (-.14, -.285, .50), (1.5708, 0, 0), Q, .004); text("80°", .13, (-.14, -.285, .34), (1.5708, 0, 0), mat("kırmızı y", 0xc82030, .5), .004)
+    kure(.50, -.22, .22, .22, Y, (1.2, .95, .95)); lathe([(0, 0), (.21, 0), (.22, .02), (.21, .05), (0, .055)], Y, 36, (.30, -.62, .06)); lathe([(0, .056), (.18, .058)], mat("limon iç", 0xfff4a0, .4), 36, (.30, -.62, .06)); kure(.74, -.10, .34, .10, Q, (1.4, .7, .2))
+@prop(**{**YE, 'env': kaldir(.46, .9)})
+def at_nazar():
+    e = empty(); L = [lathe([(0, 0), (.72, 0), (.78, .05), (.78, .12), (.70, .19), (0, .21)], mat("cam mavi", 0x1238b0, .05, coat=1, emit=.12), 60), lathe([(0, .20), (.46, .212), (.47, .19)], mat("cam beyaz", 0xffffff, .05, coat=1), 48), lathe([(0, .222), (.30, .226), (.31, .20)], mat("cam açık", 0x48b8f0, .05, coat=1, emit=.2), 48), lathe([(0, .235), (.14, .236), (.15, .21)], mat("cam siyah", 0x0c0c18, .05, coat=1), 32), lathe([(.07 + .025 * math.cos(a), .06 + .025 * math.sin(a)) for a in np.linspace(0, 6.29, 9)], mat("altın h", 0xe8b848, .2, metal=1), 24, (0, .86, 0))]
+    for o in L: o.parent = e
+    e.location = (0, .1, .22); e.rotation_euler = (.62, 0, 0)
+@prop(w=1.3, h=1.3, ppm=88, env=kaldir(.06), pitch=.2, y=0)
+def yol_bohca():
+    K = mat("bohça", 0xd8203c, .7); S = mat("bohça sarı", 0xffd23c, .6); r = R(5); o = kure(0, 0, .38, .52, K, (1, 1, .78)); [kure(s * .16, 0, .86, .17, K, (1.25, .5, .75)).__setattr__("rotation_euler", (0, s * -.5, 0)) for s in (-1, 1)]; kure(0, -.02, .82, .10, S)
+    for i in range(70): a = r.uniform(0, 6.28); t = r.uniform(-.6, 1.1); q = .527; x, y, z = q * math.cos(t) * math.cos(a), q * math.cos(t) * math.sin(a), .38 + q * .78 * math.sin(t); kure(x, y, z, r.choice((.028, .042)), S if i % 3 else mat("beyaz n", 0xffffff, .6))
+@prop(w=1.1, h=1.0, ppm=88, env=kaldir(.5), pitch=.2, y=0)
+def yol_karpuz(): karpuz_tam(0, 0, 0, .41, (.5, .2, .5))
+@prop(w=3.6, h=1.0, ppm=64, env=kaldir(.5), pitch=.32, y=0)
+def yol_tane():
+    A = mat("kehribar", 0xf09a1c, .1, coat=1, emit=.5); r = R(8); [kure(r.uniform(-1.6, 1.6), r.uniform(-1.1, 1.1), -.02, r.uniform(.07, .10), A) for _ in range(85)]
 if __name__ == "__main__":
     out, *names = sys.argv[1:]; os.makedirs(out, exist_ok=True)
     if names and names[0].startswith("%"): a, b = map(int, names[0][1:].split("/")); names = [n for i, n in enumerate(P) if i % b == a]

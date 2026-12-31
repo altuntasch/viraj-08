@@ -23,14 +23,16 @@ svg{width:46%;height:46%;fill:currentColor;display:block;margin:auto}
 .t.bas{background:#0b0a1099;color:var(--sari)}
 .t.nitro{overflow:visible;font-size:14px;isolation:isolate}
 .t.nitro i{position:absolute;inset:0;border-radius:14px;z-index:-1;background:linear-gradient(#0b0a10,#0b0a10) 0 33.3%/100% 2px no-repeat,linear-gradient(#0b0a10,#0b0a10) 0 66.6%/100% 2px no-repeat,linear-gradient(to top,#1d86b8d0 var(--d,0%),transparent var(--d,0%));transition:none}
+.t.at{overflow:visible;font-size:14px;isolation:isolate;background:#5a2a4acc;box-shadow:0 0 0 3px var(--sari)}.t.at img{position:absolute;inset:3px 6px 15px;width:calc(100% - 12px);height:calc(100% - 18px);object-fit:contain;image-rendering:pixelated;pointer-events:none}.t.at b{align-self:end;color:var(--sari);font-weight:800;text-shadow:0 1px 0 #0b0a10,0 0 3px #0b0a10}.t.at.yok{display:none}
 .t.nitro b{padding-top:3px;color:#c9c2cc;font-weight:800;text-shadow:0 1px 0 #0b0a10,0 0 3px #0b0a10}
 .t.nitro.hazir{box-shadow:0 0 0 3px #38d0ff}.t.nitro.hazir b{color:#fff}
 .t.nitro.yaniyor{box-shadow:0 0 0 3px var(--sari)}.t.nitro.yaniyor b{color:var(--sari)}
 .dik{--b:64px;--y:21%}.yatay{--b:64px;--y:14%}
 .dik.iki{--b:56px;--y:9%}.dik.iki .deste.ust{bottom:50%;transform:rotate(180deg)}.dik.iki .deste.alt{top:50%}
+.t.at{right:12px;bottom:calc(var(--y) + var(--b)*2 + 40px)}.yatay .t.at{right:calc(12px + var(--b) + 18px);bottom:var(--y)}
 .yatay .t.fren{left:calc(12px + var(--b) + 18px);bottom:var(--y)}.menude #ipucu,.molada #ipucu{display:none}
 .yatay.iki{--b:56px}.yatay.iki .deste.ust{right:50%}.yatay.iki .deste.alt{left:50%}
-.dik.iki .t.fren,.iki .t.nitro{bottom:calc(var(--y) + var(--b) + 14px)}
+.dik.iki .t.fren,.iki .t.nitro{bottom:calc(var(--y) + var(--b) + 14px)}.dik.iki .t.at{bottom:calc(var(--y) + var(--b)*2 + 28px)}
 #ara{position:absolute;display:none;gap:8px;z-index:2;top:8px;left:50%;transform:translateX(-50%)}
 .oyunda #ara{display:flex}.dik.iki #ara{top:50%;transform:translate(-50%,-50%)}
 .yatay.iki #ara{flex-direction:column;top:58px}
