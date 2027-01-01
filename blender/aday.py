@@ -1,4 +1,4 @@
-# Seçilebilir yeni araba adayları.  python aday.py <test|kart> <çıktı> [ad...]
+# Seçilebilir yeni araba adayları.  python aday.py <test|kart|oyun|kucuk> <çıktı> [ad...]
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from trafik2 import *
 _shell = shell
@@ -265,6 +265,16 @@ def kamyon_y(col, G): # boyalı kasa, branda, ışıklı
 ADAY = dict(sahin=(sahin, 0xf0f0ec), toros=(toros, 0xc8b48c), anadol=(anadol, 0xc43c24), broadway=(broadway, 0x6a1830), murat=(murat, 0xa4bc7c), dolmus=(dolmus_y, 0x1aa6a0), kamyon=(kamyon_y, 0xc8281e), sahbaz=(sahbaz, 0x7a1024), tosba=(tosba, 0x7cc8b0), pasa=(pasa, 0x1f9aa8), imbat=(imbat, 0x5aaee0), efe=(efe, 0x66763a), gocebe=(gocebe, 0xe8702c), tulpar=(tulpar, 0x0e0e12), kulhan=(kulhan, 0x5a2490), simsek=(simsek, 0xc4ccd6))
 if __name__ == "__main__":
     mode, out, *names = sys.argv[1:]; os.makedirs(out, exist_ok=True); t = mode == "test"
+    if mode == "oyun": # oyun kareleri: 13 açı, uzun arabalarda geniş kadraj
+        for n in names or ADAY:
+            if all(os.path.exists(f"{out}/{n}_{i:02d}.png") for i in range(13)): continue
+            reset(); G = dict(M(), gls=mat("mat cam", 0x0c1420, .28, spec=.35)); r = ADAY[n][0](ADAY[n][1], G); studio(); wm = {"pasa": 6.6, "kamyon": 6.0, "dolmus": 6.0, "gocebe": 5.8}.get(n, 5.4); setup(round(wm * 72), 302, 20); camera((0, -7.2, CAMH), None, lens=36 * 7.2 / wm, shift=(0, (4.2 / 2 - 1.35 - CAMH) / wm))
+            for i in range(-6, 7): r.rotation_euler = (0, 0, -i * .1); render(f"{out}/{n}_{i + 6:02d}.png")
+        sys.exit()
+    if mode == "kucuk": # eski yarışçıların seçim resmi
+        for n in names:
+            reset(); G = M(); r = CARS[n][0](CARS[n][1], G); studio(); setup(480, 300, 24); camera((0, -9.5, 2.9), (0, 0, .70), lens=36 * 9.5 / 5.7); r.rotation_euler = (0, 0, -.62); render(f"{out}/{n}_arka.png")
+        sys.exit()
     for n in names or ADAY:
         reset(); G = dict(M(), gls=mat('mat cam', 0x0c1420, .28, spec=.35)); r = ADAY[n][0](ADAY[n][1], G); studio(); setup(480 if t else 800, 300 if t else 500, 16 if t else 24)
         uz = {"pasa": 6.5, "kamyon": 6.6, "dolmus": 6.3}.get(n, 5.7); yk = {"efe": .95, "gocebe": .95, "tosba": .95, "dolmus": .98, "kamyon": 1.05}.get(n, .70); yan = {"pasa": 6.3, "kamyon": 6.0, "dolmus": 5.8}.get(n, 5.2)

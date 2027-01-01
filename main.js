@@ -18,6 +18,9 @@
   for (const e of dur) e.onclick = () => git(e.dataset.p, 0); for (const e of pin) { const f = () => { const L = e.dataset.p.split(" "); git(L[(L.indexOf(su) + 1) % L.length], 1); }; e.onclick = f; e.onkeydown = v => { if (v.key === "Enter" || v.key === " ") { v.preventDefault(); f(); } }; }
   $("#geri").onclick = () => yan(-1); $("#ileri").onclick = () => yan(1);
 
+  // araba listeleri tek yerden dolar
+  const RAD = { kirmizi: "kırmızı", turkuaz: "turkuaz", sari: "sarı", lacivert: "lacivert", beyaz: "beyaz", turuncu: "turuncu", gumus: "gümüş", yesil: "yeşil" };
+  for (const [s, ilk] of [["#a1", "kirmizi"], ["#a2", "turkuaz"]]) { $(s).append(...OTO_GRUP.map(([g, L]) => { const o = document.createElement("optgroup"); o.label = g; o.append(...L.map(id => new Option(OTO[id].ad + (RAD[id] ? ", " + RAD[id] : ""), id))); return o; })); $(s).value = ilk; }
   // ---- yarış
   const tc = $("[data-scr=yaris]"), two = new Screen(tc, { cars: ["kirmizi", "turkuaz"], mod: "bekle", tur: 3, a: 1 }), basla = $("#basla"), durum = $("#durum");
   let turda = false; const PAD = Object.fromEntries([...$("#pist").options].map(o => [o.value, o.textContent]));
@@ -34,6 +37,10 @@
   const kam = v => { OYUN.kamera(v); $("#kamera").value = OYUN.kamera(); if (two.S) { two.size(); two.draw(); } }; $("#kamera").onchange = e => kam(e.target.value); $("#kamera").value = OYUN.kamera();
   for (const s of ["#mod", "#pist", "#kisi", "#a1", "#a2", "#surus"]) $(s).onchange = () => { turda = false; durum.textContent = ""; tc.classList.remove("yarista"); ayar("bekle"); };
   $$("[data-yaris]").forEach(b => b.onclick = () => { $("#pist").value = b.dataset.yaris; ayar("bekle"); $("#yaris").scrollIntoView({ behavior: moving ? "smooth" : "auto" }); });
+  $("#otolar").append(...OTOLAR.slice(0, 15).map(id => {
+    const f = document.createElement("figure"), i = new Image(480, 300), c = document.createElement("figcaption"), a = document.createElement("b"), b = document.createElement("button"); i.src = `kare/o_${id}.webp`; i.alt = ""; i.loading = "lazy"; a.textContent = OTO[id].ad; b.type = "button"; b.textContent = "Bu arabayla yarış"; b.setAttribute("aria-label", OTO[id].ad + " ile yarış");
+    b.onclick = () => { if ($("#a2").value === id) $("#a2").value = $("#a1").value; $("#a1").value = id; $("#a1").onchange(); $("#yaris").scrollIntoView({ behavior: moving ? "smooth" : "auto" }); }; c.append(a, OTO[id].ne); f.append(i, c, b); return f;
+  }));
   $$("#alan .deste").forEach(OYUN.deste); const K = OYUN.kumanda($("#alan"), tc, two, () => two.mod === "yaris");
   tc.addEventListener("keydown", e => { if (e.key === "Escape") return tc.blur(); if (e.code === "KeyC") return kam(OYUN.kamera() === "ic" ? "arka" : "ic"); if (two.mod === "bekle" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); return basla.click(); } if (K.tus(e.code, true)) e.preventDefault(); });
   tc.addEventListener("keyup", e => K.tus(e.code, false)); tc.addEventListener("blur", K.birak); if (matchMedia("(pointer: coarse)").matches) $("#kisi").value = "1";

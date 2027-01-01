@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Viraj 08</title>
-<meta name="claude:search" content="Viraj 08: Türkiye'yi gezdiren retro araba yarışı. 12 pist: Ardanuç kanyonu, Arhavi Çifte Köprü, Çoruh Deriner Barajı, Yedigöller, İstanbul Boğaz sahili, Boğaz Köprüsü, Galata, İzmir, Kaş Kaputaş, Kapadokya, Ankara, Eymir. Bir veya iki kişilik bölünmüş ekran yarış oynanabilir; motor sesi ve yöresel ve arabesk parçalı 14 şarkılık radyo, rakibe atılan karpuz, çay ve tesbih, benzin ve çay molası, radar, yağmur, araba içi kamera, 12 yarışlık Türkiye Turu ve yarışsız chill modu var. Lotus Turbo Challenge tarzı, Blender ile render alınmış araba sprite'ları.">
+<meta name="claude:search" content="Viraj 08: Türkiye'yi gezdiren retro araba yarışı. 12 pist: Ardanuç kanyonu, Arhavi Çifte Köprü, Çoruh Deriner Barajı, Yedigöller, İstanbul Boğaz sahili, Boğaz Köprüsü, Galata, İzmir, Kaş Kaputaş, Kapadokya, Ankara, Eymir. Bir veya iki kişilik bölünmüş ekran yarış oynanabilir; motor sesi ve yöresel ve arabesk parçalı 14 şarkılık radyo, rakibe atılan karpuz, çay ve tesbih, benzin ve çay molası, radar, yağmur, araba içi kamera, 12 yarışlık Türkiye Turu ve yarışsız chill modu var. Şahin, Toros, dolmuş dahil 19 araba.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!--gh--><meta name="description" content="Türkiye yollarında retro araba yarışı. 12 pist, tek ya da iki kişi, tarayıcıda oynanır.">
 <meta property="og:title" content="Viraj 08"><meta property="og:description" content="Türkiye yollarında retro araba yarışı. Tarayıcıda oynanır."><meta property="og:type" content="website"><meta property="og:url" content="https://altuntasch.github.io/viraj-08/"><meta property="og:image" content="https://altuntasch.github.io/viraj-08/kare/paylas.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -52,8 +52,8 @@ if (matchMedia("(pointer: coarse) and (hover: none)").matches && Math.min(screen
       <label>Mod<select id="mod"><option value="yaris">Yarış</option><option value="chill">Chill</option></select></label>
       <label>Pist<select id="pist"><option value="kanyon">Ardanuç</option><option value="arhavi">Arhavi</option><option value="coruh">Çoruh</option><option value="yedigoller">Yedigöller</option><option value="bogaz">Boğaz sahili</option><option value="kopru" selected>Boğaz Köprüsü</option><option value="galata">Galata</option><option value="izmir">İzmir</option><option value="kas">Kaş</option><option value="kapadokya">Kapadokya</option><option value="ankara">Ankara</option><option value="eymir">Eymir</option></select></label>
       <label>Oyuncu<select id="kisi"><option value="1">Tek kişi</option><option value="2" selected>İki kişi</option></select></label>
-      <label>1. araba<select id="a1"><option value="kirmizi" selected>Atmaca, kırmızı</option><option value="turkuaz">Atmaca, turkuaz</option><option value="sari">Boğa, sarı</option><option value="lacivert">Boğa, lacivert</option><option value="beyaz">Horon, beyaz</option><option value="turuncu">Horon, turuncu</option><option value="gumus">Lodos, gümüş</option><option value="yesil">Lodos, yeşil</option></select></label>
-      <label>2. araba<select id="a2"><option value="kirmizi">Atmaca, kırmızı</option><option value="turkuaz" selected>Atmaca, turkuaz</option><option value="sari">Boğa, sarı</option><option value="lacivert">Boğa, lacivert</option><option value="beyaz">Horon, beyaz</option><option value="turuncu">Horon, turuncu</option><option value="gumus">Lodos, gümüş</option><option value="yesil">Lodos, yeşil</option></select></label>
+      <label>1. araba<select id="a1"></select></label>
+      <label>2. araba<select id="a2"></select></label>
       <label>Sürüş<select id="surus"><option value="kolay">Kolay</option><option value="normal">Normal</option></select></label>
       <label>Görünüm<select id="gorunum"></select></label>
       <label>Kamera<select id="kamera"><option value="arka">Arkadan</option><option value="ic">Araba içi</option></select></label>
@@ -76,6 +76,8 @@ if (matchMedia("(pointer: coarse) and (hover: none)").matches && Math.min(screen
     <figure><canvas data-car="beyaz" data-a="2.5"></canvas><figcaption><b>Horon</b>Küçük ralli arabası. Son sürati düşük ama virajda en az savrulan o.</figcaption></figure>
     <figure><canvas data-car="gumus" data-a="5.4"></canvas><figcaption><b>Lodos</b>Boydan boya tek ışık şeridi olan yeni GT. Her işi iyi yapar, hiçbirinde uç değil.</figcaption></figure>
   </div>
+  <h3>Seçebileceğin diğer arabalar</h3>
+  <div class="otolar" id="otolar"></div>
   <h3>Yoldaki trafik</h3>
   <div class="cars uc">
     <figure><canvas data-car="dolmus" data-a=".6"></canvas><figcaption><b>Dolmuş</b></figcaption></figure>
@@ -90,6 +92,6 @@ if (matchMedia("(pointer: coarse) and (hover: none)").matches && Math.min(screen
 <footer class="band"><p>Mekânlar tanınsın diye çizildi; ölçekleri, sıraları ve aralarındaki mesafe yarışa göre değişti.</p>
 <p>Bilgilerin kaynakları: <a href="https://www.milliyet.com.tr/galeri/cehennem-deresi-kanyonu-59444">Milliyet</a>, <a href="https://en.wikipedia.org/wiki/Double_Bridge">Double Bridge</a>, <a href="https://www.wikiwand.com/en/articles/Deriner_Dam">Deriner Dam</a>, <a href="https://www.haberturk.com/yedigoller-e-sonbahar-geldi-3823787">Habertürk Yedigöller</a>, <a href="https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Bolgeler/1Bolge/BogaziciKoprusuProjeBilgileri.pdf">KGM Boğaziçi Köprüsü</a>, <a href="https://istanbul.ktb.gov.tr/EN-307578/galata-kulesi.html">Galata Kulesi</a>, <a href="https://izmir.ktb.gov.tr/EN-239241/clock-tower.html">İzmir Saat Kulesi</a>, <a href="https://www.ntv.com.tr/n-life/gezi/galeri-kaputas-plajindan-kis-manzaralari,_fIXZr62HEKpZW6zVpCJog">NTV Kaputaş</a>, <a href="https://kureansiklopedi.com/tr/detay/atakule-b3f59">KÜRE Atakule</a>, <a href="https://www.yeniankara.com.tr/ankara/ankarada-bisikletle-ulasimin-en-kolay-oldugu-bolgeler-181751">Yeni Ankara Eymir</a>. Harita çizgisi Natural Earth.</p>
 <p>Radyodaki ezgiler bu oyun için yazıldı; yörelerin havasını andırır, var olan türküler değildir.</p></footer>
-<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="mola.js"></script><script src="kokpit.js"></script><script src="atma.js"></script><script src="chill.js"></script><script src="oyun.js"></script><script src="sezon.js"></script><script src="ses.js"></script><script src="main.js"></script>
+<script src="engine.js"></script><script src="cars.js"></script><script src="oto.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="mola.js"></script><script src="kokpit.js"></script><script src="atma.js"></script><script src="chill.js"></script><script src="oyun.js"></script><script src="sezon.js"></script><script src="ses.js"></script><script src="main.js"></script>
 </body>
 </html>

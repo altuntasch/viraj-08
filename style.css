@@ -100,3 +100,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#ffd23c}
 @media(min-width:760px){.sirada dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .turne{margin-top:14px}.turne summary{cursor:pointer;font-weight:800;font-size:20px;padding:10px 0}.turne summary span{font-weight:400;margin-left:12px}.turne>div{display:grid;gap:12px;max-width:560px}
 .tablo{margin:0;padding:0;list-style:none;display:grid;gap:2px}.tablo li{display:grid;grid-template-columns:22px 14px 1fr auto;gap:10px;align-items:center;padding:5px 10px 3px;border-radius:7px;font-variant-numeric:tabular-nums}.tablo i{width:14px;height:14px;border-radius:3px;margin-top:-3px}.tablo .ben{background:#ffd23c;color:#1c1414;font-weight:800}.turne .dugme{display:flex;flex-wrap:wrap;gap:10px}
+.otolar{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px;margin-bottom:34px}
+.otolar img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:10px 10px 0 0;background:linear-gradient(#f3a86a,#c8605a 62%,#3c3444 62%,#2a2434)}
+.otolar figcaption{border-top:3px solid #1c1414;padding:10px 0 12px;min-height:84px}.otolar figcaption b{display:block;font-size:21px}
+.otolar button{border-color:#1c1414}

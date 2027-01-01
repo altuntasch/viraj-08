@@ -66,6 +66,8 @@ svg{width:46%;height:46%;fill:currentColor;display:block;margin:auto}
 .araba canvas{width:100%;max-width:230px;margin:auto}
 .araba button{padding:0;height:56px;border-color:#7d5a80}.araba p{grid-column:1/-1;line-height:1.25}.araba b{display:block;color:var(--krem);font-size:20px}
 .cift .araba{grid-template-columns:1fr 1fr}.cift .araba canvas{grid-column:1/-1;grid-row:1}.cift .araba span{display:none}
+.araba canvas{cursor:pointer}.araba .hepsi{grid-column:1/-1;height:46px;min-height:46px;margin-top:10px;font-size:16px}
+#otolar{display:grid;gap:10px}.otolar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.otolar button{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0 0 7px;border:4px solid transparent;background:#45264c;overflow:hidden}.otolar button[aria-pressed=true]{background:var(--sari);border-color:var(--sari)}.otolar button:disabled{opacity:.4}.otolar img{width:100%;height:auto;aspect-ratio:8/5;background:linear-gradient(#f3a86a,#c8605a 62%,#3c3444 62%,#2a2434)}.otolar b{font-size:18px;padding:9px 10px 0}.otolar span{font-size:14px;font-weight:400;line-height:1.25;padding:1px 10px 0}
 .ust-sira{display:flex;justify-content:space-between;align-items:center;gap:16px}.ust-sira .ana{min-height:50px;font-size:19px;padding-inline:22px}
 #istasyonlar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #istasyonlar button{padding-inline:6px}

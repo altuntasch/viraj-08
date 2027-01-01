@@ -10,7 +10,7 @@ html = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <!--gh--><base href="../"><!--/gh-->
 <title>Viraj 08 Mobil</title>
-<meta name="claude:search" content="Viraj 08'in telefonda tam ekran oynanan sürümü. Türkiye'de 12 pistte retro araba yarışı: Artvin, Boğaz, Galata, Ankara, İzmir, Kaş, Kapadokya. Dokunmatik tuşlar veya parmakla çekerek sürüş, dolan nitro, birbirini kovalayan ve karpuz, çay, tesbih atan rakipler, benzin ve çay molası, radar, 12 yarışlık Türkiye Turu, yarışsız chill modu, araba içi kamera, tek kişi veya aynı telefonda karşılıklı iki kişi, motor sesi, yöresel ve arabesk parçalı radyo. Piksel, pastel, gerçekçi, 1990 ve çizgi roman görünümü.">
+<meta name="claude:search" content="Viraj 08'in telefonda tam ekran oynanan sürümü. Türkiye'de 12 pistte retro araba yarışı: Artvin, Boğaz, Galata, Ankara, İzmir, Kaş, Kapadokya. Dokunmatik tuşlar veya parmakla çekerek sürüş, dolan nitro, karpuz ve çay atan rakipler, benzin ve çay molası, radar, 19 farklı araba, Şahin, Toros ve dolmuş dahil, 12 yarışlık Türkiye Turu, yarışsız chill modu, araba içi kamera, tek kişi veya aynı telefonda karşılıklı iki kişi, motor sesi, yöresel ve arabesk parçalı radyo. Piksel, pastel, gerçekçi, 1990 ve çizgi roman görünümü.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!--gh--><meta name="description" content="Türkiye yollarında retro araba yarışı. 12 pist, tek ya da iki kişi, tarayıcıda oynanır.">
 <meta property="og:title" content="Viraj 08"><meta property="og:description" content="Türkiye yollarında retro araba yarışı. Tarayıcıda oynanır."><meta property="og:type" content="website"><meta property="og:url" content="https://altuntasch.github.io/viraj-08/"><meta property="og:image" content="https://altuntasch.github.io/viraj-08/kare/paylas.jpg"><meta name="twitter:card" content="summary_large_image">
@@ -34,7 +34,7 @@ html = f'''<!DOCTYPE html>
   <div class="ic">
     <div class="pistler" id="pistler" role="group" aria-label="Pist seç">{"".join(f'<button type="button" data-p="{a}" aria-pressed="false"><img src="kare/{a}.webp" alt="" width="320" height="180"><span>{b}</span><small>{M[a]}</small></button>' for a, b in D)}</div>
     <div class="ikili" id="kisi" role="group" aria-label="Oyuncu sayısı"><button type="button" data-v="1" aria-pressed="true">Tek kişi</button><button type="button" data-v="2" aria-pressed="false">İki kişi</button></div>
-    <div class="arabalar">{"".join(f'<div class="araba" data-k="{k}"{" hidden" if k else ""}><button type="button" data-d="-1" aria-label="Önceki araba">{ok("sol")}</button><canvas width="389" height="200"></canvas><button type="button" data-d="1" aria-label="Sonraki araba">{ok("sag")}</button><p><b></b><span></span></p></div>' for k in (0, 1))}</div>
+    <div class="arabalar">{"".join(f'<div class="araba" data-k="{k}"{" hidden" if k else ""}><button type="button" data-d="-1" aria-label="Önceki araba">{ok("sol")}</button><canvas width="389" height="200" role="button" tabindex="0" aria-label="Araba listesini aç"></canvas><button type="button" data-d="1" aria-label="Sonraki araba">{ok("sag")}</button><p><b></b><span></span></p><button type="button" class="hepsi">Bütün arabalar</button></div>' for k in (0, 1))}</div>
     <div class="ikili" data-ayar="mod" role="group" aria-label="Mod"><button type="button" data-v="yaris">Yarış</button><button type="button" data-v="chill">Chill</button></div>
     <p id="modne" hidden>Rakip, benzin, ceza yok. Araba kendi gider, durak durak Türkiye'yi gezersin.</p>
     <button id="basla" class="ana" type="button">Yarışı başlat</button>
@@ -42,6 +42,11 @@ html = f'''<!DOCTYPE html>
     <div class="ikili"><button type="button" data-ac="radyo">Radyo</button><button type="button" data-ac="ayar">Ayarlar</button></div>
   </div>
 </section>
+
+<section class="panel" id="garaj" aria-labelledby="gb" hidden><div class="ic">
+  <div class="ust-sira"><h2 id="gb">Araba seç</h2><button type="button" class="ana" data-kapat>Tamam</button></div>
+  <div id="otolar"></div>
+</div></section>
 
 <section class="panel" id="radyo" aria-labelledby="rb" hidden><div class="ic">
   <div class="ust-sira"><h2 id="rb">Radyo</h2><button type="button" class="ana" data-kapat>Tamam</button></div>
@@ -76,7 +81,7 @@ html = f'''<!DOCTYPE html>
   <div class="ikili"><button type="button" data-ac="radyo">Radyo</button><button type="button" data-ac="ayar">Ayarlar</button></div>
   <button type="button" id="menuye">Menüye dön</button>
 </div></section>
-<script src="engine.js"></script><script src="cars.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="mola.js"></script><script src="kokpit.js"></script><script src="atma.js"></script><script src="chill.js"></script><script src="oyun.js"></script><script src="sezon.js"></script><script src="ses.js"></script><script src="mobil/mobil.js"></script>
+<script src="engine.js"></script><script src="cars.js"></script><script src="oto.js"></script><script src="tex.js"></script><script src="yazi.js"></script><script src="scenes.js"></script><script src="gorunum.js"></script><script src="mola.js"></script><script src="kokpit.js"></script><script src="atma.js"></script><script src="chill.js"></script><script src="oyun.js"></script><script src="sezon.js"></script><script src="ses.js"></script><script src="mobil/mobil.js"></script>
 </body>
 </html>
 '''

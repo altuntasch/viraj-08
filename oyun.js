@@ -7,6 +7,7 @@ const OYUN = (() => {
   const GOVDE = { atmaca: [.95, 2.15, 1], boga: [.95, 2.15, 1.3], horon: [.86, 2.1, .9], lodos: [.95, 2.15, 1.1], taksi: [.9, 2.2, 1.1], dolmus: [1.12, 3, 2.4], kamyon: [1.2, 3.3, 4], sedan: [.86, 2.15, 1], otobus: [1.22, 3.3, 4.5], tir: [1.22, 3.3, 5], traktor: [1.3, 3, 2.6], karpuz: [.9, 2.15, 1.3], moto: [.42, 2, .35], tupcu: [.9, 2.15, 1.5], servis: [1, 2.9, 2.2], patpat: [.86, 2.1, 1], saman: [1.2, 3.1, 3], mikser: [1.2, 3.3, 5] }; // yarı en, yarı boy, ağırlık
   const RENKH = { kirmizi: 0xe0202c, turkuaz: 0x18b8ac, sari: 0xffb020, lacivert: 0x3a6cf0, beyaz: 0xf4eee0, turuncu: 0xff7a1c, gumus: 0xa8b2c0, yesil: 0x2a9a68 };
   const ISIM = { kirmizi: "ALEV", turkuaz: "DERYA", sari: "SARP", lacivert: "LEVENT", beyaz: "BEYZA", turuncu: "TURAN", gumus: "SİNAN", yesil: "YAVUZ" };
+  const OZ = {}; for (const k in OTO) { const o = OTO[k]; OZ[k] = o.oz || {}; if (!o.huy) continue; HUY[k] = o.huy; GOVDE[k] = o.gov; RENKH[k] = o.renk; ISIM[k] = o.ad.toLocaleUpperCase("tr"); }
   // trafik: araç hızı (m/sn) ve pist başına hava, araç sayısı, araç karışımı
   const HUYLAR = { kirmizi: .95, turkuaz: .35, sari: .8, lacivert: .55, beyaz: .3, turuncu: .75, gumus: .45, yesil: .6 }; // rakibin sertliği: omuz atma ve yol kesme
   const HIZ = { taksi: 36, dolmus: 28, kamyon: 25, tir: 26, otobus: 25, traktor: 16, karpuz: 28, moto: 38, sedan: 31, sedan2: 33, sedan3: 30, modifiye: 41, dugun: 24, gurbetci: 30, tupcu: 27, koyunlu: 26, servis: 27, patpat: 15, saman: 17, mikser: 23 };
@@ -28,6 +29,8 @@ const OYUN = (() => {
   const arabaCoz = async V => { for (const k in V) { const [ppm, base, u, a = 0] = V[k], i = await img(u), K = 13 - 2 * a, w = i.naturalWidth, h = i.naturalHeight / K, d = px(i), F = [...Array(K)].map((_, n) => mk(d.subarray(n * w * h, (n + 1) * w * h), w, h)); CARSPR[k] = { ppm, base, f: [...Array(13)].map((_, n) => F[clamp(n - a, 0, K - 1)]) }; } };
   // yerli araçların resmi, geçtikleri pist açılınca çözülür
   const yerli = n => arabaCoz(Object.fromEntries(TRAFIK[n][2].split(" ").filter(c => V_CAR4[c] && !CARSPR[c]).map(c => [c, V_CAR4[c]])));
+  // seçilen arabanın resmi ilk seçilişte gelir
+  const gelen = {}, araba = id => CARSPR[id] || !OTO[id]?.huy ? Promise.resolve() : gelen[id] ||= js(`oto/${id}.js`).then(() => arabaCoz({ [id]: V_OTO[id] })).then(() => { delete V_OTO[id]; }).catch(e => { delete gelen[id]; throw e; });
   const yukle = async ilerle => {
     let n = 0; for (const [f, coz] of [
       ["spr.js", async () => { for (const k in V_SPR) { const [wm, hm, u] = V_SPR[k], i = await img(u), s = mk(px(i), i.naturalWidth, i.naturalHeight); s.wm = wm; s.hm = hm; SPR[k] = s; } SPR._isik = new Spr(1, 1); SPR._isik.d[0] = 0xffb0e8ff; }],
@@ -43,14 +46,14 @@ const OYUN = (() => {
   const i4 = o => RENK.indexOf(o.car) * 1.7;
   class Player {
     constructor(car, x) { this.car = car; this.x0 = x; this.reset(0); }
-    reset(z) { Object.assign(this, { z, x: this.x0, v: 54, vx: 0, steer: 0, yaw: 0, bg: 0, in: 0, brake: false, off: false, done: 0, yer: 0, darbe: 0, surt: 0, memo: { ben: true }, nit: 1, yak: 0, bekle: 0, fov: 1, ruzgar: 0, temas: -9, komb: 0, kombT: 0, msj: null, sira: 0, bz: 1, mola: null, yedi: null, pat: null, ceza: 0, flas: 0, uyari: false, vo: 54, sonTur: false, kutu: null, esya: null, esT: 0, camT: 0, savT: 0, kayT: 0, irkT: 0, mua: 0, nazar: 0, dalga: -9, ferah: -9, yedigiT: -9, isabet: 0 }); }
+    reset(z) { Object.assign(this, { z, x: this.x0, v: 54, vx: 0, steer: 0, yaw: 0, bg: 0, in: 0, brake: false, off: false, done: 0, yer: 0, darbe: 0, surt: 0, memo: { ben: true }, nit: 1, yak: 0, bekle: 0, fov: 1, ruzgar: 0, temas: -9, komb: 0, kombT: 0, msj: null, sira: 0, bz: 1, mola: null, yedi: null, pat: null, ceza: 0, flas: 0, uyari: false, vo: 54, sonTur: false, kutu: null, esya: null, esT: 0, camT: 0, savT: 0, kayT: 0, irkT: 0, mua: 0, nazar: 0, dalga: -9, ferah: -9, yedigiT: -9, isabet: 0, kornaT: 0 }); }
   }
   class Screen {
     // duzen: tek | ust (üst-alt) | yan (sol-sağ) | karsi (üst yarı ters döner, telefon masada)
     constructor(cv, o) { Object.assign(this, { cv, duzen: "ust", a: 0, b: 100, cars: ["kirmizi"], time: 0, seen: false, mod: "gezi", tur: 3, ustte: false, dtS: 1 / 60 }, o); this.g = cv.getContext("2d"); this.kur(); }
     kur() { this.P = this.cars.map((c, i) => new Player(c, this.cars.length > 1 ? (i ? 2.3 : -2.3) : this.mod === "gezi" ? 0 : -2.3)); this.W = 0; }
     get yer2() { return this.cars.length > 1 ? this.duzen : "tek"; }
-    async use(n) { this.sira = n; const s = await scene(n); if (this.sira !== n) return false; this.name = n; this.S = s; this.restart(); return true; }
+    async use(n) { this.sira = n; const [s] = await Promise.all([scene(n), ...this.cars.map(c => araba(c).catch(() => {}))]); if (this.sira !== n) return false; this.name = n; this.S = s; this.restart(); return true; }
     restart() {
       const S = this.S, t = S.S.traf; this.time = 0; this.son = 0; MOLA.havaKur(this); ATMA.kur(this); this.bit = this.chill ? Infinity : (this.a + S.T.N * this.tur) * SL; this.P.forEach((p, i) => { p.reset((this.a - i * .3) * SL); p.bg = S.S.bg0; });
       const arac = o => ({ yaw: 0, vx: 0, darbe: 0, memo: {}, ...o });
@@ -68,7 +71,7 @@ const OYUN = (() => {
       const c = this.cins[this.tn++ % this.cins.length]; if (c === "moto") x *= 1.25; Object.assign(o, { car: c, z, x, sx: x, vx: 0, kac: 0, hiz: HIZ[c] + Math.random() * 3, sinyal: 0, sin: 2 + Math.random() * 6, memo: {}, yazi: null, m0: null, m1: null, d0: null, d1: null }); o.v = o.hiz;
     }
     sahne(n) { return scene(n).catch(() => {}); }
-    nitro(p) { if (this.chill && !p?.mola) { if (p) CHILL.tempo(this); return false; } if (p?.mola) { p.mola.onay = p.mola.f === "sec"; return false; } if (!p || !p.bz || this.mod !== "yaris" || p.done || this.time < 3.6 || p.yak > 0 || p.bekle > 0) return false; if (p.nit < 1) { this.olay("bos", 1, p); return false; } p.nit--; p.yak = 1.7; p.bekle = 2.6; this.olay("nitro", 1, p); return true; }
+    nitro(p) { if (this.chill && !p?.mola) { if (p) CHILL.tempo(this); return false; } if (p?.mola) { p.mola.onay = p.mola.f === "sec"; return false; } if (!p || !p.bz || this.mod !== "yaris" || p.done || this.time < 3.6 || p.yak > 0 || p.bekle > 0) return false; if (p.nit < 1) { this.olay("bos", 1, p); return false; } p.nit--; p.yak = 1.7 * (OZ[p.car].sure || 1); p.bekle = p.yak + .9; this.olay("nitro", 1, p); return true; }
     // ses çıkaran olay; çizgi romanda ekranda da patlar
     olay(ad, g, a, b) { this.ses?.(ad, g, a, b); const s = { carp: g > .25 && "GÜM!", surt: b && "ÇAT!", nitro: "VUUU!", flas: "ŞAK!", patla: "ŞLAK!", sicrat: "FOŞŞ!", tane: "ŞIKIR!", zurna: "ZIRT!", nazar: "ÇIN!" }[ad]; if (s) for (const p of this.P) if ((p === a || p === b) && !(p.pat && this.time - p.pat.t < .5)) p.pat = { s, t: this.time, x: p === a && b ? clamp((b.x - a.x) * .16, -.25, .25) : p === b ? clamp((a.x - b.x) * .16, -.25, .25) : ad === "nitro" ? .24 : 0, k: hash(this.time * 60 | 0, 3) }; }
     patla(O, p) {
@@ -95,20 +98,21 @@ const OYUN = (() => {
       const hepsi = [...this.P, ...this.cpu]; if (chill) CHILL.adim(this, dt);
       const oto = (p, c) => { const tx = clamp(c * 700, -1.8, 1.8) + p.x0 * .55; let best = 1e9, to = tx; for (const l of [tx, -2.9, 2.9]) { let w = Math.abs(l - p.x) * .003 + (l === tx ? 0 : .004); for (const o of hepsi) { const dz = ark(p.z, o.z); if (o !== p && dz > -5 && dz < 75 && Math.abs(o.x - l) < 2.4) w += 1 / (Math.abs(dz) + 2); } if (w < best) { best = w; to = l; } } return clamp((to - p.x) * .5, -1, 1); };
       for (const p of this.P) {
-        const c = cur(p.z + 4), [vm0, hz0, savr] = HUY[CARS[p.car]], man = yaris && !p.done, guclu = MOLA.etkin(p, "menemen", this.time), yapis = MOLA.etkin(p, "ayran", this.time), vmax = vm0 + (guclu ? 3 : 0), hizl = hz0 * (guclu ? 1.35 : 1), kay = this.yag * (yapis || chill ? 0 : kolay ? .6 : 1), z0 = p.z; p.flas = Math.max(0, p.flas - dt * 5); p.vo += (p.v - p.vo) * dt * .4; let st, goal = vmax; p.darbe = Math.max(0, p.darbe - dt * 3); p.surt = Math.max(0, p.surt - dt * 4);
+        const X = OZ[p.car], c = cur(p.z + 4), [vm0, hz0, savr] = HUY[CARS[p.car]], man = yaris && !p.done, guclu = MOLA.etkin(p, "menemen", this.time), yapis = MOLA.etkin(p, "ayran", this.time), vmax = vm0 + (guclu ? 3 : 0), hizl = hz0 * (guclu ? 1.35 : 1), kay = this.yag * (yapis || chill ? 0 : kolay ? .6 : 1), z0 = p.z; p.flas = Math.max(0, p.flas - dt * 5); p.vo += (p.v - p.vo) * dt * .4; let st, goal = vmax; p.darbe = Math.max(0, p.darbe - dt * 3); p.surt = Math.max(0, p.surt - dt * 4);
         if (geri) { p.v = 0; p.steer += (p.in - p.steer) * dt * 6; p.yaw = 0; continue; }
         if (yaris && p.done && !p.yer && this.time - 3.6 >= p.done) p.yer = this.yer(p); if (p.mola) { MOLA.adim(this, p, dt); p.fov += (1 - p.fov) * Math.min(1, dt * 5); p.bg += c * p.v * dt * 660; continue; }
         p.yak = Math.max(0, p.yak - dt); p.bekle = Math.max(0, p.bekle - dt); p.fov += ((p.yak > 0 ? .84 : 1) - p.fov) * Math.min(1, dt * 5);
         if (man && chill) { const el = CHILL.el(this, p), u = md(p.z / SL - S.S.ist, T.N); st = el ? clamp(p.in, -1, 1) * .8 : oto(p, c); goal = CHILL.hedef(this, p, hepsi, ark, c); if (el && p.x > RW + .1 && u > 1 && u < 15) { MOLA.gir(this, p, this.P.indexOf(p), true); continue; } }
         else if (man) { st = clamp(p.in, -1, 1); if (p.brake) goal = 16; else if (kolay) goal = vmax - 3; MOLA.yak(this, p, dt); { const u = md(p.z / SL - S.S.ist, T.N); if (p.x > RW + .1 && u > 1 && u < 15 && p.bz < .9) { MOLA.gir(this, p, this.P.indexOf(p), true); continue; } }
+          if (X.korna && this.time > (p.kornaT || 0)) for (const o of this.cpu) { const d = ark(p.z, o.z); if (!o.rakip && d > 8 && d < 46 && Math.abs(o.x - p.x) < 2.2) { o.sx = (o.x > p.x || p.x < -1.5 ? 1 : -1) * 3.6; o.sinyal = 0; o.kac = this.time + 2; if (this.time > (p.kornaT || 0)) { p.kornaT = this.time + 4; this.olay("havali", .8, p); } } }
           p.ruzgar = 0; if (p.v > 42) for (const o of hepsi) if (o !== p) { const d = ark(p.z, o.z); if (d > 5 && d < 30 && Math.abs(o.x - p.x) < 1.1) p.ruzgar = 1; } // öndekinin rüzgârı
           if (p.yak > 0) goal = vmax + 17; else if (p.ruzgar && !p.brake) goal += 3; if (!p.bz) goal = Math.min(goal, 24);
-          if (!p.off && p.surt < .5) p.nit = Math.min(3, p.nit + dt * (1 / 16 + (p.ruzgar ? .26 : 0))); }
+          if (!p.off && p.surt < .5) p.nit = Math.min(3, p.nit + dt * (1 / 16 + (p.ruzgar ? .26 : 0)) * (X.nit || 1)); }
         else { st = oto(p, c); goal = 58 - Math.min(18, Math.abs(c) * 3600); }
         const hz = (Math.abs(st) > Math.abs(p.steer) || st * p.steer < 0 ? 6 : 11) * (1 - .38 * kay), sav = this.time < p.savT, kayg = this.time < p.kayT; if (sav) { st *= .35; goal = Math.min(goal, 34); } p.steer += (st - p.steer) * Math.min(1, dt * hz);
-        p.v += clamp(goal - p.v, -(p.brake ? 42 * (1 - .35 * kay) : p.bz ? 11 : 16) * dt, (hizl + (p.yak > 0 ? 22 : 0)) * dt); const tut = (2.6 + p.v * (kolay ? .085 : .1)) * (sav ? .5 : kayg ? .32 : 1); p.vx *= Math.exp(-6 * dt); if (kayg) p.vx += Math.sin(this.time * 6.5) * 26 * dt;
+        p.v += clamp(goal - p.v, -(p.brake ? 42 * (1 - .35 * kay) : p.bz ? 11 : 16) * dt, (hizl + (p.yak > 0 ? 22 : 0)) * dt); const tut = (2.6 + p.v * (kolay ? .085 : .1)) * (sav ? .5 : kayg ? .32 : 1) * (X.don || 1); p.vx *= Math.exp(-6 * dt); if (kayg) p.vx += Math.sin(this.time * 6.5) * 26 * dt;
         p.x += (p.steer * tut * Math.min(1, p.v / 14) + p.vx) * dt; if (man) p.x -= c * Math.min(p.v, 70) ** 2 * savr * (chill ? .03 : kolay ? .13 : .18) * (yapis ? .5 : 1 + .7 * kay) * dt;
-        p.off = Math.abs(p.x) > RW - .5 && !(p.x > 0 && S.S.cep(p.z / SL) > .5); if (p.off && p.v > 30) p.v -= (kolay ? 14 : 22) * dt;
+        p.off = Math.abs(p.x) > RW - .5 && !(p.x > 0 && S.S.cep(p.z / SL) > .5); if (p.off && p.v > 30) p.v -= (kolay ? 14 : 22) * (X.dis ?? 1) * dt;
         p.z += p.v * dt; p.bg += c * p.v * dt * 660; const yw = p.steer * .2 + clamp(c * 30, -.16, .16) + (sav ? Math.sin(this.time * 17) * .62 : kayg ? Math.sin(this.time * 6.5) * .3 : 0); p.yaw += (yw - p.yaw) * Math.min(1, dt * 12);
         if (man && !chill) MOLA.radar(this, p, z0); if (yaris && !p.done && p.z >= this.bit) { p.done = this.time - 3.6 + p.ceza; if (!p.ceza) p.yer = this.yer(p); }
       }
@@ -157,7 +161,7 @@ const OYUN = (() => {
           const a = hepsi[i], b = hepsi[j], dz = ark(a.z, b.z); if (Math.abs(dz) > 7 || a.mola || b.mola) continue; const A = GOVDE[CARS[a.car]], B = GOVDE[CARS[b.car]], dx = b.x - a.x, ox = A[0] + B[0] + .06 - Math.abs(dx), oz = A[1] + B[1] + .1 - Math.abs(dz); if (ox <= 0 || oz <= 0) continue; a.temas = b.temas = this.time;
           const mA = A[2] * (a.yedi && MOLA.etkin(a, "kofte", this.time) ? 3 : 1), mB = B[2] * (b.yedi && MOLA.etkin(b, "kofte", this.time) ? 3 : 1), wa = mB / (mA + mB), wb = 1 - wa;
           if (ox < oz * .8 && ox < .9) { const s = Math.sign(dx) || 1, hz = Math.abs(a.steer || 0) + Math.abs(b.steer || 0); a.x -= s * ox * wa; b.x += s * ox * wb; if (b.sx != null && !b.rakip) b.sx = b.x; if (a.sx != null && !a.rakip) a.sx = a.x; const it = 1.4 + hz * 1.6 + (a.vur > 0 || b.vur > 0 ? 2.2 : 0); a.vur = b.vur = 0; a.vx = Math.min(a.vx * s, 0) * s - s * it * wa; b.vx = Math.max(b.vx * s, 0) * s + s * it * wb; if (a.darbe < .2) this.olay("surt", .5, a, b); a.surt = b.surt = 1; }
-          else { const [ar2, on2, wA, wO] = dz > 0 ? [a, b, wa, wb] : [b, a, wb, wa], fark = ar2.v - on2.v; ar2.z -= oz * wA; on2.z += oz * wO; if (fark > 0) { ar2.v -= fark * wA * 1.25; on2.v += fark * wO * 1.25; const g = Math.min(1, fark / 24); if (g > .06) { this.olay("carp", g * (chill ? .3 : 1), ar2, on2); ar2.darbe = Math.max(ar2.darbe, chill ? g * .3 : g); if (ar2 instanceof Player && g > .2) { ar2.nit = Math.max(0, ar2.nit - .4); ar2.yak = 0; } } } }
+          else { const [ar2, on2, wA, wO] = dz > 0 ? [a, b, wa, wb] : [b, a, wb, wa], fark = ar2.v - on2.v; ar2.z -= oz * wA; on2.z += oz * wO; if (fark > 0) { ar2.v = Math.max(0, ar2.v - fark * wA * 1.25 * (ar2 instanceof Player ? OZ[ar2.car].carp || 1 : 1)); on2.v += fark * wO * 1.25; const g = Math.min(1, fark / 24); if (g > .06) { this.olay("carp", g * (chill ? .3 : 1), ar2, on2); ar2.darbe = Math.max(ar2.darbe, chill ? g * .3 : g); if (ar2 instanceof Player && g > .2) { ar2.nit = Math.max(0, ar2.nit - .4); ar2.yak = 0; } } } }
         }
         if (!tekrar && yaris) ATMA.adim(this, dt, hepsi, ark);
         for (const p of hepsi) for (const s of [-1, 1]) { if (p.mola) continue; const k = kenar(S, p.z + 2, s) - GOVDE[CARS[p.car]][0]; if (p.x * s > k) { p.x = s * k; if (p instanceof Player && p.v > 20) { if (!p.surt) this.olay("surt", .8, p); p.surt = 1; p.v -= (kolay ? 9 : 20) * dt; } p.vx = Math.min(p.vx * s, 0) * s; } }
@@ -254,5 +258,5 @@ const OYUN = (() => {
   };
   // pist rekoru bu telefonda saklanır
   const rekor = (pist, sn) => { let R = {}; try { R = JSON.parse(localStorage.getItem("viraj-rekor3") || "{}"); } catch {} const e = R[pist], yeni = sn && (!e || sn < e); if (yeni) { R[pist] = sn; try { localStorage.setItem("viraj-rekor3", JSON.stringify(R)); } catch {} } return { eski: e, yeni }; };
-  return { ISIM, RENKH, TRAFIK, rekor, secim, gorunum, kamera, deste, kumanda, js, img, yukle, Screen, Player, RENK, GOVDE };
+  return { ISIM, RENKH, TRAFIK, rekor, secim, gorunum, kamera, deste, kumanda, js, img, yukle, araba, OZ, Screen, Player, RENK, GOVDE };
 })();

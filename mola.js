@@ -18,7 +18,8 @@ const MOLA = (() => {
   // istasyona kalan yol (parça sayısı); geçtiyse tur kadar
   const uzak = (E, z) => { const N = E.S.T.N; return md(E.S.S.ist - z / SL, N); };
   // bu istasyonda durmazsa yolda kalır mı: bir sonraki istasyona ya da bitişe yetmiyorsa evet
-  const gerek = (E, p) => { const T = E.S.T.len, u = uzak(E, p.z), s = (u > E.S.T.N - 15 ? u - E.S.T.N : u) * SL + p.z, hedef = Math.min(E.bit, s + T + 60); return s + 120 < E.bit && p.bz * T * depo() * .93 < hedef - p.z; };
+  const yk = p => OYUN.OZ[p.car]?.yak || 1;
+  const gerek = (E, p) => { const T = E.S.T.len, u = uzak(E, p.z), s = (u > E.S.T.N - 15 ? u - E.S.T.N : u) * SL + p.z, hedef = Math.min(E.bit, s + T + 60); return s + 120 < E.bit && p.bz * T * depo() / yk(p) * .93 < hedef - p.z; };
   const gir = (E, o, sira, ben) => { const N = E.S.T.N, i0 = Math.floor(o.z / SL) - md(Math.floor(o.z / SL) - E.S.S.ist, N); o.mola = { f: "gir", sira, t: 0, zs: (i0 + 19 - (ben ? sira * 1.1 : 0)) * SL - (ben ? 0 : sira * 6.5), xs: ben ? 8 : 11.6, sec: 0, y: 0, ben, sure: ben ? 0 : 1.8 + Math.random() * 1.8 }; o.yak = 0; };
   // mola boyunca araç kendi yürür: yanaşır, dolar, yer, yola çıkar
   const adim = (E, o, dt) => {
@@ -31,7 +32,7 @@ const MOLA = (() => {
   };
   // benzin yakar; biterse araba emekler
   const yak = (E, p, dt) => {
-    const e = p.bz; p.bz = Math.max(0, p.bz - p.v * dt / (E.S.T.len * depo()) * (p.ruzgar ? .75 : 1) - (p.yak > 0 ? .014 * dt : 0));
+    const e = p.bz; p.bz = Math.max(0, p.bz - p.v * dt / (E.S.T.len * depo()) * (p.ruzgar ? .75 : 1) * yk(p) - (p.yak > 0 ? .014 * dt : 0));
     if (e > .2 && p.bz <= .2) { E.mesaj(p, "BENZİN AZALDI", 1.6); E.olay("az", 1, p); } if (e > 0 && !p.bz) { E.mesaj(p, "BENZİN BİTTİ", 2); E.olay("bos", 1, p); }
   };
   const radar = (E, o, z0) => { const T = E.S.T.len, r = E.S.S.radar * SL; if (Math.floor((z0 - r) / T) === Math.floor((o.z - r) / T) || o.v <= RADAR) return; const ben = E.P.includes(o), uyari = ben && OYUN.secim.kolay && !o.uyari; if (uyari) o.uyari = true; else o.ceza = (o.ceza || 0) + CEZA; if (ben) { o.flas = 1; E.mesaj(o, `RADAR! ${Math.round(o.v * 3.9)} KM/SA` + (uyari ? ", BU SEFERLİK UYARI" : `, +${CEZA} SN CEZA`), 2); E.olay("flas", 1, o); } };

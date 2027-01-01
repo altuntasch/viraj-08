@@ -1,6 +1,6 @@
 # Viraj 08
 
-Türkiye'nin yollarında geçen, 90'ların bölünmüş ekran yarışlarını andıran retro araba oyunu. 12 pist, üç turluk yarışlar, tek veya iki kişi, nitro, yerli araçlarla dolu trafik, rakibe atılan karpuz, çay ve tesbih, benzin ve çay molası, radar, yağmur, araba içi kamera, 12 yarışlık Türkiye Turu, yarışsız chill modu ve yöresine göre çalan radyo. Kütüphane yok, düz JavaScript; görüntü piksel piksel tarayıcıda çiziliyor.
+Türkiye'nin yollarında geçen, 90'ların bölünmüş ekran yarışlarını andıran retro araba oyunu. 12 pist, üç turluk yarışlar, tek veya iki kişi, nitro, Şahin'den Toros'a, dolmuştan formulaya 19 araba, yerli araçlarla dolu trafik, rakibe atılan karpuz, çay ve tesbih, benzin ve çay molası, radar, yağmur, araba içi kamera, 12 yarışlık Türkiye Turu, yarışsız chill modu ve yöresine göre çalan radyo. Kütüphane yok, düz JavaScript; görüntü piksel piksel tarayıcıda çiziliyor.
 
 ## Oynamak
 
@@ -26,6 +26,7 @@ Klavye: tek kişide ok tuşları (veya A, D), aşağı ok fren, boşluk nitro. �
 | `scenes.js`, `tex.js` | 12 pist ve dokular |
 | `gorunum.js` | Görünümler: Piksel, Pastel, Gerçekçi, 1990, Çizgi roman |
 | `cars.js` | Araba çizimi, araç listesi |
+| `oto.js`, `oto/` | Seçilebilir arabaların adı, huyu; yeni 15 arabanın resimleri seçilince yüklenir |
 | `oyun.js` | Sürüş, çarpışma, nitro, rakipler, trafik, gösterge, kumanda |
 | `ses.js` | Motor sesi, efektler, 14 parçalık radyo |
 | `mola.js` | Benzin, çay ocağı ve yemekler, radar, yağmur |
@@ -48,6 +49,9 @@ Python'da `bpy`, `pillow` ve `numpy` gerekir.
 node doku.js
 python pack.py blender/render/props blender/render/oyun blender/render/garaj
 python pack_trafik.py blender/render/trafik              # pack.py'den sonra
+python blender/aday.py oyun <klasör>                     # seçilebilir yeni arabalar, 13 açı
+python blender/aday.py kart <klasör2>                    # seçim listesinin resimleri
+python pack_oto.py <klasör> <klasör2>
 ```
 
 Bu adım `dev/*.raw` dosyalarını da üretir; ekransız testler onları kullanır.
@@ -62,6 +66,8 @@ node test/yol.js mola                # tarayıcıda yeni haller: mola, sezon, ka
 node test/chill.js gez               # chill modu: gez, sur, mola, iki, yatay, sayfa
 node test/chillsim.js kanyon kas     # chill modunda kendi giden araba çarpıyor mu
 node test/pages.js                   # GitHub Pages düzeni; adres verilirse canlı siteyi dener
+node test/oto.js dik efe             # araba seçimi: dik, iki, yatay, sayfa, hepsi
+node test/otolar.js iyi bogaz,kas    # arabaların dengesi: iyi, orta, acemi
 node test/filo.js izmir dugun tupcu modifiye   # araçları yolda yakından dizer
 node test/g1.js a bogaz 12           # mobil görüntü ve nitro (Playwright, 8124 açıkken)
 node test/m2.js dik                  # dokunma ve kontroller: dik, yatay, iki, yan, kesik, klavye
